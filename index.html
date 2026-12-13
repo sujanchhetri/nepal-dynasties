@@ -80,19 +80,21 @@
     right: 0;
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
-    padding: .3rem .4rem .3rem .75rem;
-    background: rgba(255, 255, 255, .14);
-    border: 1px solid rgba(255, 255, 255, .35);
+    gap: .55rem;
+    padding: .3rem .35rem .3rem .8rem;
+    background: var(--blue);
+    border: 2px solid #fff;
     border-radius: 999px;
     color: #fff;
     text-decoration: none;
     font-size: .8rem;
     font-weight: 700;
-    backdrop-filter: blur(4px);
+    letter-spacing: .02em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    transition: background .15s, transform .15s;
   }
-  .visits:hover, .visits:focus-visible { background: rgba(255, 255, 255, .24); }
-  .visits img { display: block; height: 20px; width: auto; min-width: 60px; border-radius: 4px; background: #fff; }
+  .visits:hover, .visits:focus-visible { background: #002a6e; transform: translateY(-1px); }
+  .visits img { display: block; height: 20px; width: auto; min-width: 60px; border-radius: 999px; }
   @media (max-width: 760px) {
     .hero { padding-top: 3.75rem; }
     .visits { top: -2.6rem; right: auto; left: 0; }
@@ -492,7 +494,7 @@
   <div class="hero-inner">
     <a class="visits" href="https://hits.sh/sujanchhetri.github.io/nepal-dynasties/" title="Visitor stats">
       <span class="visits-label">👁 Visitors</span>
-      <img src="https://hits.sh/sujanchhetri.github.io/nepal-dynasties.svg?style=flat-square&amp;label=views&amp;color=DC143C&amp;labelColor=003893" alt="Page view count" height="20" loading="eager">
+      <img src="https://hits.sh/sujanchhetri.github.io/nepal-dynasties.svg?style=flat-square&amp;label=total&amp;color=FBF7F0&amp;labelColor=002A6E" alt="Page view count" height="20" loading="eager">
     </a>
     <img class="flag" src="assets/nepal-flag.svg" width="120" height="150" alt="The flag of Nepal">
     <div>
