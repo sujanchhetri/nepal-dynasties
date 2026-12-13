@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynasties of Nepal — नेपालका राजवंशहरू</title>
+<meta name="description" content="A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to the Republic, with BS and AD dates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #DC143C;
+    --crimson-dark: #a80f2e;
+    --crimson-soft: #fde7ec;
+    --blue: #003893;
+    --blue-soft: #e6ecf7;
+    --amber: #a86400;
+    --amber-soft: #fbf0dd;
+    --grey-soft: #eeebe7;
+    --paper: #fbf7f0;
+    --card: #fff;
+    --ink: #1d1a17;
+    --muted: #6b635a;
+    --line: #d9cfc2;
+    --done: #1f7a4d;
+    --r: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font-family: "Mukta", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    counter-reset: total learned;
+    padding-bottom: 5rem;
+  }
+  [lang="ne"] { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  a { color: var(--blue); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--crimson);
+    color: #fff;
+    border-bottom: 8px solid var(--blue);
+    padding: 2.5rem 1rem 2rem;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+  /* Double-pennant shape, a nod to the flag */
+  .pennant {
+    flex: none;
+    width: 74px;
+    height: 92px;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 46%, 42% 46%, 100% 100%, 0 100%);
+    position: relative;
+  }
+  .pennant::after {
+    content: "";
+    position: absolute;
+    inset: 7px 9px 7px 7px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 46%, 42% 46%, 100% 100%, 0 100%);
+  }
+  .eyebrow { margin: 0; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; opacity: .85; }
+  .hero h1 { margin: .15rem 0; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.05; }
+  .hero .np { margin: 0; font-size: 1.35rem; }
+  .hero .sub { margin: .5rem 0 0; max-width: 44rem; opacity: .92; }
+
+  /* ---------- Sticky dynasty nav ---------- */
+  .dyn-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(251, 247, 240, .96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .dyn-nav ul {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: .55rem 1rem;
+    list-style: none;
+    display: flex;
+    gap: .4rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .dyn-nav a {
+    display: block;
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--blue);
+    border: 1.5px solid var(--blue);
+    border-radius: 999px;
+    padding: .15rem .75rem;
+  }
+  .dyn-nav a:hover, .dyn-nav a:focus-visible { background: var(--blue); color: #fff; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+  h2.section-title { color: var(--blue); font-size: 1.6rem; margin: 2.25rem 0 .75rem; }
+
+  /* ---------- Overview bar ---------- */
+  .overview { margin-top: 1.5rem; }
+  .bar {
+    display: flex;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .85rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--paper);
+  }
+  .seg:last-child { border-right: 0; }
+  .seg:hover { filter: brightness(1.12); }
+  .seg-licchavi { background: #7a2a3a; }
+  .seg-thakuri  { background: #9c5a2e; }
+  .seg-malla    { background: var(--crimson); }
+  .seg-shah     { background: var(--blue); }
+  .seg-republic { background: #1f7a4d; }
+  .seg-republic span { display: none; }
+  .rana-row { position: relative; height: 26px; margin-top: 4px; }
+  .rana-seg {
+    position: absolute;
+    top: 0;
+    height: 22px;
+    background: repeating-linear-gradient(45deg, var(--blue), var(--blue) 5px, #2a5bb0 5px, #2a5bb0 10px);
+    border-radius: 4px;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scale { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+  .bar-note { font-size: .85rem; color: var(--muted); margin: .4rem 0 0; }
+
+  /* ---------- Contents table ---------- */
+  .toc-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+  table.toc { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .toc th, .toc td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .toc th { background: var(--blue); color: #fff; font-weight: 700; font-size: .85rem; }
+  .toc tr:last-child td { border-bottom: 0; }
+  .toc tbody tr:nth-child(even) { background: #faf7f2; }
+  .toc td:first-child { color: var(--crimson); font-weight: 800; }
+  .toc a { font-weight: 700; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .9rem 0 0; }
+
+  /* ---------- Dynasty sections ---------- */
+  .dynasty {
+    margin-top: 3rem;
+    counter-reset: dtotal dlearned;
+  }
+  .dyn-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--blue);
+    color: #fff;
+    border-radius: var(--r);
+    padding: 1rem 1.2rem;
+    border-left: 8px solid var(--crimson);
+  }
+  .dyn-head .num { font-size: 2rem; font-weight: 800; line-height: 1; opacity: .55; }
+  .dyn-head h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; }
+  .dyn-head .np { margin: .1rem 0 0; font-size: 1.1rem; opacity: .92; }
+  .dyn-head .range { margin: .15rem 0 0; font-size: .85rem; font-weight: 700; opacity: .8; }
+  .dyn-head .summary { margin: .4rem 0 0; font-size: .95rem; opacity: .95; max-width: 46rem; }
+  .dyn-head .recent { display: block; font-style: italic; font-size: .8rem; opacity: .8; margin-top: .2rem; }
+
+  .rulers { list-style: none; margin: 1.25rem 0 0; padding: 0; position: relative; }
+  .rulers::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: .55rem;
+    border-left: 3px solid var(--line);
+  }
+  .rulers > li { position: relative; padding-left: 2.2rem; margin-bottom: .9rem; }
+  .rulers > li::before {
+    content: "";
+    position: absolute;
+    left: .15rem;
+    top: 1.1rem;
+    width: .95rem; height: .95rem;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 3px solid var(--crimson);
+    z-index: 1;
+  }
+  .rulers > li:has(.learn:checked)::before { background: var(--done); border-color: var(--done); }
+
+  /* Zig-zag timeline on wide screens */
+  @media (min-width: 900px) {
+    .rulers::before { left: 50%; transform: translateX(-1.5px); }
+    .rulers > li { width: 50%; padding-left: 0; padding-right: 2rem; }
+    .rulers > li::before { left: auto; right: -.48rem; }
+    .rulers > li:nth-child(even) { margin-left: 50%; padding-right: 0; padding-left: 2rem; }
+    .rulers > li:nth-child(even)::before { right: auto; left: -.48rem; }
+    .rulers > li:not(:first-child) { margin-top: -4rem; }
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--r);
+    padding: .8rem 1rem .75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
+    transition: background .2s, border-color .2s;
+  }
+  .card.t-founder { border-top-color: var(--crimson); }
+  .card.t-last    { border-top-color: #8a8178; }
+  .card.t-legend  { border-top-color: var(--amber); border-style: dashed; border-top-style: solid; }
+  .year { display: flex; flex-wrap: wrap; gap: .1rem .7rem; margin: 0; font-size: .82rem; font-weight: 700; color: var(--muted); }
+  .year .ad { color: var(--crimson-dark); }
+  .card h3 { margin: .15rem 0 0; font-size: 1.08rem; line-height: 1.25; }
+  .card .np { margin: .05rem 0 0; color: var(--blue); font-size: 1rem; }
+  .card .why { margin: .4rem 0 .6rem; font-size: .9rem; color: #3d3832; }
+  .card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .tag.t-founder { background: var(--crimson-soft); color: var(--crimson-dark); }
+  .tag.t-key     { background: var(--blue-soft); color: var(--blue); }
+  .tag.t-last    { background: var(--grey-soft); color: #5a534c; }
+  .tag.t-legend  { background: var(--amber-soft); color: var(--amber); }
+
+  /* CSS-only learned toggle + counters */
+  .learn {
+    position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+    counter-increment: total dtotal;
+  }
+  .learn:checked { counter-increment: total learned dtotal dlearned; }
+  .learn-btn {
+    cursor: pointer; user-select: none;
+    font-size: .78rem; font-weight: 700;
+    padding: .2rem .65rem; border-radius: 999px;
+    border: 1.5px solid var(--line); color: var(--muted); background: #fff;
+    transition: all .15s;
+  }
+  .learn-btn:hover { border-color: var(--done); color: var(--done); }
+  .learn-btn::before { content: "○ "; }
+  .learn-btn .done { display: none; }
+  .learn:focus-visible ~ .card-foot .learn-btn { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .learn:checked ~ .card-foot .learn-btn { background: var(--done); border-color: var(--done); color: #fff; }
+  .learn:checked ~ .card-foot .learn-btn::before { content: "✓ "; }
+  .learn:checked ~ .card-foot .learn-btn .todo { display: none; }
+  .learn:checked ~ .card-foot .learn-btn .done { display: inline; }
+  .card:has(.learn:checked) { background: #f3faf6; border-color: #bfe0cd; }
+
+  .dyn-foot { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin: .25rem 0 0; }
+  .dyn-count::after { content: counter(dlearned) " / " counter(dtotal) " learned in this dynasty"; }
+  .dyn-foot a { font-weight: 700; text-decoration: none; }
+
+  .progress {
+    position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%);
+    background: var(--crimson); color: #fff;
+    padding: .55rem 1.25rem; border-radius: 999px;
+    font-weight: 700; font-size: .95rem; white-space: nowrap;
+    border: 3px solid var(--blue);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+    z-index: 30;
+  }
+  .progress::after { content: counter(learned) " / " counter(total) " rulers learned"; }
+  body:not(:has(.learn:not(:checked))) .progress { background: var(--done); }
+  body:not(:has(.learn:not(:checked))) .progress::before { content: "🎉 "; }
+
+  /* ---------- Site footer ---------- */
+  body { padding-bottom: 0; }
+  .site-footer {
+    margin-top: 4rem;
+    background: var(--blue);
+    color: #e8edf7;
+    border-top: 8px solid var(--crimson);
+    font-size: .92rem;
+  }
+  .foot-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1.1fr 1fr;
+    gap: 2rem;
+  }
+  .site-footer h2 {
+    margin: 0 0 .6rem;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 2px solid var(--crimson);
+    padding-bottom: .3rem;
+    display: inline-block;
+  }
+  .site-footer p { margin: 0 0 .6rem; }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover, .site-footer a:focus-visible { text-decoration: underline; }
+  .foot-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  .foot-brand strong { display: block; color: #fff; font-size: 1.15rem; line-height: 1.1; }
+  .foot-brand span { font-size: 1rem; opacity: .9; }
+  .pennant.small { width: 36px; height: 45px; background: var(--crimson); }
+  .pennant.small::after { inset: 4px 5px 4px 4px; background: #fff; }
+  .foot-ne { font-size: 1.05rem; color: #fff; }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .foot-links.two-col { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  /* Reuse the nav labels but drop the pill style */
+  .foot-links a { display: inline; border: 0; padding: 0; font-weight: 500; font-size: inherit; }
+  .foot-note {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    font-size: .82rem;
+    opacity: .8;
+  }
+  .foot-note p { margin: 0; }
+  .foot-bottom {
+    background: #002a6e;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    padding: .9rem max(1rem, calc((100% - 1100px) / 2 + 1rem)) 5rem;
+    font-size: .85rem;
+  }
+  .foot-bottom p { margin: 0; }
+  .to-top { font-weight: 700; }
+  @media (max-width: 900px) {
+    .foot-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .foot-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .pennant { width: 48px; height: 60px; }
+    .pennant::after { inset: 5px 6px 5px 5px; }
+    .hero-inner { gap: 1rem; }
+    .dyn-head .num { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="pennant" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow">Timeline of rulers</p>
+      <h1>Dynasties of Nepal</h1>
+      <p class="np" lang="ne">नेपालका राजवंशहरू</p>
+      <p class="sub">10 dynasties and 51 rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="dyn-nav" aria-label="Dynasties">
+  <ul>
+<li><a href="#gopal">Gopal</a></li>
+<li><a href="#mahishpal">Mahishpal</a></li>
+<li><a href="#kirat">Kirat</a></li>
+<li><a href="#licchavi">Licchavi</a></li>
+<li><a href="#thakuri">Thakuri / transitional period</a></li>
+<li><a href="#malla">Malla</a></li>
+<li><a href="#regional">Regional kingdoms</a></li>
+<li><a href="#shah">Shah</a></li>
+<li><a href="#rana">Rana prime ministers</a></li>
+<li><a href="#republic">Federal Democratic Republic</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="overview" aria-labelledby="ov-title">
+    <h2 class="section-title" id="ov-title">At a glance</h2>
+    <div class="bar">
+<a class="seg seg-licchavi" href="#licchavi" style="width:29.46%" title="Licchavi 400–879 AD"><span>Licchavi</span></a>
+<a class="seg seg-thakuri" href="#thakuri" style="width:19.74%" title="Thakuri 879–1200 AD"><span>Thakuri</span></a>
+<a class="seg seg-malla" href="#malla" style="width:34.99%" title="Malla 1200–1769 AD"><span>Malla</span></a>
+<a class="seg seg-shah" href="#shah" style="width:14.70%" title="Shah 1769–2008 AD"><span>Shah</span></a>
+<a class="seg seg-republic" href="#republic" style="width:1.11%" title="Rep. 2008–2026 AD"><span>Rep.</span></a>
+    </div>
+    <div class="rana-row">
+      <a class="rana-seg" href="#rana" style="left:88.93%;width:6.46%" title="Rana prime ministers 1846–1951 AD">Rana</a>
+    </div>
+    <div class="scale"><span>400 AD</span><span>800</span><span>1200</span><span>1600</span><span>2026</span></div>
+    <p class="bar-note">The bar is drawn to scale from 400 AD. The Gopal, Mahishpal and Kirat dynasties come earlier, and their dates are legendary. The Rana prime ministers (striped) ruled alongside the Shah kings. The green sliver at the end is the Republic.</p>
+  </section>
+
+  <section id="contents" aria-labelledby="toc-title">
+    <h2 class="section-title" id="toc-title">Contents</h2>
+    <div class="toc-wrap">
+      <table class="toc">
+        <thead><tr><th>#</th><th>Dynasty</th><th>नाम</th><th>Period (AD)</th><th>Period (BS)</th><th>Rulers</th></tr></thead>
+        <tbody>
+<tr><td>1</td><td><a href="#gopal">Gopal dynasty</a></td><td lang="ne">गोपाल वंश</td><td>Legendary</td><td>—</td><td>1</td></tr>
+<tr><td>2</td><td><a href="#mahishpal">Mahishpal (Abhir) dynasty</a></td><td lang="ne">महिषपाल वंश</td><td>Legendary</td><td>—</td><td>1</td></tr>
+<tr><td>3</td><td><a href="#kirat">Kirat dynasty</a></td><td lang="ne">किरात वंश</td><td>Before c. 300 AD</td><td>—</td><td>3</td></tr>
+<tr><td>4</td><td><a href="#licchavi">Licchavi dynasty</a></td><td lang="ne">लिच्छवि वंश</td><td>c. 400 – 879 AD</td><td>c. 457 – 936</td><td>5</td></tr>
+<tr><td>5</td><td><a href="#thakuri">Thakuri / transitional period</a></td><td lang="ne">ठकुरी वंश</td><td>c. 879 – 1200 AD</td><td>c. 936 – 1257</td><td>2</td></tr>
+<tr><td>6</td><td><a href="#malla">Malla dynasty</a></td><td lang="ne">मल्ल वंश</td><td>1200 – 1769 AD</td><td>1257 – 1826</td><td>9</td></tr>
+<tr><td>7</td><td><a href="#regional">Regional kingdoms</a></td><td lang="ne">क्षेत्रीय राज्यहरू</td><td>c. 1097 – 1790s AD</td><td>c. 1154 – 1850s</td><td>4</td></tr>
+<tr><td>8</td><td><a href="#shah">Shah dynasty</a></td><td lang="ne">शाह वंश</td><td>1559 – 2008 AD</td><td>1616 – 2065</td><td>13</td></tr>
+<tr><td>9</td><td><a href="#rana">Rana prime ministers</a></td><td lang="ne">राणा शासन</td><td>1846 – 1951 AD</td><td>1903 – 2008</td><td>10</td></tr>
+<tr><td>10</td><td><a href="#republic">Federal Democratic Republic</a></td><td lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</td><td>2008 AD – today</td><td>2065 – today</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="legend" aria-label="Tag legend">
+      <li><span class="tag t-founder">Founder</span></li>
+      <li><span class="tag t-key">Key ruler</span></li>
+      <li><span class="tag t-last">Last ruler</span></li>
+      <li><span class="tag t-legend">Legend</span></li>
+    </ul>
+  </section>
+
+    <section class="dynasty" id="gopal">
+      <header class="dyn-head">
+        <span class="num">01</span>
+        <div>
+          <h2>Gopal dynasty</h2>
+          <p class="np" lang="ne">गोपाल वंश</p>
+          <p class="range">Legendary · BS —</p>
+          <p class="summary">Cowherd kings who, in the old chronicles, were the Valley&#x27;s first rulers.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-legend">
+            <input type="checkbox" class="learn" id="gopal-0">
+            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
+            <h3>Bhuktaman</h3>
+            <p class="np" lang="ne">भुक्तमान</p>
+            <p class="why">In legend the sage Ne Muni chose this cowherd as the first king. One theory says the name &#x27;Nepal&#x27; comes from Ne Muni.</p>
+            <div class="card-foot">
+              <span class="tag t-legend">Legend</span>
+              <label class="learn-btn" for="gopal-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="mahishpal">
+      <header class="dyn-head">
+        <span class="num">02</span>
+        <div>
+          <h2>Mahishpal (Abhir) dynasty</h2>
+          <p class="np" lang="ne">महिषपाल वंश</p>
+          <p class="range">Legendary · BS —</p>
+          <p class="summary">Buffalo-herder kings from the plains. The chronicles say they replaced the Gopals.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-legend">
+            <input type="checkbox" class="learn" id="mahishpal-0">
+            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
+            <h3>Bara Singh, Jaya Singh, Bhuwan Singh</h3>
+            <p class="np" lang="ne">बरसिंह, जयसिंह, भुवनसिंह</p>
+            <p class="why">The three kings the chronicles name. The Kirats are said to have defeated the last of them.</p>
+            <div class="card-foot">
+              <span class="tag t-legend">Legend</span>
+              <label class="learn-btn" for="mahishpal-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="kirat">
+      <header class="dyn-head">
+        <span class="num">03</span>
+        <div>
+          <h2>Kirat dynasty</h2>
+          <p class="np" lang="ne">किरात वंश</p>
+          <p class="range">Before c. 300 AD · BS —</p>
+          <p class="summary">Chronicles list about 29 to 32 Kirat kings. Today&#x27;s Rai, Limbu and other Kirati peoples trace their roots to them.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="kirat-0">
+            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
+            <h3>Yalambar</h3>
+            <p class="np" lang="ne">यलम्बर</p>
+            <p class="why">Remembered as the first Kirat king. Legends link him to the Mahabharata.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="kirat-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-legend">
+            <input type="checkbox" class="learn" id="kirat-1">
+            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
+            <h3>Jitedasti</h3>
+            <p class="np" lang="ne">जितेदास्ति</p>
+            <p class="why">The seventh king. Tradition says the Buddha visited the Valley during his reign.</p>
+            <div class="card-foot">
+              <span class="tag t-legend">Legend</span>
+              <label class="learn-btn" for="kirat-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="kirat-2">
+            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
+            <h3>Gasti</h3>
+            <p class="np" lang="ne">गस्ती</p>
+            <p class="why">The last Kirat king, defeated by the Licchavis according to the chronicles.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="kirat-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="licchavi">
+      <header class="dyn-head">
+        <span class="num">04</span>
+        <div>
+          <h2>Licchavi dynasty</h2>
+          <p class="np" lang="ne">लिच्छवि वंश</p>
+          <p class="range">c. 400 – 879 AD · BS c. 457 – 936</p>
+          <p class="summary">The first rulers to leave dated stone inscriptions. Their trading kingdom sat between India and Tibet.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="licchavi-0">
+            <p class="year"><span class="ad">c. 400 AD</span><span class="bs">BS c. 457</span></p>
+            <h3>Vrishadeva</h3>
+            <p class="np" lang="ne">वृषदेव</p>
+            <p class="why">An early Licchavi king, remembered as a patron of Buddhism.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="licchavi-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="licchavi-1">
+            <p class="year"><span class="ad">c. 464 – 505 AD</span><span class="bs">BS c. 521 – 562</span></p>
+            <h3>Manadeva I</h3>
+            <p class="np" lang="ne">मानदेव प्रथम</p>
+            <p class="why">His Changu Narayan pillar (464 AD) is Nepal&#x27;s oldest dated inscription.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="licchavi-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="licchavi-2">
+            <p class="year"><span class="ad">c. 605 – 621 AD</span><span class="bs">BS c. 662 – 678</span></p>
+            <h3>Amshuverma</h3>
+            <p class="np" lang="ne">अंशुवर्मा</p>
+            <p class="why">A powerful ruler, sometimes counted as Thakuri. His daughter Bhrikuti is said to have married Tibet&#x27;s king Songtsen Gampo.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="licchavi-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="licchavi-3">
+            <p class="year"><span class="ad">c. 643 – 679 AD</span><span class="bs">BS c. 700 – 736</span></p>
+            <h3>Narendradeva</h3>
+            <p class="np" lang="ne">नरेन्द्रदेव</p>
+            <p class="why">Restored Licchavi rule with Tibetan help and built ties with Tang China.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="licchavi-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="licchavi-4">
+            <p class="year"><span class="ad">c. 713 – 733 AD</span><span class="bs">BS c. 770 – 790</span></p>
+            <h3>Jayadeva II</h3>
+            <p class="np" lang="ne">जयदेव द्वितीय</p>
+            <p class="why">His Pashupati inscription records the dynasty&#x27;s family line.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="licchavi-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="thakuri">
+      <header class="dyn-head">
+        <span class="num">05</span>
+        <div>
+          <h2>Thakuri / transitional period</h2>
+          <p class="np" lang="ne">ठकुरी वंश</p>
+          <p class="range">c. 879 – 1200 AD · BS c. 936 – 1257</p>
+          <p class="summary">A little-recorded period between the Licchavis and the Mallas.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="thakuri-0">
+            <p class="year"><span class="ad">879 AD</span><span class="bs">BS c. 936</span></p>
+            <h3>Raghavadeva</h3>
+            <p class="np" lang="ne">राघवदेव</p>
+            <p class="why">The Nepal Sambat calendar begins during his reign. Tradition credits Sankhadhar Sakhwa with starting it.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="thakuri-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-legend">
+            <input type="checkbox" class="learn" id="thakuri-1">
+            <p class="year"><span class="ad">c. 10th c. AD</span><span class="bs">BS c. 11th c.</span></p>
+            <h3>Gunakamadeva</h3>
+            <p class="np" lang="ne">गुणकामदेव</p>
+            <p class="why">Legend credits him with founding Kantipur, today&#x27;s Kathmandu.</p>
+            <div class="card-foot">
+              <span class="tag t-legend">Legend</span>
+              <label class="learn-btn" for="thakuri-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="malla">
+      <header class="dyn-head">
+        <span class="num">06</span>
+        <div>
+          <h2>Malla dynasty</h2>
+          <p class="np" lang="ne">मल्ल वंश</p>
+          <p class="range">1200 – 1769 AD · BS 1257 – 1826</p>
+          <p class="summary">The golden age of Newar art. After 1482 the Valley split into the kingdoms of Kathmandu, Patan and Bhaktapur.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="malla-0">
+            <p class="year"><span class="ad">1200 – 1216 AD</span><span class="bs">BS 1257 – 1273</span></p>
+            <h3>Ari Malla</h3>
+            <p class="np" lang="ne">अरिमल्ल</p>
+            <p class="why">The first Valley king to take the title &#x27;Malla&#x27;.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="malla-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="malla-1">
+            <p class="year"><span class="ad">1382 – 1395 AD</span><span class="bs">BS 1439 – 1452</span></p>
+            <h3>Jayasthiti Malla</h3>
+            <p class="np" lang="ne">जयस्थिति मल्ल</p>
+            <p class="why">Set out a social and legal code that shaped Newar society for centuries.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="malla-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="malla-2">
+            <p class="year"><span class="ad">1428 – 1482 AD</span><span class="bs">BS 1485 – 1539</span></p>
+            <h3>Yaksha Malla</h3>
+            <p class="np" lang="ne">यक्ष मल्ल</p>
+            <p class="why">Expanded the kingdom. After his death his sons divided the Valley.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="malla-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="malla-3">
+            <p class="year"><span class="ad">1619 – 1661 AD</span><span class="bs">BS 1676 – 1718</span></p>
+            <h3>Siddhi Narasimha Malla (Patan)</h3>
+            <p class="np" lang="ne">सिद्धिनरसिंह मल्ल</p>
+            <p class="why">Built Patan&#x27;s stone Krishna Mandir.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="malla-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="malla-4">
+            <p class="year"><span class="ad">1641 – 1674 AD</span><span class="bs">BS 1698 – 1731</span></p>
+            <h3>Pratap Malla (Kathmandu)</h3>
+            <p class="np" lang="ne">प्रताप मल्ल</p>
+            <p class="why">The poet-king who built Rani Pokhari and added to Hanuman Dhoka.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="malla-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="malla-5">
+            <p class="year"><span class="ad">1696 – 1722 AD</span><span class="bs">BS 1753 – 1779</span></p>
+            <h3>Bhupatindra Malla (Bhaktapur)</h3>
+            <p class="np" lang="ne">भूपतीन्द्र मल्ल</p>
+            <p class="why">Built the five-storey Nyatapola temple and the 55-Window Palace.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="malla-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="malla-6">
+            <p class="year"><span class="ad">1735 – 1768 AD</span><span class="bs">BS 1792 – 1825</span></p>
+            <h3>Jaya Prakash Malla (Kathmandu)</h3>
+            <p class="np" lang="ne">जयप्रकाश मल्ल</p>
+            <p class="why">Built the Kumari Ghar. He lost Kathmandu to Prithvi Narayan Shah in 1768.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="malla-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="malla-7">
+            <p class="year"><span class="ad">1765 – 1768 AD</span><span class="bs">BS 1822 – 1825</span></p>
+            <h3>Tej Narasimha Malla (Patan)</h3>
+            <p class="np" lang="ne">तेजनरसिंह मल्ल</p>
+            <p class="why">The last king of Patan.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="malla-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="malla-8">
+            <p class="year"><span class="ad">1722 – 1769 AD</span><span class="bs">BS 1779 – 1826</span></p>
+            <h3>Ranajit Malla (Bhaktapur)</h3>
+            <p class="np" lang="ne">रणजित मल्ल</p>
+            <p class="why">The last Malla king. Bhaktapur fell in 1769.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="malla-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="regional">
+      <header class="dyn-head">
+        <span class="num">07</span>
+        <div>
+          <h2>Regional kingdoms</h2>
+          <p class="np" lang="ne">क्षेत्रीय राज्यहरू</p>
+          <p class="range">c. 1097 – 1790s AD · BS c. 1154 – 1850s</p>
+          <p class="summary">Kingdoms that ruled other parts of today&#x27;s Nepal outside the Valley.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="regional-0">
+            <p class="year"><span class="ad">1097 – 1324 AD</span><span class="bs">BS c. 1154 – 1381</span></p>
+            <h3>Karnat dynasty of Simraungadh</h3>
+            <p class="np" lang="ne">कर्णाट वंश</p>
+            <p class="why">Founded by Nanyadeva in the Mithila plains. Harisimhadeva fled to the hills in 1324.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="regional-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="regional-1">
+            <p class="year"><span class="ad">c. 12th – 14th c. AD</span><span class="bs">BS c. 13th – 15th c.</span></p>
+            <h3>Khas Malla kingdom (Sinja)</h3>
+            <p class="np" lang="ne">खस मल्ल राज्य</p>
+            <p class="why">A Karnali empire whose kings included Ripu Malla (Lumbini inscription, 1312) and Prithvi Malla. Early Nepali (Khas) writing comes from its records.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="regional-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="regional-2">
+            <p class="year"><span class="ad">c. 16th – 18th c. AD</span><span class="bs">BS c. 17th – 19th c.</span></p>
+            <h3>Sen dynasty (Palpa, Makwanpur)</h3>
+            <p class="np" lang="ne">सेन वंश</p>
+            <p class="why">Mukunda Sen of Palpa built a large hill kingdom. Later branches ruled Makwanpur and Vijayapur.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="regional-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="regional-3">
+            <p class="year"><span class="ad">Until 1790s AD</span><span class="bs">BS Until 1850s</span></p>
+            <h3>Baise and Chaubise principalities</h3>
+            <p class="np" lang="ne">बाइसे र चौबीसे राज्य</p>
+            <p class="why">The 22 and 24 small hill states of the west, absorbed during unification.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="regional-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="shah">
+      <header class="dyn-head">
+        <span class="num">08</span>
+        <div>
+          <h2>Shah dynasty</h2>
+          <p class="np" lang="ne">शाह वंश</p>
+          <p class="range">1559 – 2008 AD · BS 1616 – 2065</p>
+          <p class="summary">Kings of Gorkha from 1559 and of unified Nepal from 1768 until the monarchy was abolished.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="shah-0">
+            <p class="year"><span class="ad">1559 – 1570 AD</span><span class="bs">BS 1616 – 1627</span></p>
+            <h3>Drabya Shah</h3>
+            <p class="np" lang="ne">द्रव्य शाह</p>
+            <p class="why">Founded the kingdom of Gorkha.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="shah-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-1">
+            <p class="year"><span class="ad">1743 – 1775 AD</span><span class="bs">BS 1799 – 1831</span></p>
+            <h3>Prithvi Narayan Shah</h3>
+            <p class="np" lang="ne">पृथ्वीनारायण शाह</p>
+            <p class="why">Took Kathmandu in 1768 and unified Nepal. Remembered for his Dibya Upadesh teachings.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-2">
+            <p class="year"><span class="ad">1775 – 1777 AD</span><span class="bs">BS 1831 – 1834</span></p>
+            <h3>Pratap Singh Shah</h3>
+            <p class="np" lang="ne">प्रतापसिंह शाह</p>
+            <p class="why">A short reign that continued his father&#x27;s campaigns.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-3">
+            <p class="year"><span class="ad">1777 – 1799 AD</span><span class="bs">BS 1834 – 1855</span></p>
+            <h3>Rana Bahadur Shah</h3>
+            <p class="np" lang="ne">रणबहादुर शाह</p>
+            <p class="why">Expansion continued under regents. He abdicated and was killed in 1806.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-4">
+            <p class="year"><span class="ad">1799 – 1816 AD</span><span class="bs">BS 1855 – 1873</span></p>
+            <h3>Girvan Yuddha Bikram Shah</h3>
+            <p class="np" lang="ne">गीर्वाणयुद्ध विक्रम शाह</p>
+            <p class="why">Reigned during the Anglo-Nepal War and the Sugauli Treaty.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-5">
+            <p class="year"><span class="ad">1816 – 1847 AD</span><span class="bs">BS 1873 – 1904</span></p>
+            <h3>Rajendra Bikram Shah</h3>
+            <p class="np" lang="ne">राजेन्द्र विक्रम शाह</p>
+            <p class="why">Court faction-fighting under him led to the Kot massacre (1846).</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-6">
+            <p class="year"><span class="ad">1847 – 1881 AD</span><span class="bs">BS 1904 – 1938</span></p>
+            <h3>Surendra Bikram Shah</h3>
+            <p class="np" lang="ne">सुरेन्द्र विक्रम शाह</p>
+            <p class="why">The first king to reign while the Rana prime ministers held real power.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-7">
+            <p class="year"><span class="ad">1881 – 1911 AD</span><span class="bs">BS 1938 – 1968</span></p>
+            <h3>Prithvi Bir Bikram Shah</h3>
+            <p class="np" lang="ne">पृथ्वीवीर विक्रम शाह</p>
+            <p class="why">A figurehead king under Rana rule.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-8">
+            <p class="year"><span class="ad">1911 – 1955 AD</span><span class="bs">BS 1968 – 2011</span></p>
+            <h3>Tribhuvan</h3>
+            <p class="np" lang="ne">त्रिभुवन</p>
+            <p class="why">Fled to India in 1950 and returned in 1951 as Rana rule ended.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-9">
+            <p class="year"><span class="ad">1955 – 1972 AD</span><span class="bs">BS 2011 – 2028</span></p>
+            <h3>Mahendra</h3>
+            <p class="np" lang="ne">महेन्द्र</p>
+            <p class="why">Dissolved parliament in 1960 and brought in the Panchayat system.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-9"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-10">
+            <p class="year"><span class="ad">1972 – 2001 AD</span><span class="bs">BS 2028 – 2058</span></p>
+            <h3>Birendra</h3>
+            <p class="np" lang="ne">वीरेन्द्र</p>
+            <p class="why">Accepted constitutional monarchy in 1990. Killed in the 2001 palace massacre.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-10"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="shah-11">
+            <p class="year"><span class="ad">June 2001 AD</span><span class="bs">BS 2058</span></p>
+            <h3>Dipendra</h3>
+            <p class="np" lang="ne">दीपेन्द्र</p>
+            <p class="why">Declared king while in a coma after the palace massacre, which an official inquiry blamed on him. He died three days later.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="shah-11"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="shah-12">
+            <p class="year"><span class="ad">2001 – 2008 AD</span><span class="bs">BS 2058 – 2065</span></p>
+            <h3>Gyanendra</h3>
+            <p class="np" lang="ne">ज्ञानेन्द्र</p>
+            <p class="why">The last king (briefly also a child king in 1950–51). He took direct rule in 2005, and the monarchy was abolished in 2008.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="shah-12"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="rana">
+      <header class="dyn-head">
+        <span class="num">09</span>
+        <div>
+          <h2>Rana prime ministers</h2>
+          <p class="np" lang="ne">राणा शासन</p>
+          <p class="range">1846 – 1951 AD · BS 1903 – 2008</p>
+          <p class="summary">Hereditary prime ministers who held real power while the Shah kings reigned. This dynasty overlaps the Shah one.</p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="rana-0">
+            <p class="year"><span class="ad">1846 – 1877 AD</span><span class="bs">BS 1903 – 1933</span></p>
+            <h3>Jung Bahadur Rana</h3>
+            <p class="np" lang="ne">जङ्गबहादुर राणा</p>
+            <p class="why">Seized power in the Kot massacre and issued the Muluki Ain legal code (1854). He visited Britain in 1850.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="rana-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-1">
+            <p class="year"><span class="ad">1856 – 1857 AD</span><span class="bs">BS 1913 – 1914</span></p>
+            <h3>Bam Bahadur Kunwar</h3>
+            <p class="np" lang="ne">बमबहादुर कुँवर</p>
+            <p class="why">Briefly prime minister in the middle of Jung Bahadur&#x27;s rule.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-2">
+            <p class="year"><span class="ad">1877 – 1885 AD</span><span class="bs">BS 1933 – 1942</span></p>
+            <h3>Ranodip Singh Kunwar</h3>
+            <p class="np" lang="ne">रणोद्दीप सिंह कुँवर</p>
+            <p class="why">Killed by his nephews, the Shumsher brothers.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-3">
+            <p class="year"><span class="ad">1885 – 1901 AD</span><span class="bs">BS 1942 – 1957</span></p>
+            <h3>Bir Shumsher</h3>
+            <p class="np" lang="ne">वीर शमशेर</p>
+            <p class="why">Founded Bir Hospital (1889), Nepal&#x27;s first modern hospital.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-4">
+            <p class="year"><span class="ad">1901 AD</span><span class="bs">BS 1957 – 1958</span></p>
+            <h3>Dev Shumsher</h3>
+            <p class="np" lang="ne">देव शमशेर</p>
+            <p class="why">A reformer who started Gorkhapatra. He was ousted after a few months.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-5">
+            <p class="year"><span class="ad">1901 – 1929 AD</span><span class="bs">BS 1958 – 1986</span></p>
+            <h3>Chandra Shumsher</h3>
+            <p class="np" lang="ne">चन्द्र शमशेर</p>
+            <p class="why">Built Singha Durbar and founded Tri-Chandra College. He abolished sati (1920) and slavery (1924).</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-6">
+            <p class="year"><span class="ad">1929 – 1932 AD</span><span class="bs">BS 1986 – 1989</span></p>
+            <h3>Bhim Shumsher</h3>
+            <p class="np" lang="ne">भीम शमशेर</p>
+            <p class="why">A short term as prime minister.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-7">
+            <p class="year"><span class="ad">1932 – 1945 AD</span><span class="bs">BS 1989 – 2002</span></p>
+            <h3>Juddha Shumsher</h3>
+            <p class="np" lang="ne">जुद्ध शमशेर</p>
+            <p class="why">Led rebuilding after the 1934 earthquake and founded Nepal Bank (1937).</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="rana-8">
+            <p class="year"><span class="ad">1945 – 1948 AD</span><span class="bs">BS 2002 – 2005</span></p>
+            <h3>Padma Shumsher</h3>
+            <p class="np" lang="ne">पद्म शमशेर</p>
+            <p class="why">Announced Nepal&#x27;s first written constitution, then resigned.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="rana-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-last">
+            <input type="checkbox" class="learn" id="rana-9">
+            <p class="year"><span class="ad">1948 – 1951 AD</span><span class="bs">BS 2005 – 2008</span></p>
+            <h3>Mohan Shumsher</h3>
+            <p class="np" lang="ne">मोहन शमशेर</p>
+            <p class="why">The last Rana prime minister. He stayed on in a coalition until November 1951.</p>
+            <div class="card-foot">
+              <span class="tag t-last">Last ruler</span>
+              <label class="learn-btn" for="rana-9"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+
+    <section class="dynasty" id="republic">
+      <header class="dyn-head">
+        <span class="num">10</span>
+        <div>
+          <h2>Federal Democratic Republic</h2>
+          <p class="np" lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</p>
+          <p class="range">2008 AD – today · BS 2065 – today</p>
+          <p class="summary">Presidents are heads of state, while the prime minister leads the government. Balendra Shah has been prime minister since March 2026. <span class="recent">Recent: the current office-holder may change.</span></p>
+        </div>
+      </header>
+      <ol class="rulers">
+        <li>
+          <article class="card t-founder">
+            <input type="checkbox" class="learn" id="republic-0">
+            <p class="year"><span class="ad">2008 – 2015 AD</span><span class="bs">BS 2065 – 2072</span></p>
+            <h3>Ram Baran Yadav</h3>
+            <p class="np" lang="ne">रामवरण यादव</p>
+            <p class="why">The first President of Nepal.</p>
+            <div class="card-foot">
+              <span class="tag t-founder">Founder</span>
+              <label class="learn-btn" for="republic-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="republic-1">
+            <p class="year"><span class="ad">2015 – 2023 AD</span><span class="bs">BS 2072 – 2079</span></p>
+            <h3>Bidya Devi Bhandari</h3>
+            <p class="np" lang="ne">विद्यादेवी भण्डारी</p>
+            <p class="why">The first woman President.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="republic-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card t-key">
+            <input type="checkbox" class="learn" id="republic-2">
+            <p class="year"><span class="ad">2023 AD – today</span><span class="bs">BS 2079 – today</span></p>
+            <h3>Ram Chandra Paudel</h3>
+            <p class="np" lang="ne">रामचन्द्र पौडेल</p>
+            <p class="why">The third and current President.</p>
+            <div class="card-foot">
+              <span class="tag t-key">Key ruler</span>
+              <label class="learn-btn" for="republic-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+    </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-col foot-about">
+      <div class="foot-brand">
+        <div class="pennant small" aria-hidden="true"></div>
+        <div>
+          <strong>Dynasties of Nepal</strong>
+          <span lang="ne">नेपालका राजवंशहरू</span>
+        </div>
+      </div>
+      <p>A free, open-source timeline of the people who ruled Nepal, from the legendary Gopal kings to the Republic. It is built for students, teachers and anyone curious about Nepal's past.</p>
+      <p class="foot-ne" lang="ne">नेपालको इतिहास सबैको हो।</p>
+    </div>
+
+    <nav class="foot-col" aria-label="Dynasties">
+      <h2>Dynasties</h2>
+      <ul class="foot-links two-col">
+<li><a href="#gopal">Gopal</a></li>
+<li><a href="#mahishpal">Mahishpal</a></li>
+<li><a href="#kirat">Kirat</a></li>
+<li><a href="#licchavi">Licchavi</a></li>
+<li><a href="#thakuri">Thakuri / transitional period</a></li>
+<li><a href="#malla">Malla</a></li>
+<li><a href="#regional">Regional kingdoms</a></li>
+<li><a href="#shah">Shah</a></li>
+<li><a href="#rana">Rana prime ministers</a></li>
+<li><a href="#republic">Federal Democratic Republic</a></li>
+      </ul>
+    </nav>
+
+    <div class="foot-col">
+      <h2>Sources &amp; reading</h2>
+      <ul class="foot-links">
+        <li>Department of Archaeology, Government of Nepal</li>
+        <li>CDC school social studies textbooks</li>
+        <li>Baburam Acharya's histories of Nepal</li>
+        <li>Dilli Raman Regmi, <em>Medieval Nepal</em></li>
+        <li>Mary Shepherd Slusser, <em>Nepal Mandala</em></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h2>Contribute</h2>
+      <p>Found a wrong date or a missing ruler? Corrections are welcome. Please include your source.</p>
+      <ul class="foot-links">
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties">View on GitHub</a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/issues/new">Report a mistake</a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/pulls">Open a pull request</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <p>Dates before about 1400 AD are approximate and differ between chronicles. BS years are converted from AD, and one AD year usually spans two BS years. This page shows key rulers, not every ruler.</p>
+  </div>
+
+  <div class="foot-bottom">
+    <p>© 2026 <a href="https://github.com/sujanchhetri">Sujan Chhetri</a> · MIT licence · Made with care for Nepal</p>
+    <a class="to-top" href="#top">↑ Back to top</a>
+  </div>
+</footer>
+
+<!-- Keep last: CSS counters only show increments from earlier elements. -->
+<div class="progress" aria-live="polite"></div>
+</body>
+</html>

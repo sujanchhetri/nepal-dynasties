@@ -1,0 +1,77 @@
+# Dynasties of Nepal — नेपालका राजवंशहरू
+
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-DC143C?style=for-the-badge)](https://sujanchhetri.github.io/nepal-dynasties/)
+![HTML](https://img.shields.io/badge/HTML-003893?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-003893?style=for-the-badge&logo=css3&logoColor=white)
+![No JavaScript](https://img.shields.io/badge/JavaScript-none-lightgrey?style=for-the-badge)
+
+A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. It is one HTML file with no JavaScript, styled in the colours of the Nepali flag. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
+
+## Screenshots
+
+| Desktop | Mobile |
+|---|---|
+| ![Desktop view](screenshots/desktop.png) | ![Mobile view](screenshots/mobile.png) |
+
+## Contents
+
+| # | Dynasty | नाम | Period (AD) | Rulers shown |
+|---|---|---|---|---|
+| 1 | Gopal dynasty | गोपाल वंश | Legendary | 1 |
+| 2 | Mahishpal (Abhir) dynasty | महिषपाल वंश | Legendary | 1 |
+| 3 | Kirat dynasty | किरात वंश | Before c. 300 | 3 |
+| 4 | Licchavi dynasty | लिच्छवि वंश | c. 400 – 879 | 5 |
+| 5 | Thakuri / transitional period | ठकुरी वंश | c. 879 – 1200 | 2 |
+| 6 | Malla dynasty | मल्ल वंश | 1200 – 1769 | 9 |
+| 7 | Regional kingdoms (Karnat, Khas Malla, Sen, Baise/Chaubise) | क्षेत्रीय राज्यहरू | c. 1097 – 1790s | 4 |
+| 8 | Shah dynasty | शाह वंश | 1559 – 2008 | 13 |
+| 9 | Rana prime ministers | राणा शासन | 1846 – 1951 | 10 |
+| 10 | Federal Democratic Republic (presidents) | संघीय लोकतान्त्रिक गणतन्त्र | 2008 – today | 3 |
+
+## Features
+
+- **At a glance:** a to-scale bar from 400 AD to today, with the Rana period shown as an overlay on the Shah period
+- **Contents table** with BS and AD periods and a ruler count for each dynasty
+- **Sticky dynasty nav** for jumping between sections
+- **Zig-zag timeline** on desktop that becomes a single vertical line on phones
+- **CSS-only "I've learned this" ticks**, with a counter for each dynasty and an overall counter (CSS counters and `:has()`)
+- **Ruler tags:** Founder, Key ruler, Last ruler and Legend
+- Nepali names set in Tiro Devanagari Hindi, with Mukta for the body text
+- Flag colours: crimson `#DC143C` and deep blue `#003893`
+
+> Ticks reset when the page reloads, because the page has no JavaScript or storage.
+
+## Deploy to GitHub Pages
+
+1. Push to `main`.
+2. Go to **Settings → Pages**, then set **Source** to `Deploy from a branch` and choose `main` / `root`.
+3. Your site will be live at `https://sujanchhetri.github.io/nepal-dynasties/`.
+
+## Contribute
+
+Nepal's history belongs to everyone. Corrections and new rulers are welcome. **नेपालको इतिहास सबैको हो। सुधार र सुझाव स्वागत छ।**
+
+**To add a ruler:**
+
+1. Fork the repo and create a branch, for example `add-shivadeva`.
+2. In `index.html`, copy an existing `<li><article class="card …">` block into the right dynasty, in date order.
+3. Give the checkbox a unique `id` (for example `licchavi-5`), and make sure the label's `for` matches it.
+4. Choose a tag class: `t-founder`, `t-key`, `t-last` or `t-legend`, on both the card and the tag.
+5. Update the ruler count in the Contents table.
+6. Open a pull request and **name your source**.
+
+**Guidelines:**
+
+- **Cite a source.** Good ones include Nepal's Department of Archaeology, Curriculum Development Centre (CDC) textbooks, and histories such as those by Baburam Acharya or Dilli Raman Regmi.
+- **Expect sources to disagree on early dates.** Reigns before about 1400 AD vary between chronicles, so mark them with "c.".
+- **Check BS conversions carefully.** BS runs about 56–57 years ahead of AD, and the BS new year falls in mid-April, so one AD year usually spans two BS years.
+- **Keep recent entries short and factual.**
+- Keep each note to one or two sentences.
+
+## Licence
+
+MIT.
+
+---
+
+**Topics:** `nepal` `history` `dynasties` `timeline` `education` `html` `css`
