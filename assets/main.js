@@ -213,7 +213,15 @@ function setupActiveNav() {
         const link = links.get(current);
         if (link) {
             link.classList.add("active");
-            link.scrollIntoView({ block: "nearest", inline: "center", behavior: reducedMotion ? "auto" : "smooth" });
+            // Scroll only the nav strip sideways. Never use scrollIntoView here:
+            // it also scrolls the page and fights the visitor's own scrolling.
+            const strip = link.closest("ul");
+            if (strip && strip.scrollWidth > strip.clientWidth) {
+                const lr = link.getBoundingClientRect();
+                const sr = strip.getBoundingClientRect();
+                const left = strip.scrollLeft + (lr.left - sr.left) - (strip.clientWidth - lr.width) / 2;
+                strip.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? "auto" : "smooth" });
+            }
         }
     }, { rootMargin: "-35% 0px -55% 0px" });
     sections.forEach((s) => observer.observe(s));
