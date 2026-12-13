@@ -12,6 +12,9 @@ use std::{fs, process};
 const DATA: &str = "data/dynasties.toml";
 const TEMPLATE: &str = "templates/index.html";
 const OUTPUT: &str = "index.html";
+/// Assets whose URLs get a content hash, so browsers never run a stale copy.
+const JS_ASSET: &str = "assets/main.js";
+const FLAG_ASSET: &str = "assets/nepal-flag.svg";
 
 /// Overview bar: drawn to scale between these years.
 const SCALE_START: f64 = 400.0;
@@ -99,6 +102,17 @@ fn esc(s: &str) -> String {
     out
 }
 
+/// Short, stable content hash (FNV-1a, 32-bit) for cache-busting asset URLs.
+fn version_of(path: &str) -> Result<String, String> {
+    let bytes = fs::read(path).map_err(|e| format!("reading {path}: {e} (run `npm run build` first?)"))?;
+    let mut h: u32 = 0x811c_9dc5;
+    for b in bytes {
+        h ^= u32::from(b);
+        h = h.wrapping_mul(0x0100_0193);
+    }
+    Ok(format!("{h:08x}"))
+}
+
 fn pct(a: f64, b: f64) -> String {
     format!("{:.2}%", (b - a) / (SCALE_END - SCALE_START) * 100.0)
 }
@@ -133,7 +147,7 @@ fn validate(data: &Data) -> Result<(), String> {
     Ok(())
 }
 
-fn render(data: &Data, template: &str) -> String {
+fn render(data: &Data, template: &str, js_ver: &str, flag_ver: &str) -> String {
     let total: usize = data.dynasty.iter().map(|d| d.ruler.len()).sum();
 
     let mut toc = String::new();
@@ -233,6 +247,8 @@ fn render(data: &Data, template: &str) -> String {
         .replace("{{SECTIONS}}", &sections.join("\n\n"))
         .replace("{{NDYN}}", &data.dynasty.len().to_string())
         .replace("{{NRULERS}}", &total.to_string())
+        .replace("{{JS_VER}}", js_ver)
+        .replace("{{FLAG_VER}}", flag_ver)
 }
 
 fn run() -> Result<(), String> {
@@ -243,7 +259,7 @@ fn run() -> Result<(), String> {
     validate(&data)?;
     let template = fs::read_to_string(TEMPLATE).map_err(|e| format!("reading {TEMPLATE}: {e}"))?;
 
-    let page = render(&data, &template);
+    let page = render(&data, &template, &version_of(JS_ASSET)?, &version_of(FLAG_ASSET)?);
     if let Some(pos) = page.find("{{") {
         let end = page[pos..].find("}}").map_or(pos + 20, |e| pos + e + 2);
         return Err(format!("unfilled placeholder in template: {}", &page[pos..end]));

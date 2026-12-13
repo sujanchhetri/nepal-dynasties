@@ -9,7 +9,7 @@
  *   - count-up numbers in the header
  *   - a reading-progress bar and the current dynasty highlighted in the nav
  *   - a gentle 3D tilt on cards (mouse and trackpad only)
- *   - scroll reveals for browsers without CSS scroll-driven animations
+ *   - play-once scroll reveals (cards, headers, timeline line)
  * Everything that moves is skipped when the visitor prefers reduced motion.
  */
 const STORAGE_KEY = "nepal-dynasties:learned";
@@ -254,19 +254,30 @@ function setupTilt() {
 /* ------------------------------------------------------------------ */
 /* Scroll reveal fallback (browsers without animation-timeline)        */
 /* ------------------------------------------------------------------ */
-function setupRevealFallback() {
-    if (reducedMotion || CSS.supports("animation-timeline: view()") || !("IntersectionObserver" in window))
+function setupReveal() {
+    if (reducedMotion || !("IntersectionObserver" in window))
         return;
+    const targets = $$(".rulers > li, .rulers, .dyn-head, .toc-wrap, .foot-col");
+    // Anything already on screen stays visible, so nothing blinks out when the script loads.
+    const fold = window.innerHeight;
+    targets.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < fold && r.bottom > 0)
+            el.classList.add("in");
+    });
     root.classList.add("reveal-io");
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((e) => {
             if (e.isIntersecting) {
-                e.target.classList.add("in");
+                e.target.classList.add("in"); // play once, then stop watching
                 obs.unobserve(e.target);
             }
         });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    $$(".rulers > li, .dyn-head, .toc-wrap").forEach((el) => observer.observe(el));
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    targets.forEach((el) => {
+        if (!el.classList.contains("in"))
+            observer.observe(el);
+    });
 }
 /* ------------------------------------------------------------------ */
 root.classList.add("js");
@@ -275,4 +286,4 @@ setupCountUp();
 setupScrollProgress();
 setupActiveNav();
 setupTilt();
-setupRevealFallback();
+setupReveal();
