@@ -37,6 +37,7 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 - **Zig-zag timeline** on desktop that becomes a single vertical line on phones
 - **CSS-only "I've learned this" ticks**, with a counter for each dynasty and an overall counter (CSS counters and `:has()`)
 - **Ruler tags:** Founder, Key ruler, Last ruler and Legend
+- **Visitor counter** in the header, an image from [hits.sh](https://hits.sh) (no JavaScript). Stats: [hits.sh/sujanchhetri.github.io/nepal-dynasties/](https://hits.sh/sujanchhetri.github.io/nepal-dynasties/)
 - Nepali names set in Tiro Devanagari Hindi, with Mukta for the body text
 - Flag colours: crimson `#DC143C` and deep blue `#003893`, with a hand-drawn animated SVG flag built from the geometry in Nepal's constitution
 
