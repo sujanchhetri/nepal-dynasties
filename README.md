@@ -4,9 +4,9 @@
 ![HTML](https://img.shields.io/badge/HTML-003893?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-003893?style=for-the-badge&logo=css3&logoColor=white)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-DC143C?style=for-the-badge&logo=rust&logoColor=white)
-![No JavaScript](https://img.shields.io/badge/JavaScript-none-lightgrey?style=for-the-badge)
+![JavaScript optional](https://img.shields.io/badge/JavaScript-optional-lightgrey?style=for-the-badge)
 
-A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. The page is plain HTML and CSS with no JavaScript, styled in the colours of the Nepali flag. A small Rust program builds it from one data file. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
+A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. The page is plain HTML and CSS (one tiny optional script saves your ticks), styled in the colours of the Nepali flag. A small Rust program builds it from one data file. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
 
 ## Screenshots
 
@@ -41,7 +41,7 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 - Nepali names set in Tiro Devanagari Hindi, with Mukta for the body text
 - Flag colours: crimson `#DC143C` and deep blue `#003893`, with a hand-drawn animated SVG flag built from the geometry in Nepal's constitution
 
-> Ticks reset when the page reloads, because the page has no JavaScript or storage.
+> Your ticks are saved in your own browser (`localStorage`), so they're still there next time. Nothing is sent anywhere. Use **Reset** on the progress pill to start over. Without JavaScript, the ticks still work but reset on reload.
 
 ## How it's built
 

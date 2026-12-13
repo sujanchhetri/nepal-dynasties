@@ -312,7 +312,23 @@
     box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
     z-index: 30;
   }
-  .progress::after { content: counter(learned) " / " counter(total) " rulers learned"; }
+  .progress { display: flex; align-items: center; gap: .6rem; }
+  .progress::before { order: 0; }
+  .progress::after { content: counter(learned) " / " counter(total) " rulers learned"; order: 1; }
+  .reset-progress {
+    order: 2;
+    font: inherit;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 999px;
+    padding: .1rem .6rem;
+    cursor: pointer;
+  }
+  .reset-progress:hover, .reset-progress:focus-visible { background: rgba(255, 255, 255, .32); }
+  .reset-progress[hidden] { display: none; }
   body:not(:has(.learn:not(:checked))) .progress { background: var(--done); }
   body:not(:has(.learn:not(:checked))) .progress::before { content: "🎉 "; }
 
@@ -441,6 +457,10 @@
     .learn:checked ~ .card-foot .learn-btn { animation: pop .35s ease-out; }
     .rulers > li:has(.learn:checked)::before { animation: ping .7s ease-out; }
     .rulers > li::before { transition: background .2s, border-color .2s; }
+    .js .learn:checked ~ .card-foot .learn-btn,
+    .js .rulers > li:has(.learn:checked)::before { animation: none; }
+    .js .rulers > li.ticked-now .learn:checked ~ .card-foot .learn-btn { animation: pop .35s ease-out; }
+    .js .rulers > li.ticked-now:has(.learn:checked)::before { animation: ping .7s ease-out; }
 
     /* Progress pill floats up on load and celebrates when everything is ticked */
     @keyframes pill-in { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -1442,6 +1462,44 @@
 </footer>
 
 <!-- Keep last: CSS counters only show increments from earlier elements. -->
-<div class="progress" aria-live="polite"></div>
+<div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden>Reset</button></div>
+
+<!-- Optional: remembers ticks in this browser (localStorage). The page works without it. -->
+<script>
+(() => {
+  const KEY = "nepal-dynasties:learned";
+  const boxes = [...document.querySelectorAll(".learn")];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  if (!Array.isArray(saved)) saved = [];
+
+  document.documentElement.classList.add("js");
+  const ids = new Set(saved);
+  boxes.forEach((b) => { if (ids.has(b.id)) b.checked = true; });
+
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.id)));
+    } catch (e) {}
+  };
+
+  document.addEventListener("change", (e) => {
+    const box = e.target.closest(".learn");
+    if (!box) return;
+    const li = box.closest("li");
+    if (li) { li.classList.remove("ticked-now"); void li.offsetWidth; li.classList.add("ticked-now"); }
+    save();
+  });
+
+  const reset = document.querySelector(".reset-progress");
+  reset.hidden = false;
+  reset.addEventListener("click", () => {
+    if (!boxes.some((b) => b.checked)) return;
+    if (!confirm("Clear all your ticks and start again?")) return;
+    boxes.forEach((b) => { b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
