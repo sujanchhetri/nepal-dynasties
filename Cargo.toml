@@ -1,0 +1,11 @@
+[package]
+name = "nepal-dynasties"
+version = "0.1.0"
+edition = "2021"
+description = "Builds the Dynasties of Nepal timeline page from data/dynasties.toml"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"

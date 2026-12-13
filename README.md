@@ -3,9 +3,10 @@
 [![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-DC143C?style=for-the-badge)](https://sujanchhetri.github.io/nepal-dynasties/)
 ![HTML](https://img.shields.io/badge/HTML-003893?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-003893?style=for-the-badge&logo=css3&logoColor=white)
+![Rust](https://img.shields.io/badge/built%20with-Rust-DC143C?style=for-the-badge&logo=rust&logoColor=white)
 ![No JavaScript](https://img.shields.io/badge/JavaScript-none-lightgrey?style=for-the-badge)
 
-A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. It is one HTML file with no JavaScript, styled in the colours of the Nepali flag. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
+A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. The page is plain HTML and CSS with no JavaScript, styled in the colours of the Nepali flag. A small Rust program builds it from one data file. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
 
 ## Screenshots
 
@@ -37,9 +38,28 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 - **CSS-only "I've learned this" ticks**, with a counter for each dynasty and an overall counter (CSS counters and `:has()`)
 - **Ruler tags:** Founder, Key ruler, Last ruler and Legend
 - Nepali names set in Tiro Devanagari Hindi, with Mukta for the body text
-- Flag colours: crimson `#DC143C` and deep blue `#003893`
+- Flag colours: crimson `#DC143C` and deep blue `#003893`, with a hand-drawn animated SVG flag built from the geometry in Nepal's constitution
 
 > Ticks reset when the page reloads, because the page has no JavaScript or storage.
+
+## How it's built
+
+```
+data/dynasties.toml   ← all dynasties and rulers (edit this)
+templates/index.html  ← page layout and CSS
+src/main.rs           ← Rust generator
+index.html            ← generated page, served by GitHub Pages
+assets/nepal-flag.svg ← animated flag
+```
+
+You need [Rust](https://rustup.rs). Then run:
+
+```bash
+cargo run --release              # rebuild index.html from the data
+cargo run --release -- --check   # check index.html is up to date (CI runs this)
+```
+
+The generator checks the data before it writes anything. It catches duplicate or invalid ids, dynasties with no rulers, and unknown tags.
 
 ## Deploy to GitHub Pages
 
@@ -54,11 +74,22 @@ Nepal's history belongs to everyone. Corrections and new rulers are welcome. **�
 **To add a ruler:**
 
 1. Fork the repo and create a branch, for example `add-shivadeva`.
-2. In `index.html`, copy an existing `<li><article class="card …">` block into the right dynasty, in date order.
-3. Give the checkbox a unique `id` (for example `licchavi-5`), and make sure the label's `for` matches it.
-4. Choose a tag class: `t-founder`, `t-key`, `t-last` or `t-legend`, on both the card and the tag.
-5. Update the ruler count in the Contents table.
-6. Open a pull request and **name your source**.
+2. In `data/dynasties.toml`, add a `[[dynasty.ruler]]` entry under the right dynasty, in date order:
+
+   ```toml
+     [[dynasty.ruler]]
+     reign_ad = "c. 590 – 604 AD"
+     reign_bs = "c. 647 – 661"
+     name = "Shivadeva I"
+     name_ne = "शिवदेव प्रथम"
+     note = "One short sentence on why this ruler matters."
+     tag = "key"   # founder, key, last or legend
+   ```
+
+3. Run `cargo run --release` to rebuild `index.html`. The contents table and counters update automatically.
+4. Commit both files and open a pull request that **names your source**.
+
+You don't need to touch the HTML to add or correct a ruler.
 
 **Guidelines:**
 
@@ -74,4 +105,4 @@ MIT.
 
 ---
 
-**Topics:** `nepal` `history` `dynasties` `timeline` `education` `html` `css`
+**Topics:** `nepal` `history` `dynasties` `timeline` `education` `rust` `html` `css`

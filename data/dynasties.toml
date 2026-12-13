@@ -1,0 +1,495 @@
+# Dynasties of Nepal: data file.
+# Edit this file, then run `cargo run --release` to rebuild index.html.
+#
+# Each [[dynasty]] has a list of [[dynasty.ruler]] entries, in date order.
+# tag is one of: founder, key, last, legend.
+# Mark approximate dates with "c." and give BS years where known ("—" if not applicable).
+
+[[dynasty]]
+id = "gopal"
+name = "Gopal dynasty"
+name_ne = "गोपाल वंश"
+period_ad = "Legendary"
+period_bs = "—"
+summary = "Cowherd kings who, in the old chronicles, were the Valley's first rulers."
+
+  [[dynasty.ruler]]
+  reign_ad = "Legendary"
+  reign_bs = "—"
+  name = "Bhuktaman"
+  name_ne = "भुक्तमान"
+  note = "In legend the sage Ne Muni chose this cowherd as the first king. One theory says the name 'Nepal' comes from Ne Muni."
+  tag = "legend"
+
+[[dynasty]]
+id = "mahishpal"
+name = "Mahishpal (Abhir) dynasty"
+name_ne = "महिषपाल वंश"
+period_ad = "Legendary"
+period_bs = "—"
+summary = "Buffalo-herder kings from the plains. The chronicles say they replaced the Gopals."
+
+  [[dynasty.ruler]]
+  reign_ad = "Legendary"
+  reign_bs = "—"
+  name = "Bara Singh, Jaya Singh, Bhuwan Singh"
+  name_ne = "बरसिंह, जयसिंह, भुवनसिंह"
+  note = "The three kings the chronicles name. The Kirats are said to have defeated the last of them."
+  tag = "legend"
+
+[[dynasty]]
+id = "kirat"
+name = "Kirat dynasty"
+name_ne = "किरात वंश"
+period_ad = "Before c. 300 AD"
+period_bs = "—"
+summary = "Chronicles list about 29 to 32 Kirat kings. Today's Rai, Limbu and other Kirati peoples trace their roots to them."
+
+  [[dynasty.ruler]]
+  reign_ad = "Legendary"
+  reign_bs = "—"
+  name = "Yalambar"
+  name_ne = "यलम्बर"
+  note = "Remembered as the first Kirat king. Legends link him to the Mahabharata."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "Legendary"
+  reign_bs = "—"
+  name = "Jitedasti"
+  name_ne = "जितेदास्ति"
+  note = "The seventh king. Tradition says the Buddha visited the Valley during his reign."
+  tag = "legend"
+
+  [[dynasty.ruler]]
+  reign_ad = "Legendary"
+  reign_bs = "—"
+  name = "Gasti"
+  name_ne = "गस्ती"
+  note = "The last Kirat king, defeated by the Licchavis according to the chronicles."
+  tag = "last"
+
+[[dynasty]]
+id = "licchavi"
+name = "Licchavi dynasty"
+name_ne = "लिच्छवि वंश"
+period_ad = "c. 400 – 879 AD"
+period_bs = "c. 457 – 936"
+summary = "The first rulers to leave dated stone inscriptions. Their trading kingdom sat between India and Tibet."
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 400 AD"
+  reign_bs = "c. 457"
+  name = "Vrishadeva"
+  name_ne = "वृषदेव"
+  note = "An early Licchavi king, remembered as a patron of Buddhism."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 464 – 505 AD"
+  reign_bs = "c. 521 – 562"
+  name = "Manadeva I"
+  name_ne = "मानदेव प्रथम"
+  note = "His Changu Narayan pillar (464 AD) is Nepal's oldest dated inscription."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 605 – 621 AD"
+  reign_bs = "c. 662 – 678"
+  name = "Amshuverma"
+  name_ne = "अंशुवर्मा"
+  note = "A powerful ruler, sometimes counted as Thakuri. His daughter Bhrikuti is said to have married Tibet's king Songtsen Gampo."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 643 – 679 AD"
+  reign_bs = "c. 700 – 736"
+  name = "Narendradeva"
+  name_ne = "नरेन्द्रदेव"
+  note = "Restored Licchavi rule with Tibetan help and built ties with Tang China."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 713 – 733 AD"
+  reign_bs = "c. 770 – 790"
+  name = "Jayadeva II"
+  name_ne = "जयदेव द्वितीय"
+  note = "His Pashupati inscription records the dynasty's family line."
+  tag = "key"
+
+[[dynasty]]
+id = "thakuri"
+name = "Thakuri / transitional period"
+name_ne = "ठकुरी वंश"
+period_ad = "c. 879 – 1200 AD"
+period_bs = "c. 936 – 1257"
+summary = "A little-recorded period between the Licchavis and the Mallas."
+
+  [[dynasty.ruler]]
+  reign_ad = "879 AD"
+  reign_bs = "c. 936"
+  name = "Raghavadeva"
+  name_ne = "राघवदेव"
+  note = "The Nepal Sambat calendar begins during his reign. Tradition credits Sankhadhar Sakhwa with starting it."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 10th c. AD"
+  reign_bs = "c. 11th c."
+  name = "Gunakamadeva"
+  name_ne = "गुणकामदेव"
+  note = "Legend credits him with founding Kantipur, today's Kathmandu."
+  tag = "legend"
+
+[[dynasty]]
+id = "malla"
+name = "Malla dynasty"
+name_ne = "मल्ल वंश"
+period_ad = "1200 – 1769 AD"
+period_bs = "1257 – 1826"
+summary = "The golden age of Newar art. After 1482 the Valley split into the kingdoms of Kathmandu, Patan and Bhaktapur."
+
+  [[dynasty.ruler]]
+  reign_ad = "1200 – 1216 AD"
+  reign_bs = "1257 – 1273"
+  name = "Ari Malla"
+  name_ne = "अरिमल्ल"
+  note = "The first Valley king to take the title 'Malla'."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "1382 – 1395 AD"
+  reign_bs = "1439 – 1452"
+  name = "Jayasthiti Malla"
+  name_ne = "जयस्थिति मल्ल"
+  note = "Set out a social and legal code that shaped Newar society for centuries."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1428 – 1482 AD"
+  reign_bs = "1485 – 1539"
+  name = "Yaksha Malla"
+  name_ne = "यक्ष मल्ल"
+  note = "Expanded the kingdom. After his death his sons divided the Valley."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1619 – 1661 AD"
+  reign_bs = "1676 – 1718"
+  name = "Siddhi Narasimha Malla (Patan)"
+  name_ne = "सिद्धिनरसिंह मल्ल"
+  note = "Built Patan's stone Krishna Mandir."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1641 – 1674 AD"
+  reign_bs = "1698 – 1731"
+  name = "Pratap Malla (Kathmandu)"
+  name_ne = "प्रताप मल्ल"
+  note = "The poet-king who built Rani Pokhari and added to Hanuman Dhoka."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1696 – 1722 AD"
+  reign_bs = "1753 – 1779"
+  name = "Bhupatindra Malla (Bhaktapur)"
+  name_ne = "भूपतीन्द्र मल्ल"
+  note = "Built the five-storey Nyatapola temple and the 55-Window Palace."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1735 – 1768 AD"
+  reign_bs = "1792 – 1825"
+  name = "Jaya Prakash Malla (Kathmandu)"
+  name_ne = "जयप्रकाश मल्ल"
+  note = "Built the Kumari Ghar. He lost Kathmandu to Prithvi Narayan Shah in 1768."
+  tag = "last"
+
+  [[dynasty.ruler]]
+  reign_ad = "1765 – 1768 AD"
+  reign_bs = "1822 – 1825"
+  name = "Tej Narasimha Malla (Patan)"
+  name_ne = "तेजनरसिंह मल्ल"
+  note = "The last king of Patan."
+  tag = "last"
+
+  [[dynasty.ruler]]
+  reign_ad = "1722 – 1769 AD"
+  reign_bs = "1779 – 1826"
+  name = "Ranajit Malla (Bhaktapur)"
+  name_ne = "रणजित मल्ल"
+  note = "The last Malla king. Bhaktapur fell in 1769."
+  tag = "last"
+
+[[dynasty]]
+id = "regional"
+name = "Regional kingdoms"
+name_ne = "क्षेत्रीय राज्यहरू"
+period_ad = "c. 1097 – 1790s AD"
+period_bs = "c. 1154 – 1850s"
+summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
+
+  [[dynasty.ruler]]
+  reign_ad = "1097 – 1324 AD"
+  reign_bs = "c. 1154 – 1381"
+  name = "Karnat dynasty of Simraungadh"
+  name_ne = "कर्णाट वंश"
+  note = "Founded by Nanyadeva in the Mithila plains. Harisimhadeva fled to the hills in 1324."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 12th – 14th c. AD"
+  reign_bs = "c. 13th – 15th c."
+  name = "Khas Malla kingdom (Sinja)"
+  name_ne = "खस मल्ल राज्य"
+  note = "A Karnali empire whose kings included Ripu Malla (Lumbini inscription, 1312) and Prithvi Malla. Early Nepali (Khas) writing comes from its records."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "c. 16th – 18th c. AD"
+  reign_bs = "c. 17th – 19th c."
+  name = "Sen dynasty (Palpa, Makwanpur)"
+  name_ne = "सेन वंश"
+  note = "Mukunda Sen of Palpa built a large hill kingdom. Later branches ruled Makwanpur and Vijayapur."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "Until 1790s AD"
+  reign_bs = "Until 1850s"
+  name = "Baise and Chaubise principalities"
+  name_ne = "बाइसे र चौबीसे राज्य"
+  note = "The 22 and 24 small hill states of the west, absorbed during unification."
+  tag = "last"
+
+[[dynasty]]
+id = "shah"
+name = "Shah dynasty"
+name_ne = "शाह वंश"
+period_ad = "1559 – 2008 AD"
+period_bs = "1616 – 2065"
+summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the monarchy was abolished."
+
+  [[dynasty.ruler]]
+  reign_ad = "1559 – 1570 AD"
+  reign_bs = "1616 – 1627"
+  name = "Drabya Shah"
+  name_ne = "द्रव्य शाह"
+  note = "Founded the kingdom of Gorkha."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "1743 – 1775 AD"
+  reign_bs = "1799 – 1831"
+  name = "Prithvi Narayan Shah"
+  name_ne = "पृथ्वीनारायण शाह"
+  note = "Took Kathmandu in 1768 and unified Nepal. Remembered for his Dibya Upadesh teachings."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1775 – 1777 AD"
+  reign_bs = "1831 – 1834"
+  name = "Pratap Singh Shah"
+  name_ne = "प्रतापसिंह शाह"
+  note = "A short reign that continued his father's campaigns."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1777 – 1799 AD"
+  reign_bs = "1834 – 1855"
+  name = "Rana Bahadur Shah"
+  name_ne = "रणबहादुर शाह"
+  note = "Expansion continued under regents. He abdicated and was killed in 1806."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1799 – 1816 AD"
+  reign_bs = "1855 – 1873"
+  name = "Girvan Yuddha Bikram Shah"
+  name_ne = "गीर्वाणयुद्ध विक्रम शाह"
+  note = "Reigned during the Anglo-Nepal War and the Sugauli Treaty."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1816 – 1847 AD"
+  reign_bs = "1873 – 1904"
+  name = "Rajendra Bikram Shah"
+  name_ne = "राजेन्द्र विक्रम शाह"
+  note = "Court faction-fighting under him led to the Kot massacre (1846)."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1847 – 1881 AD"
+  reign_bs = "1904 – 1938"
+  name = "Surendra Bikram Shah"
+  name_ne = "सुरेन्द्र विक्रम शाह"
+  note = "The first king to reign while the Rana prime ministers held real power."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1881 – 1911 AD"
+  reign_bs = "1938 – 1968"
+  name = "Prithvi Bir Bikram Shah"
+  name_ne = "पृथ्वीवीर विक्रम शाह"
+  note = "A figurehead king under Rana rule."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1911 – 1955 AD"
+  reign_bs = "1968 – 2011"
+  name = "Tribhuvan"
+  name_ne = "त्रिभुवन"
+  note = "Fled to India in 1950 and returned in 1951 as Rana rule ended."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1955 – 1972 AD"
+  reign_bs = "2011 – 2028"
+  name = "Mahendra"
+  name_ne = "महेन्द्र"
+  note = "Dissolved parliament in 1960 and brought in the Panchayat system."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1972 – 2001 AD"
+  reign_bs = "2028 – 2058"
+  name = "Birendra"
+  name_ne = "वीरेन्द्र"
+  note = "Accepted constitutional monarchy in 1990. Killed in the 2001 palace massacre."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "June 2001 AD"
+  reign_bs = "2058"
+  name = "Dipendra"
+  name_ne = "दीपेन्द्र"
+  note = "Declared king while in a coma after the palace massacre, which an official inquiry blamed on him. He died three days later."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "2001 – 2008 AD"
+  reign_bs = "2058 – 2065"
+  name = "Gyanendra"
+  name_ne = "ज्ञानेन्द्र"
+  note = "The last king (briefly also a child king in 1950–51). He took direct rule in 2005, and the monarchy was abolished in 2008."
+  tag = "last"
+
+[[dynasty]]
+id = "rana"
+name = "Rana prime ministers"
+name_ne = "राणा शासन"
+period_ad = "1846 – 1951 AD"
+period_bs = "1903 – 2008"
+summary = "Hereditary prime ministers who held real power while the Shah kings reigned. This dynasty overlaps the Shah one."
+
+  [[dynasty.ruler]]
+  reign_ad = "1846 – 1877 AD"
+  reign_bs = "1903 – 1933"
+  name = "Jung Bahadur Rana"
+  name_ne = "जङ्गबहादुर राणा"
+  note = "Seized power in the Kot massacre and issued the Muluki Ain legal code (1854). He visited Britain in 1850."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "1856 – 1857 AD"
+  reign_bs = "1913 – 1914"
+  name = "Bam Bahadur Kunwar"
+  name_ne = "बमबहादुर कुँवर"
+  note = "Briefly prime minister in the middle of Jung Bahadur's rule."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1877 – 1885 AD"
+  reign_bs = "1933 – 1942"
+  name = "Ranodip Singh Kunwar"
+  name_ne = "रणोद्दीप सिंह कुँवर"
+  note = "Killed by his nephews, the Shumsher brothers."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1885 – 1901 AD"
+  reign_bs = "1942 – 1957"
+  name = "Bir Shumsher"
+  name_ne = "वीर शमशेर"
+  note = "Founded Bir Hospital (1889), Nepal's first modern hospital."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1901 AD"
+  reign_bs = "1957 – 1958"
+  name = "Dev Shumsher"
+  name_ne = "देव शमशेर"
+  note = "A reformer who started Gorkhapatra. He was ousted after a few months."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1901 – 1929 AD"
+  reign_bs = "1958 – 1986"
+  name = "Chandra Shumsher"
+  name_ne = "चन्द्र शमशेर"
+  note = "Built Singha Durbar and founded Tri-Chandra College. He abolished sati (1920) and slavery (1924)."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1929 – 1932 AD"
+  reign_bs = "1986 – 1989"
+  name = "Bhim Shumsher"
+  name_ne = "भीम शमशेर"
+  note = "A short term as prime minister."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1932 – 1945 AD"
+  reign_bs = "1989 – 2002"
+  name = "Juddha Shumsher"
+  name_ne = "जुद्ध शमशेर"
+  note = "Led rebuilding after the 1934 earthquake and founded Nepal Bank (1937)."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1945 – 1948 AD"
+  reign_bs = "2002 – 2005"
+  name = "Padma Shumsher"
+  name_ne = "पद्म शमशेर"
+  note = "Announced Nepal's first written constitution, then resigned."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "1948 – 1951 AD"
+  reign_bs = "2005 – 2008"
+  name = "Mohan Shumsher"
+  name_ne = "मोहन शमशेर"
+  note = "The last Rana prime minister. He stayed on in a coalition until November 1951."
+  tag = "last"
+
+[[dynasty]]
+id = "republic"
+name = "Federal Democratic Republic"
+name_ne = "संघीय लोकतान्त्रिक गणतन्त्र"
+period_ad = "2008 AD – today"
+period_bs = "2065 – today"
+summary = "Presidents are heads of state, while the prime minister leads the government. Balendra Shah has been prime minister since March 2026."
+recent_note = "Recent: the current office-holder may change."
+
+  [[dynasty.ruler]]
+  reign_ad = "2008 – 2015 AD"
+  reign_bs = "2065 – 2072"
+  name = "Ram Baran Yadav"
+  name_ne = "रामवरण यादव"
+  note = "The first President of Nepal."
+  tag = "founder"
+
+  [[dynasty.ruler]]
+  reign_ad = "2015 – 2023 AD"
+  reign_bs = "2072 – 2079"
+  name = "Bidya Devi Bhandari"
+  name_ne = "विद्यादेवी भण्डारी"
+  note = "The first woman President."
+  tag = "key"
+
+  [[dynasty.ruler]]
+  reign_ad = "2023 AD – today"
+  reign_bs = "2079 – today"
+  name = "Ram Chandra Paudel"
+  name_ne = "रामचन्द्र पौडेल"
+  note = "The third and current President."
+  tag = "key"
