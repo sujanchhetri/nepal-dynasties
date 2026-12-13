@@ -1,4 +1,4 @@
-name: Check index.html
+name: Check site
 
 on:
   push:
@@ -10,6 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Type-check and compile TypeScript
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code assets/main.js || (echo "assets/main.js is out of date. Run 'npm run build' and commit it." && exit 1)
+
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Validate data and check index.html is up to date

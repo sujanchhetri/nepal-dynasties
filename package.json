@@ -1,0 +1,13 @@
+{
+  "name": "nepal-dynasties",
+  "private": true,
+  "description": "TypeScript for the Dynasties of Nepal page (compiled to assets/main.js)",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

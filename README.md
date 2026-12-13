@@ -4,9 +4,9 @@
 ![HTML](https://img.shields.io/badge/HTML-003893?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-003893?style=for-the-badge&logo=css3&logoColor=white)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-DC143C?style=for-the-badge&logo=rust&logoColor=white)
-![JavaScript optional](https://img.shields.io/badge/JavaScript-optional-lightgrey?style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-003893?style=for-the-badge&logo=typescript&logoColor=white)
 
-A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. The page is plain HTML and CSS (one tiny optional script saves your ticks), styled in the colours of the Nepali flag. A small Rust program builds it from one data file. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
+A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings to today's Republic. The page is HTML and CSS, with optional TypeScript for saved progress and extra animation, styled in the colours of the Nepali flag. A small Rust program builds it from one data file. Every reign is dated in both **AD** and **BS** (Bikram Sambat), and you can tick off rulers as you learn them.
 
 ## Screenshots
 
@@ -34,6 +34,7 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 - **At a glance:** a to-scale bar from 400 AD to today, with the Rana period shown as an overlay on the Shah period
 - **Contents table** with BS and AD periods and a ruler count for each dynasty
 - **Sticky dynasty nav** for jumping between sections
+- **Animation:** prayer flags flutter across the header, the title shimmers, numbers count up, cards slide in and tilt in 3D under the mouse, a reading-progress bar runs along the top, the nav highlights the dynasty you're reading, and confetti in flag colours bursts when you tick a ruler (bigger when you finish all 51). It all switches off for visitors who prefer reduced motion.
 - **Zig-zag timeline** on desktop that becomes a single vertical line on phones
 - **CSS-only "I've learned this" ticks**, with a counter for each dynasty and an overall counter (CSS counters and `:has()`)
 - **Ruler tags:** Founder, Key ruler, Last ruler and Legend
@@ -48,17 +49,23 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 ```
 data/dynasties.toml   ← all dynasties and rulers (edit this)
 templates/index.html  ← page layout and CSS
-src/main.rs           ← Rust generator
-index.html            ← generated page, served by GitHub Pages
+src/main.rs           ← Rust generator → index.html
+ts/main.ts            ← TypeScript (saved ticks, confetti, count-up, tilt…)
+assets/main.js        ← compiled from ts/main.ts
 assets/nepal-flag.svg ← animated flag
+index.html            ← generated page, served by GitHub Pages
 ```
 
-You need [Rust](https://rustup.rs). Then run:
+You need [Rust](https://rustup.rs) and [Node.js](https://nodejs.org). Then run:
 
 ```bash
+npm install                      # once, installs the TypeScript compiler
+npm run build                    # compile ts/main.ts → assets/main.js
 cargo run --release              # rebuild index.html from the data
 cargo run --release -- --check   # check index.html is up to date (CI runs this)
 ```
+
+The page still works if `main.js` fails to load: ticks, counters and the CSS animations are all plain HTML and CSS.
 
 The generator checks the data before it writes anything. It catches duplicate or invalid ids, dynasties with no rulers, and unknown tags.
 
@@ -106,4 +113,4 @@ MIT.
 
 ---
 
-**Topics:** `nepal` `history` `dynasties` `timeline` `education` `rust` `html` `css`
+**Topics:** `nepal` `history` `dynasties` `timeline` `education` `rust` `typescript` `html` `css`

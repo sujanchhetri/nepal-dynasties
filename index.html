@@ -403,6 +403,118 @@
     .hero-inner { gap: 1rem; }
     .dyn-head .num { display: none; }
   }
+  /* ================= Extra animation ================= */
+
+  /* Prayer flags across the top of the hero */
+  .hero { position: relative; overflow: hidden; padding-top: 4.25rem; }
+  .prayer-flags {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1.5%;
+    pointer-events: none;
+  }
+  .pf-string { position: absolute; inset: 0 0 auto 0; width: 100%; height: 40px; overflow: visible; }
+  .pf-string path { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .prayer-flags span {
+    position: relative;
+    width: clamp(14px, 2.6vw, 30px);
+    height: clamp(16px, 2.2vw, 24px);
+    margin-top: var(--y);
+    background: var(--c);
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+    opacity: .9;
+    transform-origin: top center;
+  }
+  .hero-inner { z-index: 1; }
+
+  /* Reading progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    z-index: 50;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--crimson), #ff6b8a 50%, var(--blue));
+    pointer-events: none;
+  }
+  html:not(.js) .scroll-progress { display: none; }
+
+  /* Current dynasty in the sticky nav */
+  .dyn-nav a.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+  /* Count-up numbers keep their width steady */
+  .count { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+  /* Confetti */
+  .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+  .confetti { position: absolute; width: 8px; height: 11px; border-radius: 2px; will-change: transform, opacity; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Flags flutter, each a little out of step */
+    @keyframes flutter-flag {
+      0%, 100% { transform: rotate(-4deg) skewX(-6deg); }
+      50%      { transform: rotate(5deg) skewX(7deg); }
+    }
+    @keyframes flags-in { from { transform: translateY(-60px); } to { transform: none; } }
+    .prayer-flags { animation: flags-in 1s cubic-bezier(.2, .8, .2, 1) both; }
+    .prayer-flags span { animation: flutter-flag 2.6s ease-in-out var(--d) infinite; }
+
+    /* Light sweeps across the title now and then */
+    @keyframes shine { 0%, 70% { background-position: 200% 0; } 100% { background-position: -100% 0; } }
+    header.hero h1 {
+      background: linear-gradient(100deg, #fff 0%, #fff 42%, #ffc2ce 50%, #fff 58%, #fff 100%) 200% 0 / 300% 100% repeat-x;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rise .7s ease-out .1s both, shine 6s ease-in-out 1.5s infinite;
+    }
+
+    /* Dynasty number counts in with a little spin */
+    @keyframes num-in { from { opacity: 0; transform: rotate(-90deg) scale(.4); } to { opacity: .55; transform: none; } }
+    @supports (animation-timeline: view()) {
+      .dyn-head .num { animation: num-in linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+    }
+
+    /* 3D tilt + glare (set by the script, mouse and trackpad only) */
+    .js .card.tilting {
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+      transition: transform .08s linear, box-shadow .2s;
+      box-shadow: 0 14px 28px rgba(0, 56, 147, .16);
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .22), transparent 60%);
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+    .js .card.tilting::after { opacity: 1; }
+
+    /* Scroll reveal fallback for browsers without scroll-driven animations */
+    .reveal-io .rulers > li, .reveal-io .dyn-head, .reveal-io .toc-wrap {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .2, 1);
+    }
+    @media (min-width: 900px) {
+      .reveal-io .rulers > li:nth-child(odd)  { transform: translateX(-36px); }
+      .reveal-io .rulers > li:nth-child(even) { transform: translateX(36px); }
+    }
+    .reveal-io .rulers > li.in, .reveal-io .dyn-head.in, .reveal-io .toc-wrap.in { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding-top: 5rem; }
+  }
+
   /* ================= Animation =================
      All CSS. Everything below is switched off for prefers-reduced-motion. */
   @media (prefers-reduced-motion: no-preference) {
@@ -509,8 +621,29 @@
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="hero" id="top">
+  <div class="prayer-flags" aria-hidden="true">
+    <svg class="pf-string" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 0 Q50 32 100 0" /></svg>
+    <span style="--y:1.8px;--d:0.00s;--c:#2f6fd1"></span>
+    <span style="--y:5.1px;--d:1.37s;--c:#ffffff"></span>
+    <span style="--y:8.0px;--d:1.14s;--c:#e23b3b"></span>
+    <span style="--y:10.5px;--d:0.91s;--c:#2e9e5b"></span>
+    <span style="--y:12.5px;--d:0.68s;--c:#f5c518"></span>
+    <span style="--y:14.0px;--d:0.45s;--c:#2f6fd1"></span>
+    <span style="--y:15.1px;--d:0.22s;--c:#ffffff"></span>
+    <span style="--y:15.8px;--d:1.59s;--c:#e23b3b"></span>
+    <span style="--y:16.0px;--d:1.36s;--c:#2e9e5b"></span>
+    <span style="--y:15.8px;--d:1.13s;--c:#f5c518"></span>
+    <span style="--y:15.1px;--d:0.90s;--c:#2f6fd1"></span>
+    <span style="--y:14.0px;--d:0.67s;--c:#ffffff"></span>
+    <span style="--y:12.5px;--d:0.44s;--c:#e23b3b"></span>
+    <span style="--y:10.5px;--d:0.21s;--c:#2e9e5b"></span>
+    <span style="--y:8.0px;--d:1.58s;--c:#f5c518"></span>
+    <span style="--y:5.1px;--d:1.35s;--c:#2f6fd1"></span>
+    <span style="--y:1.8px;--d:1.12s;--c:#ffffff"></span>
+  </div>
   <div class="hero-inner">
     <a class="visits" href="https://hits.sh/sujanchhetri.github.io/nepal-dynasties/" title="Visitor stats">
       <span class="visits-label">👁 Visitors</span>
@@ -521,7 +654,7 @@
       <p class="eyebrow">Timeline of rulers</p>
       <h1>Dynasties of Nepal</h1>
       <p class="np" lang="ne">नेपालका राजवंशहरू</p>
-      <p class="sub">10 dynasties and 51 rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</p>
+      <p class="sub"><span class="count" data-to="10">10</span> dynasties and <span class="count" data-to="51">51</span> rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</p>
     </div>
   </div>
 </header>
@@ -1464,42 +1597,7 @@
 <!-- Keep last: CSS counters only show increments from earlier elements. -->
 <div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden>Reset</button></div>
 
-<!-- Optional: remembers ticks in this browser (localStorage). The page works without it. -->
-<script>
-(() => {
-  const KEY = "nepal-dynasties:learned";
-  const boxes = [...document.querySelectorAll(".learn")];
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
-  if (!Array.isArray(saved)) saved = [];
-
-  document.documentElement.classList.add("js");
-  const ids = new Set(saved);
-  boxes.forEach((b) => { if (ids.has(b.id)) b.checked = true; });
-
-  const save = () => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.id)));
-    } catch (e) {}
-  };
-
-  document.addEventListener("change", (e) => {
-    const box = e.target.closest(".learn");
-    if (!box) return;
-    const li = box.closest("li");
-    if (li) { li.classList.remove("ticked-now"); void li.offsetWidth; li.classList.add("ticked-now"); }
-    save();
-  });
-
-  const reset = document.querySelector(".reset-progress");
-  reset.hidden = false;
-  reset.addEventListener("click", () => {
-    if (!boxes.some((b) => b.checked)) return;
-    if (!confirm("Clear all your ticks and start again?")) return;
-    boxes.forEach((b) => { b.checked = false; });
-    try { localStorage.removeItem(KEY); } catch (e) {}
-  });
-})();
-</script>
+<!-- Optional enhancements, compiled from ts/main.ts. The page works without it. -->
+<script src="assets/main.js" defer></script>
 </body>
 </html>
