@@ -92,10 +92,11 @@ Nepal's history belongs to everyone. Corrections and new rulers are welcome. **�
      name = "Shivadeva I"
      name_ne = "शिवदेव प्रथम"
      note = "One short sentence on why this ruler matters."
+     note_ne = "यो शासक किन महत्त्वपूर्ण छन् भन्ने एक वाक्य।"
      tag = "key"   # founder, key, last or legend
    ```
 
-3. Run `cargo run --release` to rebuild `index.html`. The contents table and counters update automatically.
+3. Run `cargo run --release` to rebuild `index.html`. The contents table and counters update automatically, and the Nepali dates are converted for you. The builder stops with a clear message if a Nepali note is missing.
 4. Commit both files and open a pull request that **names your source**.
 
 You don't need to touch the HTML to add or correct a ruler.
