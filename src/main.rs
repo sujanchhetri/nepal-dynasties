@@ -19,13 +19,13 @@ const FLAG_ASSET: &str = "assets/nepal-flag.svg";
 /// Overview bar: drawn to scale between these years.
 const SCALE_START: f64 = 400.0;
 const SCALE_END: f64 = 2026.0;
-/// (section id, label, start year, end year)
-const SEGMENTS: &[(&str, &str, f64, f64)] = &[
-    ("licchavi", "Licchavi", 400.0, 879.0),
-    ("thakuri", "Thakuri", 879.0, 1200.0),
-    ("malla", "Malla", 1200.0, 1769.0),
-    ("shah", "Shah", 1769.0, 2008.0),
-    ("republic", "Rep.", 2008.0, 2026.0),
+/// (section id, English label, Nepali label, start year, end year)
+const SEGMENTS: &[(&str, &str, &str, f64, f64)] = &[
+    ("licchavi", "Licchavi", "लिच्छवि", 400.0, 879.0),
+    ("thakuri", "Thakuri", "ठकुरी", 879.0, 1200.0),
+    ("malla", "Malla", "मल्ल", 1200.0, 1769.0),
+    ("shah", "Shah", "शाह", 1769.0, 2008.0),
+    ("republic", "Rep.", "गणतन्त्र", 2008.0, 2026.0),
 ];
 const RANA: (f64, f64) = (1846.0, 1951.0);
 
@@ -42,8 +42,11 @@ struct Dynasty {
     period_ad: String,
     period_bs: String,
     summary: String,
+    summary_ne: String,
     #[serde(default)]
     recent_note: Option<String>,
+    #[serde(default)]
+    recent_note_ne: Option<String>,
     #[serde(default)]
     ruler: Vec<Ruler>,
 }
@@ -55,6 +58,7 @@ struct Ruler {
     name: String,
     name_ne: String,
     note: String,
+    note_ne: String,
     tag: Tag,
 }
 
@@ -84,6 +88,14 @@ impl Tag {
             Tag::Legend => "Legend",
         }
     }
+    fn label_ne(self) -> &'static str {
+        match self {
+            Tag::Founder => "संस्थापक",
+            Tag::Key => "प्रमुख शासक",
+            Tag::Last => "अन्तिम शासक",
+            Tag::Legend => "किंवदन्ती",
+        }
+    }
 }
 
 /// Escape text for HTML content and attribute values.
@@ -100,6 +112,77 @@ fn esc(s: &str) -> String {
         }
     }
     out
+}
+
+/// The same text in both languages. CSS shows the one that matches `<html lang>`.
+fn bi(en: &str, ne: &str) -> String {
+    format!(r#"<span data-l="en">{}</span><span data-l="ne">{}</span>"#, esc(en), esc(ne))
+}
+
+/// Western digits to Devanagari digits.
+fn ne_digits(s: &str) -> String {
+    s.chars()
+        .map(|c| match c.to_digit(10) {
+            Some(d) => char::from_u32(0x0966 + d).unwrap_or(c),
+            None => c,
+        })
+        .collect()
+}
+
+/// Turn an English date label into Nepali:
+/// "c. 464 – 505 AD" → "करिब ४६४ – ५०५ ई.", "c. 12th – 14th c. AD" → "करिब १२औं – १४औं शताब्दी",
+/// "Before c. 300 AD" → "करिब ३०० ई. भन्दा अघि", "Until 1790s AD" → "१७९० को दशकसम्म".
+fn date_ne(en: &str) -> String {
+    let mut s = en.trim().to_string();
+    if s == "Legendary" {
+        return "किंवदन्ती".into();
+    }
+    let (mut before, mut until) = (false, false);
+    if let Some(rest) = s.strip_prefix("Before ") {
+        s = rest.to_string();
+        before = true;
+    }
+    if let Some(rest) = s.strip_prefix("Until ") {
+        s = rest.to_string();
+        until = true;
+    }
+    // "1790s" -> "1790 को दशक"
+    let mut out = String::new();
+    let chars: Vec<char> = s.chars().collect();
+    for (i, c) in chars.iter().enumerate() {
+        if *c == 's' && i > 0 && chars[i - 1].is_ascii_digit() && chars.get(i + 1).map_or(true, |n| !n.is_alphanumeric()) {
+            out.push_str(" को दशक");
+        } else {
+            out.push(*c);
+        }
+    }
+    let mut s = out
+        .replace("th c. AD", "औं शताब्दी")
+        .replace("th c.", "औं शताब्दी")
+        .replace("th", "औं")
+        .replace("c. ", "करिब ")
+        .replace("today", "हालसम्म")
+        .replace("June ", "जुन ")
+        .replace(" AD", " ई.");
+    if s.ends_with("शताब्दी ई.") {
+        s = s.trim_end_matches(" ई.").to_string();
+    }
+    let s = ne_digits(&s);
+    if before {
+        format!("{s} भन्दा अघि")
+    } else if until {
+        format!("{s}सम्म")
+    } else {
+        s
+    }
+}
+
+/// "BS 457" in both languages.
+fn bs_bi(bs: &str) -> String {
+    if bs.trim() == "—" {
+        return bi("BS —", "वि.सं. —");
+    }
+    bi(&format!("BS {bs}"), &format!("वि.सं. {}", date_ne(bs)))
 }
 
 /// Short, stable content hash (FNV-1a, 32-bit) for cache-busting asset URLs.
@@ -132,11 +215,22 @@ fn validate(data: &Data) -> Result<(), String> {
         if !ids.insert(d.id.as_str()) {
             return Err(format!("duplicate dynasty id {:?}", d.id));
         }
+        if d.summary_ne.trim().is_empty() {
+            return Err(format!("dynasty {:?} needs summary_ne (Nepali summary)", d.id));
+        }
+        if d.recent_note.is_some() != d.recent_note_ne.is_some() {
+            return Err(format!("dynasty {:?}: give recent_note and recent_note_ne together", d.id));
+        }
+        for r in &d.ruler {
+            if r.note_ne.trim().is_empty() {
+                return Err(format!("{:?} in {:?} needs note_ne (Nepali note)", r.name, d.id));
+            }
+        }
         if d.ruler.is_empty() {
             return Err(format!("dynasty {:?} has no rulers", d.id));
         }
     }
-    for (id, ..) in SEGMENTS {
+    for (id, ..) in SEGMENTS.iter().map(|s| (s.0, ())) {
         if !ids.contains(id) {
             return Err(format!("overview bar links to #{id}, but no dynasty has that id"));
         }
@@ -154,28 +248,30 @@ fn render(data: &Data, template: &str, js_ver: &str, flag_ver: &str) -> String {
     for (i, d) in data.dynasty.iter().enumerate() {
         let _ = writeln!(
             toc,
-            r##"<tr><td>{}</td><td><a href="#{}">{}</a></td><td lang="ne">{}</td><td>{}</td><td>{}</td><td>{}</td></tr>"##,
-            i + 1,
+            r##"<tr><td>{}</td><td><a href="#{}">{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>"##,
+            bi(&(i + 1).to_string(), &ne_digits(&(i + 1).to_string())),
             esc(&d.id),
-            esc(&d.name),
-            esc(&d.name_ne),
-            esc(&d.period_ad),
-            esc(&d.period_bs),
-            d.ruler.len()
+            bi(&d.name, &d.name_ne),
+            bi(&d.name_ne, &d.name),
+            bi(&d.period_ad, &date_ne(&d.period_ad)),
+            bi(&d.period_bs, &date_ne(&d.period_bs)),
+            bi(&d.ruler.len().to_string(), &ne_digits(&d.ruler.len().to_string()))
         );
     }
 
     let mut nav = String::new();
     for d in &data.dynasty {
-        let _ = writeln!(nav, r##"<li><a href="#{}">{}</a></li>"##, esc(&d.id), esc(&short_name(&d.name)));
+        let ne_short = d.name_ne.trim_end_matches(" वंश");
+        let _ = writeln!(nav, r##"<li><a href="#{}">{}</a></li>"##, esc(&d.id), bi(&short_name(&d.name), ne_short));
     }
 
     let mut segs = String::new();
-    for (id, label, a, b) in SEGMENTS {
+    for (id, label, label_ne, a, b) in SEGMENTS {
         let _ = writeln!(
             segs,
-            r##"<a class="seg seg-{id}" href="#{id}" style="width:{w}" title="{label} {a}–{b} AD"><span>{label}</span></a>"##,
-            w = pct(*a, *b)
+            r##"<a class="seg seg-{id}" href="#{id}" style="width:{w}" title="{label} {a}–{b} AD"><span>{text}</span></a>"##,
+            w = pct(*a, *b),
+            text = bi(label, label_ne)
         );
     }
 
@@ -184,57 +280,59 @@ fn render(data: &Data, template: &str, js_ver: &str, flag_ver: &str) -> String {
         let mut cards = String::new();
         for (j, r) in d.ruler.iter().enumerate() {
             let cid = format!("{}-{}", d.id, j);
-            let (cls, label) = (r.tag.class(), r.tag.label());
+            let (cls, label) = (r.tag.class(), bi(r.tag.label(), r.tag.label_ne()));
             let _ = write!(
                 cards,
                 r#"        <li>
           <article class="card {cls}">
             <input type="checkbox" class="learn" id="{cid}">
-            <p class="year"><span class="ad">{ad}</span><span class="bs">BS {bs}</span></p>
-            <h3>{name}</h3>
-            <p class="np" lang="ne">{ne}</p>
+            <p class="year"><span class="ad">{ad}</span><span class="bs">{bs}</span></p>
+            <h3><span data-l="en">{name}</span><span data-l="ne" lang="ne">{ne}</span></h3>
+            <p class="np"><span data-l="en" lang="ne">{ne}</span><span data-l="ne" lang="en">{name}</span></p>
             <p class="why">{note}</p>
             <div class="card-foot">
               <span class="tag {cls}">{label}</span>
-              <label class="learn-btn" for="{cid}"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <label class="learn-btn" for="{cid}"><span class="todo">{todo}</span><span class="done">{done}</span></label>
             </div>
           </article>
         </li>
 "#,
-                ad = esc(&r.reign_ad),
-                bs = esc(&r.reign_bs),
+                ad = bi(&r.reign_ad, &date_ne(&r.reign_ad)),
+                bs = bs_bi(&r.reign_bs),
                 name = esc(&r.name),
                 ne = esc(&r.name_ne),
-                note = esc(&r.note),
+                note = bi(&r.note, &r.note_ne),
+                todo = bi("I've learned this", "मैले सिकें"),
+                done = bi("Learned", "सिकियो"),
             );
         }
-        let recent = d
-            .recent_note
-            .as_deref()
-            .map(|n| format!(r#" <span class="recent">{}</span>"#, esc(n)))
-            .unwrap_or_default();
+        let recent = match (d.recent_note.as_deref(), d.recent_note_ne.as_deref()) {
+            (Some(en), Some(ne)) => format!(r#" <span class="recent">{}</span>"#, bi(en, ne)),
+            _ => String::new(),
+        };
         sections.push(format!(
             r##"    <section class="dynasty" id="{id}">
       <header class="dyn-head">
-        <span class="num">{num:02}</span>
+        <span class="num">{num}</span>
         <div>
-          <h2>{name}</h2>
-          <p class="np" lang="ne">{ne}</p>
-          <p class="range">{ad} · BS {bs}</p>
+          <h2><span data-l="en">{name}</span><span data-l="ne" lang="ne">{ne}</span></h2>
+          <p class="np"><span data-l="en" lang="ne">{ne}</span><span data-l="ne" lang="en">{name}</span></p>
+          <p class="range">{ad} · {bs}</p>
           <p class="summary">{summary}{recent}</p>
         </div>
       </header>
       <ol class="rulers">
 {cards}      </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">{up}</a></p>
     </section>"##,
             id = esc(&d.id),
-            num = i + 1,
+            num = bi(&format!("{:02}", i + 1), &ne_digits(&format!("{:02}", i + 1))),
             name = esc(&d.name),
             ne = esc(&d.name_ne),
-            ad = esc(&d.period_ad),
-            bs = esc(&d.period_bs),
-            summary = esc(&d.summary),
+            ad = bi(&d.period_ad, &date_ne(&d.period_ad)),
+            bs = bi(&format!("BS {}", d.period_bs), &format!("वि.सं. {}", date_ne(&d.period_bs))),
+            summary = bi(&d.summary, &d.summary_ne),
+            up = bi("↑ Contents", "↑ विषयसूची"),
         ));
     }
 

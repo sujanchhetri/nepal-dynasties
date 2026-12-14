@@ -38,7 +38,22 @@
     counter-reset: total learned;
     padding-bottom: 5rem;
   }
-  [lang="ne"] { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  [lang="ne"]:not(html) { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  /* Bilingual text: both languages are in the page; show the one matching <html lang>. */
+  html:not([lang="ne"]) [data-l="ne"], html[lang="ne"] [data-l="en"] { display: none !important; }
+  html[lang="ne"] body { line-height: 1.6; }
+  html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3 { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px;
+    background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .35);
+  }
+  .lang-switch button {
+    font: 600 .85rem "Mukta", system-ui, sans-serif; color: #fff; background: none; border: 0; cursor: pointer;
+    min-height: 36px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--crimson); }
+  .lang-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .top-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: flex-end; }
   a { color: var(--blue); }
 
   /* ---------- Hero ---------- */
@@ -74,10 +89,11 @@
 
   /* ---------- Visitor counter (hits.sh image, no JavaScript) ---------- */
   .hero-inner { position: relative; }
+  body.lang-flip main, body.lang-flip .hero-inner, body.lang-flip .dyn-nav { animation: lang-flip .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes lang-flip { from { opacity: .2; transform: translateY(6px); filter: blur(2px); } }
+  .top-tools { position: absolute; top: -1.5rem; right: 0; z-index: 2; }
   .visits {
-    position: absolute;
-    top: -1.5rem;
-    right: 0;
+    position: static;
     display: inline-flex;
     align-items: center;
     gap: .55rem;
@@ -97,7 +113,8 @@
   .visits img { display: block; height: 20px; width: auto; min-width: 60px; border-radius: 999px; }
   @media (max-width: 760px) {
     .hero { padding-top: 3.75rem; }
-    .visits { top: -2.6rem; right: auto; left: 0; }
+    .hero-inner { flex-wrap: wrap; }
+    .top-tools { position: static; flex: 1 0 100%; justify-content: flex-start; margin-bottom: .25rem; }
   }
 
   /* ---------- Sticky dynasty nav ---------- */
@@ -300,6 +317,7 @@
 
   .dyn-foot { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin: .25rem 0 0; }
   .dyn-count::after { content: counter(dlearned) " / " counter(dtotal) " learned in this dynasty"; }
+  html[lang="ne"] .dyn-count::after { content: "यस वंशका " counter(dtotal, devanagari) " मध्ये " counter(dlearned, devanagari) " सिकियो"; }
   .dyn-foot a { font-weight: 700; text-decoration: none; }
 
   .progress {
@@ -314,6 +332,7 @@
   .progress { display: flex; align-items: center; gap: .6rem; }
   .progress::before { order: 0; }
   .progress::after { content: counter(learned) " / " counter(total) " rulers learned"; order: 1; }
+  html[lang="ne"] .progress::after { content: counter(total, devanagari) " शासकमध्ये " counter(learned, devanagari) " सिकियो"; }
   .reset-progress {
     order: 2;
     font: inherit;
@@ -625,16 +644,22 @@
     <span style="--y:1.8px;--d:1.12s;--c:#ffffff"></span>
   </div>
   <div class="hero-inner">
+    <div class="top-tools">
+    <div class="lang-switch" role="group" aria-label="Language / भाषा">
+      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">English</button>
+      <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+    </div>
     <a class="visits" href="https://hits.sh/sujanchhetri.github.io/nepal-dynasties/" title="Visitor stats">
-      <span class="visits-label">👁 Visitors</span>
+      <span class="visits-label">👁 <span data-l="en">Visitors</span><span data-l="ne">आगन्तुक</span></span>
       <img src="https://hits.sh/sujanchhetri.github.io/nepal-dynasties.svg?style=flat-square&amp;label=total&amp;color=FBF7F0&amp;labelColor=002A6E" alt="Page view count" height="20" loading="eager">
     </a>
+    </div>
     <img class="flag" src="assets/nepal-flag.svg?v={{FLAG_VER}}" width="120" height="150" alt="The flag of Nepal">
     <div>
-      <p class="eyebrow">Timeline of rulers</p>
-      <h1>Dynasties of Nepal</h1>
-      <p class="np" lang="ne">नेपालका राजवंशहरू</p>
-      <p class="sub"><span class="count" data-to="{{NDYN}}">{{NDYN}}</span> dynasties and <span class="count" data-to="{{NRULERS}}">{{NRULERS}}</span> rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</p>
+      <p class="eyebrow"><span data-l="en">Timeline of rulers</span><span data-l="ne">शासकहरूको समयरेखा</span></p>
+      <h1><span data-l="en">Dynasties of Nepal</span><span data-l="ne" lang="ne">नेपालका राजवंशहरू</span></h1>
+      <p class="np"><span data-l="en" lang="ne">नेपालका राजवंशहरू</span><span data-l="ne" lang="en">Dynasties of Nepal</span></p>
+      <p class="sub"><span data-l="en"><span class="count" data-to="{{NDYN}}">{{NDYN}}</span> dynasties and <span class="count" data-to="{{NRULERS}}">{{NRULERS}}</span> rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</span><span data-l="ne">किंवदन्तीका गोपाल राजादेखि आजको गणतन्त्रसम्म <span class="count" data-to="{{NDYN}}" data-digits="ne">{{NDYN}}</span> वंश र <span class="count" data-to="{{NRULERS}}" data-digits="ne">{{NRULERS}}</span> शासक। हरेक मिति ईस्वी र विक्रम संवत् दुवैमा दिइएको छ। कुनै शासकबारे जानेपछि टिक लगाउनुहोस्।</span></p>
     </div>
   </div>
 </header>
@@ -647,32 +672,32 @@
 
 <main>
   <section class="overview" aria-labelledby="ov-title">
-    <h2 class="section-title" id="ov-title">At a glance</h2>
+    <h2 class="section-title" id="ov-title"><span data-l="en">At a glance</span><span data-l="ne">एक नजरमा</span></h2>
     <div class="bar">
 {{SEGS}}
     </div>
     <div class="rana-row">
-      <a class="rana-seg" href="#rana" style="left:{{RANA_LEFT}};width:{{RANA_W}}" title="Rana prime ministers 1846–1951 AD">Rana</a>
+      <a class="rana-seg" href="#rana" style="left:{{RANA_LEFT}};width:{{RANA_W}}" title="Rana prime ministers 1846–1951 AD"><span data-l="en">Rana</span><span data-l="ne">राणा</span></a>
     </div>
-    <div class="scale"><span>400 AD</span><span>800</span><span>1200</span><span>1600</span><span>2026</span></div>
-    <p class="bar-note">The bar is drawn to scale from 400 AD. The Gopal, Mahishpal and Kirat dynasties come earlier, and their dates are legendary. The Rana prime ministers (striped) ruled alongside the Shah kings. The green sliver at the end is the Republic.</p>
+    <div class="scale"><span><span data-l="en">400 AD</span><span data-l="ne">४०० ई.</span></span><span><span data-l="en">800</span><span data-l="ne">८००</span></span><span><span data-l="en">1200</span><span data-l="ne">१२००</span></span><span><span data-l="en">1600</span><span data-l="ne">१६००</span></span><span><span data-l="en">2026</span><span data-l="ne">२०२६</span></span></div>
+    <p class="bar-note"><span data-l="en">The bar is drawn to scale from 400 AD. The Gopal, Mahishpal and Kirat dynasties come earlier, and their dates are legendary. The Rana prime ministers (striped) ruled alongside the Shah kings. The green sliver at the end is the Republic.</span><span data-l="ne">यो पट्टी सन् ४०० देखि अनुपातमा कोरिएको छ। गोपाल, महिषपाल र किरात वंश योभन्दा अघिका हुन्, र तिनका मिति किंवदन्तीमा आधारित छन्। राणा प्रधानमन्त्रीहरूले (धर्सा भएको भाग) शाह राजासँगै शासन गरे। अन्त्यको हरियो सानो भाग गणतन्त्र हो।</span></p>
   </section>
 
   <section id="contents" aria-labelledby="toc-title">
-    <h2 class="section-title" id="toc-title">Contents</h2>
+    <h2 class="section-title" id="toc-title"><span data-l="en">Contents</span><span data-l="ne">विषयसूची</span></h2>
     <div class="toc-wrap">
       <table class="toc">
-        <thead><tr><th>#</th><th>Dynasty</th><th>नाम</th><th>Period (AD)</th><th>Period (BS)</th><th>Rulers</th></tr></thead>
+        <thead><tr><th>#</th><th><span data-l="en">Dynasty</span><span data-l="ne">वंश</span></th><th><span data-l="en">नाम</span><span data-l="ne">English</span></th><th><span data-l="en">Period (AD)</span><span data-l="ne">अवधि (ई.)</span></th><th><span data-l="en">Period (BS)</span><span data-l="ne">अवधि (वि.सं.)</span></th><th><span data-l="en">Rulers</span><span data-l="ne">शासक</span></th></tr></thead>
         <tbody>
 {{TOC}}
         </tbody>
       </table>
     </div>
     <ul class="legend" aria-label="Tag legend">
-      <li><span class="tag t-founder">Founder</span></li>
-      <li><span class="tag t-key">Key ruler</span></li>
-      <li><span class="tag t-last">Last ruler</span></li>
-      <li><span class="tag t-legend">Legend</span></li>
+      <li><span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span></li>
+      <li><span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span></li>
+      <li><span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span></li>
+      <li><span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span></li>
     </ul>
   </section>
 
@@ -685,55 +710,55 @@
       <div class="foot-brand">
         <img class="flag small" src="assets/nepal-flag.svg?v={{FLAG_VER}}" width="120" height="150" alt="" aria-hidden="true">
         <div>
-          <strong>Dynasties of Nepal</strong>
-          <span lang="ne">नेपालका राजवंशहरू</span>
+          <strong><span data-l="en">Dynasties of Nepal</span><span data-l="ne" lang="ne">नेपालका राजवंशहरू</span></strong>
+          <span><span data-l="en" lang="ne">नेपालका राजवंशहरू</span><span data-l="ne" lang="en">Dynasties of Nepal</span></span>
         </div>
       </div>
-      <p>A free, open-source timeline of the people who ruled Nepal, from the legendary Gopal kings to the Republic. It is built for students, teachers and anyone curious about Nepal's past.</p>
+      <p><span data-l="en">A free, open-source timeline of the people who ruled Nepal, from the legendary Gopal kings to the Republic. It is built for students, teachers and anyone curious about Nepal's past.</span><span data-l="ne">किंवदन्तीका गोपाल राजादेखि गणतन्त्रसम्म नेपालमा शासन गर्नेहरूको निःशुल्क, खुला स्रोत समयरेखा। विद्यार्थी, शिक्षक र नेपालको इतिहासमा चासो राख्ने सबैका लागि बनाइएको।</span></p>
       <p class="foot-ne" lang="ne">नेपालको इतिहास सबैको हो।</p>
     </div>
 
     <nav class="foot-col" aria-label="Dynasties">
-      <h2>Dynasties</h2>
+      <h2><span data-l="en">Dynasties</span><span data-l="ne">वंशहरू</span></h2>
       <ul class="foot-links two-col">
 {{NAV}}
       </ul>
     </nav>
 
     <div class="foot-col">
-      <h2>Sources &amp; reading</h2>
+      <h2><span data-l="en">Sources &amp; reading</span><span data-l="ne">स्रोत र थप पढाइ</span></h2>
       <ul class="foot-links">
-        <li>Department of Archaeology, Government of Nepal</li>
-        <li>CDC school social studies textbooks</li>
-        <li>Baburam Acharya's histories of Nepal</li>
+        <li><span data-l="en">Department of Archaeology, Government of Nepal</span><span data-l="ne">पुरातत्त्व विभाग, नेपाल सरकार</span></li>
+        <li><span data-l="en">CDC school social studies textbooks</span><span data-l="ne">पाठ्यक्रम विकास केन्द्रका सामाजिक अध्ययन पाठ्यपुस्तक</span></li>
+        <li><span data-l="en">Baburam Acharya's histories of Nepal</span><span data-l="ne">बाबुराम आचार्यका नेपालको इतिहाससम्बन्धी कृति</span></li>
         <li>Dilli Raman Regmi, <em>Medieval Nepal</em></li>
         <li>Mary Shepherd Slusser, <em>Nepal Mandala</em></li>
       </ul>
     </div>
 
     <div class="foot-col">
-      <h2>Contribute</h2>
-      <p>Found a wrong date or a missing ruler? Corrections are welcome. Please include your source.</p>
+      <h2><span data-l="en">Contribute</span><span data-l="ne">योगदान गर्नुहोस्</span></h2>
+      <p><span data-l="en">Found a wrong date or a missing ruler? Corrections are welcome. Please include your source.</span><span data-l="ne">गलत मिति वा छुटेको शासक भेट्नुभयो? सुधारको स्वागत छ। कृपया आफ्नो स्रोत पनि दिनुहोस्।</span></p>
       <ul class="foot-links">
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties">View on GitHub</a></li>
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/issues/new">Report a mistake</a></li>
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/pulls">Open a pull request</a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties"><span data-l="en">View on GitHub</span><span data-l="ne">GitHub मा हेर्नुहोस्</span></a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/issues/new"><span data-l="en">Report a mistake</span><span data-l="ne">गल्ती रिपोर्ट गर्नुहोस्</span></a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/pulls"><span data-l="en">Open a pull request</span><span data-l="ne">पुल रिक्वेस्ट खोल्नुहोस्</span></a></li>
       </ul>
     </div>
   </div>
 
   <div class="foot-note">
-    <p>Dates before about 1400 AD are approximate and differ between chronicles. BS years are converted from AD, and one AD year usually spans two BS years. This page shows key rulers, not every ruler.</p>
+    <p><span data-l="en">Dates before about 1400 AD are approximate and differ between chronicles. BS years are converted from AD, and one AD year usually spans two BS years. This page shows key rulers, not every ruler.</span><span data-l="ne">करिब सन् १४०० अघिका मिति अनुमानित हुन् र वंशावलीपिच्छे फरक पर्छन्। वि.सं. वर्ष ईस्वीबाट रूपान्तरण गरिएका हुन्, र एउटा ईस्वी वर्ष प्रायः दुई वि.सं. वर्षमा पर्छ। यस पृष्ठमा सबै होइन, प्रमुख शासक मात्र छन्।</span></p>
   </div>
 
   <div class="foot-bottom">
-    <p>© 2026 <a href="https://github.com/sujanchhetri">Sujan Chhetri</a> · MIT licence · Made with care for Nepal</p>
-    <a class="to-top" href="#top">↑ Back to top</a>
+    <p>© 2026 <a href="https://github.com/sujanchhetri">Sujan Chhetri</a> · <span data-l="en">MIT licence · Made with care for Nepal</span><span data-l="ne">MIT इजाजतपत्र · नेपालप्रति मायासहित बनाइएको</span></p>
+    <a class="to-top" href="#top"><span data-l="en">↑ Back to top</span><span data-l="ne">↑ माथि जानुहोस्</span></a>
   </div>
 </footer>
 
 <!-- Keep last: CSS counters only show increments from earlier elements. -->
-<div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden>Reset</button></div>
+<div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden><span data-l="en">Reset</span><span data-l="ne">रिसेट</span></button></div>
 
 <!-- Optional enhancements, compiled from ts/main.ts. The page works without it. -->
 <script src="assets/main.js?v={{JS_VER}}" defer></script>

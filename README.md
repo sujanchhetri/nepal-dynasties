@@ -31,6 +31,7 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 
 ## Features
 
+- **English / नेपाली switch.** One tap turns the whole page into Nepali: headings, ruler notes, dynasty summaries, tags, buttons and counters. Dates switch to Devanagari digits (सन् ४६४, वि.सं. ५२१), "c." becomes करिब, and so on. Your choice is remembered, and Nepali-language browsers start in Nepali. Both languages are built into the page by the Rust generator, so switching is instant and doesn't depend on any service.
 - **At a glance:** a to-scale bar from 400 AD to today, with the Rana period shown as an overlay on the Shah period
 - **Contents table** with BS and AD periods and a ruler count for each dynasty
 - **Sticky dynasty nav** for jumping between sections
@@ -50,7 +51,7 @@ A timeline of the dynasties and rulers of Nepal, from the legendary Gopal kings 
 data/dynasties.toml   ← all dynasties and rulers (edit this)
 templates/index.html  ← page layout and CSS
 src/main.rs           ← Rust generator → index.html
-ts/main.ts            ← TypeScript (saved ticks, confetti, count-up, tilt…)
+ts/main.ts            ← TypeScript (language switch, saved ticks, confetti, count-up, tilt…)
 assets/main.js        ← compiled from ts/main.ts
 assets/nepal-flag.svg ← animated flag
 index.html            ← generated page, served by GitHub Pages

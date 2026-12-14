@@ -38,7 +38,22 @@
     counter-reset: total learned;
     padding-bottom: 5rem;
   }
-  [lang="ne"] { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  [lang="ne"]:not(html) { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  /* Bilingual text: both languages are in the page; show the one matching <html lang>. */
+  html:not([lang="ne"]) [data-l="ne"], html[lang="ne"] [data-l="en"] { display: none !important; }
+  html[lang="ne"] body { line-height: 1.6; }
+  html[lang="ne"] h1, html[lang="ne"] h2, html[lang="ne"] h3 { font-family: "Tiro Devanagari Hindi", "Mukta", serif; }
+  .lang-switch {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px;
+    background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .35);
+  }
+  .lang-switch button {
+    font: 600 .85rem "Mukta", system-ui, sans-serif; color: #fff; background: none; border: 0; cursor: pointer;
+    min-height: 36px; min-width: 44px; padding: 0 .8rem; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--crimson); }
+  .lang-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .top-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: flex-end; }
   a { color: var(--blue); }
 
   /* ---------- Hero ---------- */
@@ -74,10 +89,11 @@
 
   /* ---------- Visitor counter (hits.sh image, no JavaScript) ---------- */
   .hero-inner { position: relative; }
+  body.lang-flip main, body.lang-flip .hero-inner, body.lang-flip .dyn-nav { animation: lang-flip .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes lang-flip { from { opacity: .2; transform: translateY(6px); filter: blur(2px); } }
+  .top-tools { position: absolute; top: -1.5rem; right: 0; z-index: 2; }
   .visits {
-    position: absolute;
-    top: -1.5rem;
-    right: 0;
+    position: static;
     display: inline-flex;
     align-items: center;
     gap: .55rem;
@@ -97,7 +113,8 @@
   .visits img { display: block; height: 20px; width: auto; min-width: 60px; border-radius: 999px; }
   @media (max-width: 760px) {
     .hero { padding-top: 3.75rem; }
-    .visits { top: -2.6rem; right: auto; left: 0; }
+    .hero-inner { flex-wrap: wrap; }
+    .top-tools { position: static; flex: 1 0 100%; justify-content: flex-start; margin-bottom: .25rem; }
   }
 
   /* ---------- Sticky dynasty nav ---------- */
@@ -300,6 +317,7 @@
 
   .dyn-foot { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin: .25rem 0 0; }
   .dyn-count::after { content: counter(dlearned) " / " counter(dtotal) " learned in this dynasty"; }
+  html[lang="ne"] .dyn-count::after { content: "यस वंशका " counter(dtotal, devanagari) " मध्ये " counter(dlearned, devanagari) " सिकियो"; }
   .dyn-foot a { font-weight: 700; text-decoration: none; }
 
   .progress {
@@ -314,6 +332,7 @@
   .progress { display: flex; align-items: center; gap: .6rem; }
   .progress::before { order: 0; }
   .progress::after { content: counter(learned) " / " counter(total) " rulers learned"; order: 1; }
+  html[lang="ne"] .progress::after { content: counter(total, devanagari) " शासकमध्ये " counter(learned, devanagari) " सिकियो"; }
   .reset-progress {
     order: 2;
     font: inherit;
@@ -625,890 +644,896 @@
     <span style="--y:1.8px;--d:1.12s;--c:#ffffff"></span>
   </div>
   <div class="hero-inner">
+    <div class="top-tools">
+    <div class="lang-switch" role="group" aria-label="Language / भाषा">
+      <button type="button" data-set-lang="en" aria-pressed="true" lang="en">English</button>
+      <button type="button" data-set-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+    </div>
     <a class="visits" href="https://hits.sh/sujanchhetri.github.io/nepal-dynasties/" title="Visitor stats">
-      <span class="visits-label">👁 Visitors</span>
+      <span class="visits-label">👁 <span data-l="en">Visitors</span><span data-l="ne">आगन्तुक</span></span>
       <img src="https://hits.sh/sujanchhetri.github.io/nepal-dynasties.svg?style=flat-square&amp;label=total&amp;color=FBF7F0&amp;labelColor=002A6E" alt="Page view count" height="20" loading="eager">
     </a>
+    </div>
     <img class="flag" src="assets/nepal-flag.svg?v=55601134" width="120" height="150" alt="The flag of Nepal">
     <div>
-      <p class="eyebrow">Timeline of rulers</p>
-      <h1>Dynasties of Nepal</h1>
-      <p class="np" lang="ne">नेपालका राजवंशहरू</p>
-      <p class="sub"><span class="count" data-to="10">10</span> dynasties and <span class="count" data-to="51">51</span> rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</p>
+      <p class="eyebrow"><span data-l="en">Timeline of rulers</span><span data-l="ne">शासकहरूको समयरेखा</span></p>
+      <h1><span data-l="en">Dynasties of Nepal</span><span data-l="ne" lang="ne">नेपालका राजवंशहरू</span></h1>
+      <p class="np"><span data-l="en" lang="ne">नेपालका राजवंशहरू</span><span data-l="ne" lang="en">Dynasties of Nepal</span></p>
+      <p class="sub"><span data-l="en"><span class="count" data-to="10">10</span> dynasties and <span class="count" data-to="51">51</span> rulers, from the legendary Gopal kings to today's Republic. Every date is given in AD and BS. Tick each ruler once you know them.</span><span data-l="ne">किंवदन्तीका गोपाल राजादेखि आजको गणतन्त्रसम्म <span class="count" data-to="10" data-digits="ne">10</span> वंश र <span class="count" data-to="51" data-digits="ne">51</span> शासक। हरेक मिति ईस्वी र विक्रम संवत् दुवैमा दिइएको छ। कुनै शासकबारे जानेपछि टिक लगाउनुहोस्।</span></p>
     </div>
   </div>
 </header>
 
 <nav class="dyn-nav" aria-label="Dynasties">
   <ul>
-<li><a href="#gopal">Gopal</a></li>
-<li><a href="#mahishpal">Mahishpal</a></li>
-<li><a href="#kirat">Kirat</a></li>
-<li><a href="#licchavi">Licchavi</a></li>
-<li><a href="#thakuri">Thakuri / transitional period</a></li>
-<li><a href="#malla">Malla</a></li>
-<li><a href="#regional">Regional kingdoms</a></li>
-<li><a href="#shah">Shah</a></li>
-<li><a href="#rana">Rana prime ministers</a></li>
-<li><a href="#republic">Federal Democratic Republic</a></li>
+<li><a href="#gopal"><span data-l="en">Gopal</span><span data-l="ne">गोपाल</span></a></li>
+<li><a href="#mahishpal"><span data-l="en">Mahishpal</span><span data-l="ne">महिषपाल</span></a></li>
+<li><a href="#kirat"><span data-l="en">Kirat</span><span data-l="ne">किरात</span></a></li>
+<li><a href="#licchavi"><span data-l="en">Licchavi</span><span data-l="ne">लिच्छवि</span></a></li>
+<li><a href="#thakuri"><span data-l="en">Thakuri / transitional period</span><span data-l="ne">ठकुरी</span></a></li>
+<li><a href="#malla"><span data-l="en">Malla</span><span data-l="ne">मल्ल</span></a></li>
+<li><a href="#regional"><span data-l="en">Regional kingdoms</span><span data-l="ne">क्षेत्रीय राज्यहरू</span></a></li>
+<li><a href="#shah"><span data-l="en">Shah</span><span data-l="ne">शाह</span></a></li>
+<li><a href="#rana"><span data-l="en">Rana prime ministers</span><span data-l="ne">राणा शासन</span></a></li>
+<li><a href="#republic"><span data-l="en">Federal Democratic Republic</span><span data-l="ne">संघीय लोकतान्त्रिक गणतन्त्र</span></a></li>
   </ul>
 </nav>
 
 <main>
   <section class="overview" aria-labelledby="ov-title">
-    <h2 class="section-title" id="ov-title">At a glance</h2>
+    <h2 class="section-title" id="ov-title"><span data-l="en">At a glance</span><span data-l="ne">एक नजरमा</span></h2>
     <div class="bar">
-<a class="seg seg-licchavi" href="#licchavi" style="width:29.46%" title="Licchavi 400–879 AD"><span>Licchavi</span></a>
-<a class="seg seg-thakuri" href="#thakuri" style="width:19.74%" title="Thakuri 879–1200 AD"><span>Thakuri</span></a>
-<a class="seg seg-malla" href="#malla" style="width:34.99%" title="Malla 1200–1769 AD"><span>Malla</span></a>
-<a class="seg seg-shah" href="#shah" style="width:14.70%" title="Shah 1769–2008 AD"><span>Shah</span></a>
-<a class="seg seg-republic" href="#republic" style="width:1.11%" title="Rep. 2008–2026 AD"><span>Rep.</span></a>
+<a class="seg seg-licchavi" href="#licchavi" style="width:29.46%" title="Licchavi 400–879 AD"><span><span data-l="en">Licchavi</span><span data-l="ne">लिच्छवि</span></span></a>
+<a class="seg seg-thakuri" href="#thakuri" style="width:19.74%" title="Thakuri 879–1200 AD"><span><span data-l="en">Thakuri</span><span data-l="ne">ठकुरी</span></span></a>
+<a class="seg seg-malla" href="#malla" style="width:34.99%" title="Malla 1200–1769 AD"><span><span data-l="en">Malla</span><span data-l="ne">मल्ल</span></span></a>
+<a class="seg seg-shah" href="#shah" style="width:14.70%" title="Shah 1769–2008 AD"><span><span data-l="en">Shah</span><span data-l="ne">शाह</span></span></a>
+<a class="seg seg-republic" href="#republic" style="width:1.11%" title="Rep. 2008–2026 AD"><span><span data-l="en">Rep.</span><span data-l="ne">गणतन्त्र</span></span></a>
     </div>
     <div class="rana-row">
-      <a class="rana-seg" href="#rana" style="left:88.93%;width:6.46%" title="Rana prime ministers 1846–1951 AD">Rana</a>
+      <a class="rana-seg" href="#rana" style="left:88.93%;width:6.46%" title="Rana prime ministers 1846–1951 AD"><span data-l="en">Rana</span><span data-l="ne">राणा</span></a>
     </div>
-    <div class="scale"><span>400 AD</span><span>800</span><span>1200</span><span>1600</span><span>2026</span></div>
-    <p class="bar-note">The bar is drawn to scale from 400 AD. The Gopal, Mahishpal and Kirat dynasties come earlier, and their dates are legendary. The Rana prime ministers (striped) ruled alongside the Shah kings. The green sliver at the end is the Republic.</p>
+    <div class="scale"><span><span data-l="en">400 AD</span><span data-l="ne">४०० ई.</span></span><span><span data-l="en">800</span><span data-l="ne">८००</span></span><span><span data-l="en">1200</span><span data-l="ne">१२००</span></span><span><span data-l="en">1600</span><span data-l="ne">१६००</span></span><span><span data-l="en">2026</span><span data-l="ne">२०२६</span></span></div>
+    <p class="bar-note"><span data-l="en">The bar is drawn to scale from 400 AD. The Gopal, Mahishpal and Kirat dynasties come earlier, and their dates are legendary. The Rana prime ministers (striped) ruled alongside the Shah kings. The green sliver at the end is the Republic.</span><span data-l="ne">यो पट्टी सन् ४०० देखि अनुपातमा कोरिएको छ। गोपाल, महिषपाल र किरात वंश योभन्दा अघिका हुन्, र तिनका मिति किंवदन्तीमा आधारित छन्। राणा प्रधानमन्त्रीहरूले (धर्सा भएको भाग) शाह राजासँगै शासन गरे। अन्त्यको हरियो सानो भाग गणतन्त्र हो।</span></p>
   </section>
 
   <section id="contents" aria-labelledby="toc-title">
-    <h2 class="section-title" id="toc-title">Contents</h2>
+    <h2 class="section-title" id="toc-title"><span data-l="en">Contents</span><span data-l="ne">विषयसूची</span></h2>
     <div class="toc-wrap">
       <table class="toc">
-        <thead><tr><th>#</th><th>Dynasty</th><th>नाम</th><th>Period (AD)</th><th>Period (BS)</th><th>Rulers</th></tr></thead>
+        <thead><tr><th>#</th><th><span data-l="en">Dynasty</span><span data-l="ne">वंश</span></th><th><span data-l="en">नाम</span><span data-l="ne">English</span></th><th><span data-l="en">Period (AD)</span><span data-l="ne">अवधि (ई.)</span></th><th><span data-l="en">Period (BS)</span><span data-l="ne">अवधि (वि.सं.)</span></th><th><span data-l="en">Rulers</span><span data-l="ne">शासक</span></th></tr></thead>
         <tbody>
-<tr><td>1</td><td><a href="#gopal">Gopal dynasty</a></td><td lang="ne">गोपाल वंश</td><td>Legendary</td><td>—</td><td>1</td></tr>
-<tr><td>2</td><td><a href="#mahishpal">Mahishpal (Abhir) dynasty</a></td><td lang="ne">महिषपाल वंश</td><td>Legendary</td><td>—</td><td>1</td></tr>
-<tr><td>3</td><td><a href="#kirat">Kirat dynasty</a></td><td lang="ne">किरात वंश</td><td>Before c. 300 AD</td><td>—</td><td>3</td></tr>
-<tr><td>4</td><td><a href="#licchavi">Licchavi dynasty</a></td><td lang="ne">लिच्छवि वंश</td><td>c. 400 – 879 AD</td><td>c. 457 – 936</td><td>5</td></tr>
-<tr><td>5</td><td><a href="#thakuri">Thakuri / transitional period</a></td><td lang="ne">ठकुरी वंश</td><td>c. 879 – 1200 AD</td><td>c. 936 – 1257</td><td>2</td></tr>
-<tr><td>6</td><td><a href="#malla">Malla dynasty</a></td><td lang="ne">मल्ल वंश</td><td>1200 – 1769 AD</td><td>1257 – 1826</td><td>9</td></tr>
-<tr><td>7</td><td><a href="#regional">Regional kingdoms</a></td><td lang="ne">क्षेत्रीय राज्यहरू</td><td>c. 1097 – 1790s AD</td><td>c. 1154 – 1850s</td><td>4</td></tr>
-<tr><td>8</td><td><a href="#shah">Shah dynasty</a></td><td lang="ne">शाह वंश</td><td>1559 – 2008 AD</td><td>1616 – 2065</td><td>13</td></tr>
-<tr><td>9</td><td><a href="#rana">Rana prime ministers</a></td><td lang="ne">राणा शासन</td><td>1846 – 1951 AD</td><td>1903 – 2008</td><td>10</td></tr>
-<tr><td>10</td><td><a href="#republic">Federal Democratic Republic</a></td><td lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</td><td>2008 AD – today</td><td>2065 – today</td><td>3</td></tr>
+<tr><td><span data-l="en">1</span><span data-l="ne">१</span></td><td><a href="#gopal"><span data-l="en">Gopal dynasty</span><span data-l="ne">गोपाल वंश</span></a></td><td><span data-l="en">गोपाल वंश</span><span data-l="ne">Gopal dynasty</span></td><td><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></td><td><span data-l="en">—</span><span data-l="ne">—</span></td><td><span data-l="en">1</span><span data-l="ne">१</span></td></tr>
+<tr><td><span data-l="en">2</span><span data-l="ne">२</span></td><td><a href="#mahishpal"><span data-l="en">Mahishpal (Abhir) dynasty</span><span data-l="ne">महिषपाल वंश</span></a></td><td><span data-l="en">महिषपाल वंश</span><span data-l="ne">Mahishpal (Abhir) dynasty</span></td><td><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></td><td><span data-l="en">—</span><span data-l="ne">—</span></td><td><span data-l="en">1</span><span data-l="ne">१</span></td></tr>
+<tr><td><span data-l="en">3</span><span data-l="ne">३</span></td><td><a href="#kirat"><span data-l="en">Kirat dynasty</span><span data-l="ne">किरात वंश</span></a></td><td><span data-l="en">किरात वंश</span><span data-l="ne">Kirat dynasty</span></td><td><span data-l="en">Before c. 300 AD</span><span data-l="ne">करिब ३०० ई. भन्दा अघि</span></td><td><span data-l="en">—</span><span data-l="ne">—</span></td><td><span data-l="en">3</span><span data-l="ne">३</span></td></tr>
+<tr><td><span data-l="en">4</span><span data-l="ne">४</span></td><td><a href="#licchavi"><span data-l="en">Licchavi dynasty</span><span data-l="ne">लिच्छवि वंश</span></a></td><td><span data-l="en">लिच्छवि वंश</span><span data-l="ne">Licchavi dynasty</span></td><td><span data-l="en">c. 400 – 879 AD</span><span data-l="ne">करिब ४०० – ८७९ ई.</span></td><td><span data-l="en">c. 457 – 936</span><span data-l="ne">करिब ४५७ – ९३६</span></td><td><span data-l="en">5</span><span data-l="ne">५</span></td></tr>
+<tr><td><span data-l="en">5</span><span data-l="ne">५</span></td><td><a href="#thakuri"><span data-l="en">Thakuri / transitional period</span><span data-l="ne">ठकुरी वंश</span></a></td><td><span data-l="en">ठकुरी वंश</span><span data-l="ne">Thakuri / transitional period</span></td><td><span data-l="en">c. 879 – 1200 AD</span><span data-l="ne">करिब ८७९ – १२०० ई.</span></td><td><span data-l="en">c. 936 – 1257</span><span data-l="ne">करिब ९३६ – १२५७</span></td><td><span data-l="en">2</span><span data-l="ne">२</span></td></tr>
+<tr><td><span data-l="en">6</span><span data-l="ne">६</span></td><td><a href="#malla"><span data-l="en">Malla dynasty</span><span data-l="ne">मल्ल वंश</span></a></td><td><span data-l="en">मल्ल वंश</span><span data-l="ne">Malla dynasty</span></td><td><span data-l="en">1200 – 1769 AD</span><span data-l="ne">१२०० – १७६९ ई.</span></td><td><span data-l="en">1257 – 1826</span><span data-l="ne">१२५७ – १८२६</span></td><td><span data-l="en">9</span><span data-l="ne">९</span></td></tr>
+<tr><td><span data-l="en">7</span><span data-l="ne">७</span></td><td><a href="#regional"><span data-l="en">Regional kingdoms</span><span data-l="ne">क्षेत्रीय राज्यहरू</span></a></td><td><span data-l="en">क्षेत्रीय राज्यहरू</span><span data-l="ne">Regional kingdoms</span></td><td><span data-l="en">c. 1097 – 1790s AD</span><span data-l="ne">करिब १०९७ – १७९० को दशक ई.</span></td><td><span data-l="en">c. 1154 – 1850s</span><span data-l="ne">करिब ११५४ – १८५० को दशक</span></td><td><span data-l="en">4</span><span data-l="ne">४</span></td></tr>
+<tr><td><span data-l="en">8</span><span data-l="ne">८</span></td><td><a href="#shah"><span data-l="en">Shah dynasty</span><span data-l="ne">शाह वंश</span></a></td><td><span data-l="en">शाह वंश</span><span data-l="ne">Shah dynasty</span></td><td><span data-l="en">1559 – 2008 AD</span><span data-l="ne">१५५९ – २००८ ई.</span></td><td><span data-l="en">1616 – 2065</span><span data-l="ne">१६१६ – २०६५</span></td><td><span data-l="en">13</span><span data-l="ne">१३</span></td></tr>
+<tr><td><span data-l="en">9</span><span data-l="ne">९</span></td><td><a href="#rana"><span data-l="en">Rana prime ministers</span><span data-l="ne">राणा शासन</span></a></td><td><span data-l="en">राणा शासन</span><span data-l="ne">Rana prime ministers</span></td><td><span data-l="en">1846 – 1951 AD</span><span data-l="ne">१८४६ – १९५१ ई.</span></td><td><span data-l="en">1903 – 2008</span><span data-l="ne">१९०३ – २००८</span></td><td><span data-l="en">10</span><span data-l="ne">१०</span></td></tr>
+<tr><td><span data-l="en">10</span><span data-l="ne">१०</span></td><td><a href="#republic"><span data-l="en">Federal Democratic Republic</span><span data-l="ne">संघीय लोकतान्त्रिक गणतन्त्र</span></a></td><td><span data-l="en">संघीय लोकतान्त्रिक गणतन्त्र</span><span data-l="ne">Federal Democratic Republic</span></td><td><span data-l="en">2008 AD – today</span><span data-l="ne">२००८ ई. – हालसम्म</span></td><td><span data-l="en">2065 – today</span><span data-l="ne">२०६५ – हालसम्म</span></td><td><span data-l="en">3</span><span data-l="ne">३</span></td></tr>
         </tbody>
       </table>
     </div>
     <ul class="legend" aria-label="Tag legend">
-      <li><span class="tag t-founder">Founder</span></li>
-      <li><span class="tag t-key">Key ruler</span></li>
-      <li><span class="tag t-last">Last ruler</span></li>
-      <li><span class="tag t-legend">Legend</span></li>
+      <li><span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span></li>
+      <li><span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span></li>
+      <li><span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span></li>
+      <li><span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span></li>
     </ul>
   </section>
 
     <section class="dynasty" id="gopal">
       <header class="dyn-head">
-        <span class="num">01</span>
+        <span class="num"><span data-l="en">01</span><span data-l="ne">०१</span></span>
         <div>
-          <h2>Gopal dynasty</h2>
-          <p class="np" lang="ne">गोपाल वंश</p>
-          <p class="range">Legendary · BS —</p>
-          <p class="summary">Cowherd kings who, in the old chronicles, were the Valley&#x27;s first rulers.</p>
+          <h2><span data-l="en">Gopal dynasty</span><span data-l="ne" lang="ne">गोपाल वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">गोपाल वंश</span><span data-l="ne" lang="en">Gopal dynasty</span></p>
+          <p class="range"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span> · <span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></p>
+          <p class="summary"><span data-l="en">Cowherd kings who, in the old chronicles, were the Valley&#x27;s first rulers.</span><span data-l="ne">पुराना वंशावलीअनुसार उपत्यकाका पहिला शासक, गाईगोठालो राजाहरू।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-legend">
             <input type="checkbox" class="learn" id="gopal-0">
-            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
-            <h3>Bhuktaman</h3>
-            <p class="np" lang="ne">भुक्तमान</p>
-            <p class="why">In legend the sage Ne Muni chose this cowherd as the first king. One theory says the name &#x27;Nepal&#x27; comes from Ne Muni.</p>
+            <p class="year"><span class="ad"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></span><span class="bs"><span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></span></p>
+            <h3><span data-l="en">Bhuktaman</span><span data-l="ne" lang="ne">भुक्तमान</span></h3>
+            <p class="np"><span data-l="en" lang="ne">भुक्तमान</span><span data-l="ne" lang="en">Bhuktaman</span></p>
+            <p class="why"><span data-l="en">In legend the sage Ne Muni chose this cowherd as the first king. One theory says the name &#x27;Nepal&#x27; comes from Ne Muni.</span><span data-l="ne">किंवदन्तीअनुसार ने मुनिले यी गोठालोलाई पहिलो राजा चुने। एउटा मतअनुसार &#x27;नेपाल&#x27; नाम ने मुनिबाट आएको हो।</span></p>
             <div class="card-foot">
-              <span class="tag t-legend">Legend</span>
-              <label class="learn-btn" for="gopal-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span>
+              <label class="learn-btn" for="gopal-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="mahishpal">
       <header class="dyn-head">
-        <span class="num">02</span>
+        <span class="num"><span data-l="en">02</span><span data-l="ne">०२</span></span>
         <div>
-          <h2>Mahishpal (Abhir) dynasty</h2>
-          <p class="np" lang="ne">महिषपाल वंश</p>
-          <p class="range">Legendary · BS —</p>
-          <p class="summary">Buffalo-herder kings from the plains. The chronicles say they replaced the Gopals.</p>
+          <h2><span data-l="en">Mahishpal (Abhir) dynasty</span><span data-l="ne" lang="ne">महिषपाल वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">महिषपाल वंश</span><span data-l="ne" lang="en">Mahishpal (Abhir) dynasty</span></p>
+          <p class="range"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span> · <span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></p>
+          <p class="summary"><span data-l="en">Buffalo-herder kings from the plains. The chronicles say they replaced the Gopals.</span><span data-l="ne">तराईबाट आएका भैंसीगोठालो राजाहरू। वंशावलीअनुसार उनीहरूले गोपालहरूको ठाउँ लिए।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-legend">
             <input type="checkbox" class="learn" id="mahishpal-0">
-            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
-            <h3>Bara Singh, Jaya Singh, Bhuwan Singh</h3>
-            <p class="np" lang="ne">बरसिंह, जयसिंह, भुवनसिंह</p>
-            <p class="why">The three kings the chronicles name. The Kirats are said to have defeated the last of them.</p>
+            <p class="year"><span class="ad"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></span><span class="bs"><span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></span></p>
+            <h3><span data-l="en">Bara Singh, Jaya Singh, Bhuwan Singh</span><span data-l="ne" lang="ne">बरसिंह, जयसिंह, भुवनसिंह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">बरसिंह, जयसिंह, भुवनसिंह</span><span data-l="ne" lang="en">Bara Singh, Jaya Singh, Bhuwan Singh</span></p>
+            <p class="why"><span data-l="en">The three kings the chronicles name. The Kirats are said to have defeated the last of them.</span><span data-l="ne">वंशावलीमा नाम आएका तीन राजा। भनिन्छ, किरातहरूले यिनमध्ये अन्तिम राजालाई हराए।</span></p>
             <div class="card-foot">
-              <span class="tag t-legend">Legend</span>
-              <label class="learn-btn" for="mahishpal-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span>
+              <label class="learn-btn" for="mahishpal-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="kirat">
       <header class="dyn-head">
-        <span class="num">03</span>
+        <span class="num"><span data-l="en">03</span><span data-l="ne">०३</span></span>
         <div>
-          <h2>Kirat dynasty</h2>
-          <p class="np" lang="ne">किरात वंश</p>
-          <p class="range">Before c. 300 AD · BS —</p>
-          <p class="summary">Chronicles list about 29 to 32 Kirat kings. Today&#x27;s Rai, Limbu and other Kirati peoples trace their roots to them.</p>
+          <h2><span data-l="en">Kirat dynasty</span><span data-l="ne" lang="ne">किरात वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">किरात वंश</span><span data-l="ne" lang="en">Kirat dynasty</span></p>
+          <p class="range"><span data-l="en">Before c. 300 AD</span><span data-l="ne">करिब ३०० ई. भन्दा अघि</span> · <span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></p>
+          <p class="summary"><span data-l="en">Chronicles list about 29 to 32 Kirat kings. Today&#x27;s Rai, Limbu and other Kirati peoples trace their roots to them.</span><span data-l="ne">वंशावलीमा करिब २९ देखि ३२ किरात राजाको नाम पाइन्छ। आजका राई, लिम्बू र अन्य किराती जातिले आफ्नो उद्गम उनीहरूसँग जोड्छन्।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="kirat-0">
-            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
-            <h3>Yalambar</h3>
-            <p class="np" lang="ne">यलम्बर</p>
-            <p class="why">Remembered as the first Kirat king. Legends link him to the Mahabharata.</p>
+            <p class="year"><span class="ad"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></span><span class="bs"><span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></span></p>
+            <h3><span data-l="en">Yalambar</span><span data-l="ne" lang="ne">यलम्बर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">यलम्बर</span><span data-l="ne" lang="en">Yalambar</span></p>
+            <p class="why"><span data-l="en">Remembered as the first Kirat king. Legends link him to the Mahabharata.</span><span data-l="ne">पहिलो किरात राजाका रूपमा सम्झिइन्छन्। किंवदन्तीले उनलाई महाभारतसँग जोड्छ।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="kirat-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="kirat-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-legend">
             <input type="checkbox" class="learn" id="kirat-1">
-            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
-            <h3>Jitedasti</h3>
-            <p class="np" lang="ne">जितेदास्ति</p>
-            <p class="why">The seventh king. Tradition says the Buddha visited the Valley during his reign.</p>
+            <p class="year"><span class="ad"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></span><span class="bs"><span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></span></p>
+            <h3><span data-l="en">Jitedasti</span><span data-l="ne" lang="ne">जितेदास्ति</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जितेदास्ति</span><span data-l="ne" lang="en">Jitedasti</span></p>
+            <p class="why"><span data-l="en">The seventh king. Tradition says the Buddha visited the Valley during his reign.</span><span data-l="ne">सातौं राजा। परम्पराअनुसार उनकै शासनकालमा बुद्ध उपत्यका आएका थिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-legend">Legend</span>
-              <label class="learn-btn" for="kirat-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span>
+              <label class="learn-btn" for="kirat-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="kirat-2">
-            <p class="year"><span class="ad">Legendary</span><span class="bs">BS —</span></p>
-            <h3>Gasti</h3>
-            <p class="np" lang="ne">गस्ती</p>
-            <p class="why">The last Kirat king, defeated by the Licchavis according to the chronicles.</p>
+            <p class="year"><span class="ad"><span data-l="en">Legendary</span><span data-l="ne">किंवदन्ती</span></span><span class="bs"><span data-l="en">BS —</span><span data-l="ne">वि.सं. —</span></span></p>
+            <h3><span data-l="en">Gasti</span><span data-l="ne" lang="ne">गस्ती</span></h3>
+            <p class="np"><span data-l="en" lang="ne">गस्ती</span><span data-l="ne" lang="en">Gasti</span></p>
+            <p class="why"><span data-l="en">The last Kirat king, defeated by the Licchavis according to the chronicles.</span><span data-l="ne">अन्तिम किरात राजा, जसलाई वंशावलीअनुसार लिच्छविहरूले हराए।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="kirat-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="kirat-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="licchavi">
       <header class="dyn-head">
-        <span class="num">04</span>
+        <span class="num"><span data-l="en">04</span><span data-l="ne">०४</span></span>
         <div>
-          <h2>Licchavi dynasty</h2>
-          <p class="np" lang="ne">लिच्छवि वंश</p>
-          <p class="range">c. 400 – 879 AD · BS c. 457 – 936</p>
-          <p class="summary">The first rulers to leave dated stone inscriptions. Their trading kingdom sat between India and Tibet.</p>
+          <h2><span data-l="en">Licchavi dynasty</span><span data-l="ne" lang="ne">लिच्छवि वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">लिच्छवि वंश</span><span data-l="ne" lang="en">Licchavi dynasty</span></p>
+          <p class="range"><span data-l="en">c. 400 – 879 AD</span><span data-l="ne">करिब ४०० – ८७९ ई.</span> · <span data-l="en">BS c. 457 – 936</span><span data-l="ne">वि.सं. करिब ४५७ – ९३६</span></p>
+          <p class="summary"><span data-l="en">The first rulers to leave dated stone inscriptions. Their trading kingdom sat between India and Tibet.</span><span data-l="ne">मिति लेखिएका शिलालेख छोड्ने पहिला शासक। उनीहरूको व्यापारिक राज्य भारत र तिब्बतको बीचमा थियो।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="licchavi-0">
-            <p class="year"><span class="ad">c. 400 AD</span><span class="bs">BS c. 457</span></p>
-            <h3>Vrishadeva</h3>
-            <p class="np" lang="ne">वृषदेव</p>
-            <p class="why">An early Licchavi king, remembered as a patron of Buddhism.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 400 AD</span><span data-l="ne">करिब ४०० ई.</span></span><span class="bs"><span data-l="en">BS c. 457</span><span data-l="ne">वि.सं. करिब ४५७</span></span></p>
+            <h3><span data-l="en">Vrishadeva</span><span data-l="ne" lang="ne">वृषदेव</span></h3>
+            <p class="np"><span data-l="en" lang="ne">वृषदेव</span><span data-l="ne" lang="en">Vrishadeva</span></p>
+            <p class="why"><span data-l="en">An early Licchavi king, remembered as a patron of Buddhism.</span><span data-l="ne">बौद्ध धर्मका संरक्षकका रूपमा सम्झिइने प्रारम्भिक लिच्छवि राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="licchavi-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="licchavi-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="licchavi-1">
-            <p class="year"><span class="ad">c. 464 – 505 AD</span><span class="bs">BS c. 521 – 562</span></p>
-            <h3>Manadeva I</h3>
-            <p class="np" lang="ne">मानदेव प्रथम</p>
-            <p class="why">His Changu Narayan pillar (464 AD) is Nepal&#x27;s oldest dated inscription.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 464 – 505 AD</span><span data-l="ne">करिब ४६४ – ५०५ ई.</span></span><span class="bs"><span data-l="en">BS c. 521 – 562</span><span data-l="ne">वि.सं. करिब ५२१ – ५६२</span></span></p>
+            <h3><span data-l="en">Manadeva I</span><span data-l="ne" lang="ne">मानदेव प्रथम</span></h3>
+            <p class="np"><span data-l="en" lang="ne">मानदेव प्रथम</span><span data-l="ne" lang="en">Manadeva I</span></p>
+            <p class="why"><span data-l="en">His Changu Narayan pillar (464 AD) is Nepal&#x27;s oldest dated inscription.</span><span data-l="ne">उनको चाँगुनारायण स्तम्भलेख (सन् ४६४) नेपालको सबैभन्दा पुरानो मिति भएको अभिलेख हो।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="licchavi-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="licchavi-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="licchavi-2">
-            <p class="year"><span class="ad">c. 605 – 621 AD</span><span class="bs">BS c. 662 – 678</span></p>
-            <h3>Amshuverma</h3>
-            <p class="np" lang="ne">अंशुवर्मा</p>
-            <p class="why">A powerful ruler, sometimes counted as Thakuri. His daughter Bhrikuti is said to have married Tibet&#x27;s king Songtsen Gampo.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 605 – 621 AD</span><span data-l="ne">करिब ६०५ – ६२१ ई.</span></span><span class="bs"><span data-l="en">BS c. 662 – 678</span><span data-l="ne">वि.सं. करिब ६६२ – ६७८</span></span></p>
+            <h3><span data-l="en">Amshuverma</span><span data-l="ne" lang="ne">अंशुवर्मा</span></h3>
+            <p class="np"><span data-l="en" lang="ne">अंशुवर्मा</span><span data-l="ne" lang="en">Amshuverma</span></p>
+            <p class="why"><span data-l="en">A powerful ruler, sometimes counted as Thakuri. His daughter Bhrikuti is said to have married Tibet&#x27;s king Songtsen Gampo.</span><span data-l="ne">शक्तिशाली शासक, जसलाई कहिलेकाहीँ ठकुरी पनि मानिन्छ। भनिन्छ, उनकी छोरी भृकुटीको विवाह तिब्बती राजा स्रोङचोङ गम्पोसँग भएको थियो।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="licchavi-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="licchavi-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="licchavi-3">
-            <p class="year"><span class="ad">c. 643 – 679 AD</span><span class="bs">BS c. 700 – 736</span></p>
-            <h3>Narendradeva</h3>
-            <p class="np" lang="ne">नरेन्द्रदेव</p>
-            <p class="why">Restored Licchavi rule with Tibetan help and built ties with Tang China.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 643 – 679 AD</span><span data-l="ne">करिब ६४३ – ६७९ ई.</span></span><span class="bs"><span data-l="en">BS c. 700 – 736</span><span data-l="ne">वि.सं. करिब ७०० – ७३६</span></span></p>
+            <h3><span data-l="en">Narendradeva</span><span data-l="ne" lang="ne">नरेन्द्रदेव</span></h3>
+            <p class="np"><span data-l="en" lang="ne">नरेन्द्रदेव</span><span data-l="ne" lang="en">Narendradeva</span></p>
+            <p class="why"><span data-l="en">Restored Licchavi rule with Tibetan help and built ties with Tang China.</span><span data-l="ne">तिब्बतको सहयोगमा लिच्छवि शासन फर्काए र चीनको ताङ वंशसँग सम्बन्ध बनाए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="licchavi-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="licchavi-3"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="licchavi-4">
-            <p class="year"><span class="ad">c. 713 – 733 AD</span><span class="bs">BS c. 770 – 790</span></p>
-            <h3>Jayadeva II</h3>
-            <p class="np" lang="ne">जयदेव द्वितीय</p>
-            <p class="why">His Pashupati inscription records the dynasty&#x27;s family line.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 713 – 733 AD</span><span data-l="ne">करिब ७१३ – ७३३ ई.</span></span><span class="bs"><span data-l="en">BS c. 770 – 790</span><span data-l="ne">वि.सं. करिब ७७० – ७९०</span></span></p>
+            <h3><span data-l="en">Jayadeva II</span><span data-l="ne" lang="ne">जयदेव द्वितीय</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जयदेव द्वितीय</span><span data-l="ne" lang="en">Jayadeva II</span></p>
+            <p class="why"><span data-l="en">His Pashupati inscription records the dynasty&#x27;s family line.</span><span data-l="ne">उनको पशुपति शिलालेखमा वंशको वंशावली लेखिएको छ।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="licchavi-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="licchavi-4"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="thakuri">
       <header class="dyn-head">
-        <span class="num">05</span>
+        <span class="num"><span data-l="en">05</span><span data-l="ne">०५</span></span>
         <div>
-          <h2>Thakuri / transitional period</h2>
-          <p class="np" lang="ne">ठकुरी वंश</p>
-          <p class="range">c. 879 – 1200 AD · BS c. 936 – 1257</p>
-          <p class="summary">A little-recorded period between the Licchavis and the Mallas.</p>
+          <h2><span data-l="en">Thakuri / transitional period</span><span data-l="ne" lang="ne">ठकुरी वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">ठकुरी वंश</span><span data-l="ne" lang="en">Thakuri / transitional period</span></p>
+          <p class="range"><span data-l="en">c. 879 – 1200 AD</span><span data-l="ne">करिब ८७९ – १२०० ई.</span> · <span data-l="en">BS c. 936 – 1257</span><span data-l="ne">वि.सं. करिब ९३६ – १२५७</span></p>
+          <p class="summary"><span data-l="en">A little-recorded period between the Licchavis and the Mallas.</span><span data-l="ne">लिच्छवि र मल्ल कालको बीचको, थोरै मात्र अभिलेख भएको समय।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="thakuri-0">
-            <p class="year"><span class="ad">879 AD</span><span class="bs">BS c. 936</span></p>
-            <h3>Raghavadeva</h3>
-            <p class="np" lang="ne">राघवदेव</p>
-            <p class="why">The Nepal Sambat calendar begins during his reign. Tradition credits Sankhadhar Sakhwa with starting it.</p>
+            <p class="year"><span class="ad"><span data-l="en">879 AD</span><span data-l="ne">८७९ ई.</span></span><span class="bs"><span data-l="en">BS c. 936</span><span data-l="ne">वि.सं. करिब ९३६</span></span></p>
+            <h3><span data-l="en">Raghavadeva</span><span data-l="ne" lang="ne">राघवदेव</span></h3>
+            <p class="np"><span data-l="en" lang="ne">राघवदेव</span><span data-l="ne" lang="en">Raghavadeva</span></p>
+            <p class="why"><span data-l="en">The Nepal Sambat calendar begins during his reign. Tradition credits Sankhadhar Sakhwa with starting it.</span><span data-l="ne">उनकै शासनकालमा नेपाल संवत् सुरु भयो। परम्पराले यसको श्रेय शंखधर साख्वालाई दिन्छ।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="thakuri-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="thakuri-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-legend">
             <input type="checkbox" class="learn" id="thakuri-1">
-            <p class="year"><span class="ad">c. 10th c. AD</span><span class="bs">BS c. 11th c.</span></p>
-            <h3>Gunakamadeva</h3>
-            <p class="np" lang="ne">गुणकामदेव</p>
-            <p class="why">Legend credits him with founding Kantipur, today&#x27;s Kathmandu.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 10th c. AD</span><span data-l="ne">करिब १०औं शताब्दी</span></span><span class="bs"><span data-l="en">BS c. 11th c.</span><span data-l="ne">वि.सं. करिब ११औं शताब्दी</span></span></p>
+            <h3><span data-l="en">Gunakamadeva</span><span data-l="ne" lang="ne">गुणकामदेव</span></h3>
+            <p class="np"><span data-l="en" lang="ne">गुणकामदेव</span><span data-l="ne" lang="en">Gunakamadeva</span></p>
+            <p class="why"><span data-l="en">Legend credits him with founding Kantipur, today&#x27;s Kathmandu.</span><span data-l="ne">किंवदन्तीअनुसार उनले कान्तिपुर, अर्थात् आजको काठमाडौं, बसालेका थिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-legend">Legend</span>
-              <label class="learn-btn" for="thakuri-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-legend"><span data-l="en">Legend</span><span data-l="ne">किंवदन्ती</span></span>
+              <label class="learn-btn" for="thakuri-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="malla">
       <header class="dyn-head">
-        <span class="num">06</span>
+        <span class="num"><span data-l="en">06</span><span data-l="ne">०६</span></span>
         <div>
-          <h2>Malla dynasty</h2>
-          <p class="np" lang="ne">मल्ल वंश</p>
-          <p class="range">1200 – 1769 AD · BS 1257 – 1826</p>
-          <p class="summary">The golden age of Newar art. After 1482 the Valley split into the kingdoms of Kathmandu, Patan and Bhaktapur.</p>
+          <h2><span data-l="en">Malla dynasty</span><span data-l="ne" lang="ne">मल्ल वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">मल्ल वंश</span><span data-l="ne" lang="en">Malla dynasty</span></p>
+          <p class="range"><span data-l="en">1200 – 1769 AD</span><span data-l="ne">१२०० – १७६९ ई.</span> · <span data-l="en">BS 1257 – 1826</span><span data-l="ne">वि.सं. १२५७ – १८२६</span></p>
+          <p class="summary"><span data-l="en">The golden age of Newar art. After 1482 the Valley split into the kingdoms of Kathmandu, Patan and Bhaktapur.</span><span data-l="ne">नेवारी कलाको स्वर्णयुग। सन् १४८२ पछि उपत्यका काठमाडौं, पाटन र भक्तपुर गरी तीन राज्यमा बाँडियो।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="malla-0">
-            <p class="year"><span class="ad">1200 – 1216 AD</span><span class="bs">BS 1257 – 1273</span></p>
-            <h3>Ari Malla</h3>
-            <p class="np" lang="ne">अरिमल्ल</p>
-            <p class="why">The first Valley king to take the title &#x27;Malla&#x27;.</p>
+            <p class="year"><span class="ad"><span data-l="en">1200 – 1216 AD</span><span data-l="ne">१२०० – १२१६ ई.</span></span><span class="bs"><span data-l="en">BS 1257 – 1273</span><span data-l="ne">वि.सं. १२५७ – १२७३</span></span></p>
+            <h3><span data-l="en">Ari Malla</span><span data-l="ne" lang="ne">अरिमल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">अरिमल्ल</span><span data-l="ne" lang="en">Ari Malla</span></p>
+            <p class="why"><span data-l="en">The first Valley king to take the title &#x27;Malla&#x27;.</span><span data-l="ne">&#x27;मल्ल&#x27; उपाधि लिने उपत्यकाका पहिलो राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="malla-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="malla-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="malla-1">
-            <p class="year"><span class="ad">1382 – 1395 AD</span><span class="bs">BS 1439 – 1452</span></p>
-            <h3>Jayasthiti Malla</h3>
-            <p class="np" lang="ne">जयस्थिति मल्ल</p>
-            <p class="why">Set out a social and legal code that shaped Newar society for centuries.</p>
+            <p class="year"><span class="ad"><span data-l="en">1382 – 1395 AD</span><span data-l="ne">१३८२ – १३९५ ई.</span></span><span class="bs"><span data-l="en">BS 1439 – 1452</span><span data-l="ne">वि.सं. १४३९ – १४५२</span></span></p>
+            <h3><span data-l="en">Jayasthiti Malla</span><span data-l="ne" lang="ne">जयस्थिति मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जयस्थिति मल्ल</span><span data-l="ne" lang="en">Jayasthiti Malla</span></p>
+            <p class="why"><span data-l="en">Set out a social and legal code that shaped Newar society for centuries.</span><span data-l="ne">सामाजिक र कानुनी संहिता बनाए, जसले शताब्दियौंसम्म नेवार समाजलाई आकार दियो।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="malla-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="malla-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="malla-2">
-            <p class="year"><span class="ad">1428 – 1482 AD</span><span class="bs">BS 1485 – 1539</span></p>
-            <h3>Yaksha Malla</h3>
-            <p class="np" lang="ne">यक्ष मल्ल</p>
-            <p class="why">Expanded the kingdom. After his death his sons divided the Valley.</p>
+            <p class="year"><span class="ad"><span data-l="en">1428 – 1482 AD</span><span data-l="ne">१४२८ – १४८२ ई.</span></span><span class="bs"><span data-l="en">BS 1485 – 1539</span><span data-l="ne">वि.सं. १४८५ – १५३९</span></span></p>
+            <h3><span data-l="en">Yaksha Malla</span><span data-l="ne" lang="ne">यक्ष मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">यक्ष मल्ल</span><span data-l="ne" lang="en">Yaksha Malla</span></p>
+            <p class="why"><span data-l="en">Expanded the kingdom. After his death his sons divided the Valley.</span><span data-l="ne">राज्य विस्तार गरे। उनको मृत्युपछि छोराहरूले उपत्यका बाँडे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="malla-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="malla-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="malla-3">
-            <p class="year"><span class="ad">1619 – 1661 AD</span><span class="bs">BS 1676 – 1718</span></p>
-            <h3>Siddhi Narasimha Malla (Patan)</h3>
-            <p class="np" lang="ne">सिद्धिनरसिंह मल्ल</p>
-            <p class="why">Built Patan&#x27;s stone Krishna Mandir.</p>
+            <p class="year"><span class="ad"><span data-l="en">1619 – 1661 AD</span><span data-l="ne">१६१९ – १६६१ ई.</span></span><span class="bs"><span data-l="en">BS 1676 – 1718</span><span data-l="ne">वि.सं. १६७६ – १७१८</span></span></p>
+            <h3><span data-l="en">Siddhi Narasimha Malla (Patan)</span><span data-l="ne" lang="ne">सिद्धिनरसिंह मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">सिद्धिनरसिंह मल्ल</span><span data-l="ne" lang="en">Siddhi Narasimha Malla (Patan)</span></p>
+            <p class="why"><span data-l="en">Built Patan&#x27;s stone Krishna Mandir.</span><span data-l="ne">पाटनको ढुंगाको कृष्ण मन्दिर बनाए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="malla-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="malla-3"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="malla-4">
-            <p class="year"><span class="ad">1641 – 1674 AD</span><span class="bs">BS 1698 – 1731</span></p>
-            <h3>Pratap Malla (Kathmandu)</h3>
-            <p class="np" lang="ne">प्रताप मल्ल</p>
-            <p class="why">The poet-king who built Rani Pokhari and added to Hanuman Dhoka.</p>
+            <p class="year"><span class="ad"><span data-l="en">1641 – 1674 AD</span><span data-l="ne">१६४१ – १६७४ ई.</span></span><span class="bs"><span data-l="en">BS 1698 – 1731</span><span data-l="ne">वि.सं. १६९८ – १७३१</span></span></p>
+            <h3><span data-l="en">Pratap Malla (Kathmandu)</span><span data-l="ne" lang="ne">प्रताप मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">प्रताप मल्ल</span><span data-l="ne" lang="en">Pratap Malla (Kathmandu)</span></p>
+            <p class="why"><span data-l="en">The poet-king who built Rani Pokhari and added to Hanuman Dhoka.</span><span data-l="ne">रानीपोखरी बनाउने र हनुमानढोका विस्तार गर्ने कवि राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="malla-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="malla-4"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="malla-5">
-            <p class="year"><span class="ad">1696 – 1722 AD</span><span class="bs">BS 1753 – 1779</span></p>
-            <h3>Bhupatindra Malla (Bhaktapur)</h3>
-            <p class="np" lang="ne">भूपतीन्द्र मल्ल</p>
-            <p class="why">Built the five-storey Nyatapola temple and the 55-Window Palace.</p>
+            <p class="year"><span class="ad"><span data-l="en">1696 – 1722 AD</span><span data-l="ne">१६९६ – १७२२ ई.</span></span><span class="bs"><span data-l="en">BS 1753 – 1779</span><span data-l="ne">वि.सं. १७५३ – १७७९</span></span></p>
+            <h3><span data-l="en">Bhupatindra Malla (Bhaktapur)</span><span data-l="ne" lang="ne">भूपतीन्द्र मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">भूपतीन्द्र मल्ल</span><span data-l="ne" lang="en">Bhupatindra Malla (Bhaktapur)</span></p>
+            <p class="why"><span data-l="en">Built the five-storey Nyatapola temple and the 55-Window Palace.</span><span data-l="ne">पाँचतले न्यातपोल मन्दिर र पचपन्न झ्याले दरबार बनाए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="malla-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="malla-5"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="malla-6">
-            <p class="year"><span class="ad">1735 – 1768 AD</span><span class="bs">BS 1792 – 1825</span></p>
-            <h3>Jaya Prakash Malla (Kathmandu)</h3>
-            <p class="np" lang="ne">जयप्रकाश मल्ल</p>
-            <p class="why">Built the Kumari Ghar. He lost Kathmandu to Prithvi Narayan Shah in 1768.</p>
+            <p class="year"><span class="ad"><span data-l="en">1735 – 1768 AD</span><span data-l="ne">१७३५ – १७६८ ई.</span></span><span class="bs"><span data-l="en">BS 1792 – 1825</span><span data-l="ne">वि.सं. १७९२ – १८२५</span></span></p>
+            <h3><span data-l="en">Jaya Prakash Malla (Kathmandu)</span><span data-l="ne" lang="ne">जयप्रकाश मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जयप्रकाश मल्ल</span><span data-l="ne" lang="en">Jaya Prakash Malla (Kathmandu)</span></p>
+            <p class="why"><span data-l="en">Built the Kumari Ghar. He lost Kathmandu to Prithvi Narayan Shah in 1768.</span><span data-l="ne">कुमारी घर बनाए। सन् १७६८ मा उनले काठमाडौं पृथ्वीनारायण शाहसँग गुमाए।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="malla-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="malla-6"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="malla-7">
-            <p class="year"><span class="ad">1765 – 1768 AD</span><span class="bs">BS 1822 – 1825</span></p>
-            <h3>Tej Narasimha Malla (Patan)</h3>
-            <p class="np" lang="ne">तेजनरसिंह मल्ल</p>
-            <p class="why">The last king of Patan.</p>
+            <p class="year"><span class="ad"><span data-l="en">1765 – 1768 AD</span><span data-l="ne">१७६५ – १७६८ ई.</span></span><span class="bs"><span data-l="en">BS 1822 – 1825</span><span data-l="ne">वि.सं. १८२२ – १८२५</span></span></p>
+            <h3><span data-l="en">Tej Narasimha Malla (Patan)</span><span data-l="ne" lang="ne">तेजनरसिंह मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">तेजनरसिंह मल्ल</span><span data-l="ne" lang="en">Tej Narasimha Malla (Patan)</span></p>
+            <p class="why"><span data-l="en">The last king of Patan.</span><span data-l="ne">पाटनका अन्तिम राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="malla-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="malla-7"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="malla-8">
-            <p class="year"><span class="ad">1722 – 1769 AD</span><span class="bs">BS 1779 – 1826</span></p>
-            <h3>Ranajit Malla (Bhaktapur)</h3>
-            <p class="np" lang="ne">रणजित मल्ल</p>
-            <p class="why">The last Malla king. Bhaktapur fell in 1769.</p>
+            <p class="year"><span class="ad"><span data-l="en">1722 – 1769 AD</span><span data-l="ne">१७२२ – १७६९ ई.</span></span><span class="bs"><span data-l="en">BS 1779 – 1826</span><span data-l="ne">वि.सं. १७७९ – १८२६</span></span></p>
+            <h3><span data-l="en">Ranajit Malla (Bhaktapur)</span><span data-l="ne" lang="ne">रणजित मल्ल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">रणजित मल्ल</span><span data-l="ne" lang="en">Ranajit Malla (Bhaktapur)</span></p>
+            <p class="why"><span data-l="en">The last Malla king. Bhaktapur fell in 1769.</span><span data-l="ne">अन्तिम मल्ल राजा। सन् १७६९ मा भक्तपुरको पतन भयो।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="malla-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="malla-8"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="regional">
       <header class="dyn-head">
-        <span class="num">07</span>
+        <span class="num"><span data-l="en">07</span><span data-l="ne">०७</span></span>
         <div>
-          <h2>Regional kingdoms</h2>
-          <p class="np" lang="ne">क्षेत्रीय राज्यहरू</p>
-          <p class="range">c. 1097 – 1790s AD · BS c. 1154 – 1850s</p>
-          <p class="summary">Kingdoms that ruled other parts of today&#x27;s Nepal outside the Valley.</p>
+          <h2><span data-l="en">Regional kingdoms</span><span data-l="ne" lang="ne">क्षेत्रीय राज्यहरू</span></h2>
+          <p class="np"><span data-l="en" lang="ne">क्षेत्रीय राज्यहरू</span><span data-l="ne" lang="en">Regional kingdoms</span></p>
+          <p class="range"><span data-l="en">c. 1097 – 1790s AD</span><span data-l="ne">करिब १०९७ – १७९० को दशक ई.</span> · <span data-l="en">BS c. 1154 – 1850s</span><span data-l="ne">वि.सं. करिब ११५४ – १८५० को दशक</span></p>
+          <p class="summary"><span data-l="en">Kingdoms that ruled other parts of today&#x27;s Nepal outside the Valley.</span><span data-l="ne">उपत्यकाबाहिर आजको नेपालका अन्य भागमा शासन गर्ने राज्यहरू।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="regional-0">
-            <p class="year"><span class="ad">1097 – 1324 AD</span><span class="bs">BS c. 1154 – 1381</span></p>
-            <h3>Karnat dynasty of Simraungadh</h3>
-            <p class="np" lang="ne">कर्णाट वंश</p>
-            <p class="why">Founded by Nanyadeva in the Mithila plains. Harisimhadeva fled to the hills in 1324.</p>
+            <p class="year"><span class="ad"><span data-l="en">1097 – 1324 AD</span><span data-l="ne">१०९७ – १३२४ ई.</span></span><span class="bs"><span data-l="en">BS c. 1154 – 1381</span><span data-l="ne">वि.सं. करिब ११५४ – १३८१</span></span></p>
+            <h3><span data-l="en">Karnat dynasty of Simraungadh</span><span data-l="ne" lang="ne">कर्णाट वंश</span></h3>
+            <p class="np"><span data-l="en" lang="ne">कर्णाट वंश</span><span data-l="ne" lang="en">Karnat dynasty of Simraungadh</span></p>
+            <p class="why"><span data-l="en">Founded by Nanyadeva in the Mithila plains. Harisimhadeva fled to the hills in 1324.</span><span data-l="ne">मिथिलाको समथर भूभागमा नान्यदेवले स्थापना गरेका। सन् १३२४ मा हरिसिंहदेव पहाड भागे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="regional-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="regional-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="regional-1">
-            <p class="year"><span class="ad">c. 12th – 14th c. AD</span><span class="bs">BS c. 13th – 15th c.</span></p>
-            <h3>Khas Malla kingdom (Sinja)</h3>
-            <p class="np" lang="ne">खस मल्ल राज्य</p>
-            <p class="why">A Karnali empire whose kings included Ripu Malla (Lumbini inscription, 1312) and Prithvi Malla. Early Nepali (Khas) writing comes from its records.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 12th – 14th c. AD</span><span data-l="ne">करिब १२औं – १४औं शताब्दी</span></span><span class="bs"><span data-l="en">BS c. 13th – 15th c.</span><span data-l="ne">वि.सं. करिब १३औं – १५औं शताब्दी</span></span></p>
+            <h3><span data-l="en">Khas Malla kingdom (Sinja)</span><span data-l="ne" lang="ne">खस मल्ल राज्य</span></h3>
+            <p class="np"><span data-l="en" lang="ne">खस मल्ल राज्य</span><span data-l="ne" lang="en">Khas Malla kingdom (Sinja)</span></p>
+            <p class="why"><span data-l="en">A Karnali empire whose kings included Ripu Malla (Lumbini inscription, 1312) and Prithvi Malla. Early Nepali (Khas) writing comes from its records.</span><span data-l="ne">कर्णालीको साम्राज्य, जसका राजामा रिपु मल्ल (लुम्बिनी अभिलेख, सन् १३१२) र पृथ्वी मल्ल पर्छन्। प्रारम्भिक नेपाली (खस) लेखन यसैका अभिलेखबाट पाइन्छ।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="regional-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="regional-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="regional-2">
-            <p class="year"><span class="ad">c. 16th – 18th c. AD</span><span class="bs">BS c. 17th – 19th c.</span></p>
-            <h3>Sen dynasty (Palpa, Makwanpur)</h3>
-            <p class="np" lang="ne">सेन वंश</p>
-            <p class="why">Mukunda Sen of Palpa built a large hill kingdom. Later branches ruled Makwanpur and Vijayapur.</p>
+            <p class="year"><span class="ad"><span data-l="en">c. 16th – 18th c. AD</span><span data-l="ne">करिब १६औं – १८औं शताब्दी</span></span><span class="bs"><span data-l="en">BS c. 17th – 19th c.</span><span data-l="ne">वि.सं. करिब १७औं – १९औं शताब्दी</span></span></p>
+            <h3><span data-l="en">Sen dynasty (Palpa, Makwanpur)</span><span data-l="ne" lang="ne">सेन वंश</span></h3>
+            <p class="np"><span data-l="en" lang="ne">सेन वंश</span><span data-l="ne" lang="en">Sen dynasty (Palpa, Makwanpur)</span></p>
+            <p class="why"><span data-l="en">Mukunda Sen of Palpa built a large hill kingdom. Later branches ruled Makwanpur and Vijayapur.</span><span data-l="ne">पाल्पाका मुकुन्द सेनले ठूलो पहाडी राज्य बनाए। पछि यसका शाखाले मकवानपुर र विजयपुरमा शासन गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="regional-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="regional-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="regional-3">
-            <p class="year"><span class="ad">Until 1790s AD</span><span class="bs">BS Until 1850s</span></p>
-            <h3>Baise and Chaubise principalities</h3>
-            <p class="np" lang="ne">बाइसे र चौबीसे राज्य</p>
-            <p class="why">The 22 and 24 small hill states of the west, absorbed during unification.</p>
+            <p class="year"><span class="ad"><span data-l="en">Until 1790s AD</span><span data-l="ne">१७९० को दशक ई.सम्म</span></span><span class="bs"><span data-l="en">BS Until 1850s</span><span data-l="ne">वि.सं. १८५० को दशकसम्म</span></span></p>
+            <h3><span data-l="en">Baise and Chaubise principalities</span><span data-l="ne" lang="ne">बाइसे र चौबीसे राज्य</span></h3>
+            <p class="np"><span data-l="en" lang="ne">बाइसे र चौबीसे राज्य</span><span data-l="ne" lang="en">Baise and Chaubise principalities</span></p>
+            <p class="why"><span data-l="en">The 22 and 24 small hill states of the west, absorbed during unification.</span><span data-l="ne">पश्चिमका बाइस र चौबीस साना पहाडी राज्य, जो एकीकरणका क्रममा गाभिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="regional-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="regional-3"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="shah">
       <header class="dyn-head">
-        <span class="num">08</span>
+        <span class="num"><span data-l="en">08</span><span data-l="ne">०८</span></span>
         <div>
-          <h2>Shah dynasty</h2>
-          <p class="np" lang="ne">शाह वंश</p>
-          <p class="range">1559 – 2008 AD · BS 1616 – 2065</p>
-          <p class="summary">Kings of Gorkha from 1559 and of unified Nepal from 1768 until the monarchy was abolished.</p>
+          <h2><span data-l="en">Shah dynasty</span><span data-l="ne" lang="ne">शाह वंश</span></h2>
+          <p class="np"><span data-l="en" lang="ne">शाह वंश</span><span data-l="ne" lang="en">Shah dynasty</span></p>
+          <p class="range"><span data-l="en">1559 – 2008 AD</span><span data-l="ne">१५५९ – २००८ ई.</span> · <span data-l="en">BS 1616 – 2065</span><span data-l="ne">वि.सं. १६१६ – २०६५</span></p>
+          <p class="summary"><span data-l="en">Kings of Gorkha from 1559 and of unified Nepal from 1768 until the monarchy was abolished.</span><span data-l="ne">सन् १५५९ देखि गोरखाका र सन् १७६८ देखि राजतन्त्र अन्त्य नहुँदासम्म एकीकृत नेपालका राजाहरू।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="shah-0">
-            <p class="year"><span class="ad">1559 – 1570 AD</span><span class="bs">BS 1616 – 1627</span></p>
-            <h3>Drabya Shah</h3>
-            <p class="np" lang="ne">द्रव्य शाह</p>
-            <p class="why">Founded the kingdom of Gorkha.</p>
+            <p class="year"><span class="ad"><span data-l="en">1559 – 1570 AD</span><span data-l="ne">१५५९ – १५७० ई.</span></span><span class="bs"><span data-l="en">BS 1616 – 1627</span><span data-l="ne">वि.सं. १६१६ – १६२७</span></span></p>
+            <h3><span data-l="en">Drabya Shah</span><span data-l="ne" lang="ne">द्रव्य शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">द्रव्य शाह</span><span data-l="ne" lang="en">Drabya Shah</span></p>
+            <p class="why"><span data-l="en">Founded the kingdom of Gorkha.</span><span data-l="ne">गोरखा राज्य स्थापना गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="shah-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="shah-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-1">
-            <p class="year"><span class="ad">1743 – 1775 AD</span><span class="bs">BS 1799 – 1831</span></p>
-            <h3>Prithvi Narayan Shah</h3>
-            <p class="np" lang="ne">पृथ्वीनारायण शाह</p>
-            <p class="why">Took Kathmandu in 1768 and unified Nepal. Remembered for his Dibya Upadesh teachings.</p>
+            <p class="year"><span class="ad"><span data-l="en">1743 – 1775 AD</span><span data-l="ne">१७४३ – १७७५ ई.</span></span><span class="bs"><span data-l="en">BS 1799 – 1831</span><span data-l="ne">वि.सं. १७९९ – १८३१</span></span></p>
+            <h3><span data-l="en">Prithvi Narayan Shah</span><span data-l="ne" lang="ne">पृथ्वीनारायण शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">पृथ्वीनारायण शाह</span><span data-l="ne" lang="en">Prithvi Narayan Shah</span></p>
+            <p class="why"><span data-l="en">Took Kathmandu in 1768 and unified Nepal. Remembered for his Dibya Upadesh teachings.</span><span data-l="ne">सन् १७६८ मा काठमाडौं लिई नेपाल एकीकरण गरे। उनको दिव्य उपदेशका लागि सम्झिइन्छन्।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-2">
-            <p class="year"><span class="ad">1775 – 1777 AD</span><span class="bs">BS 1831 – 1834</span></p>
-            <h3>Pratap Singh Shah</h3>
-            <p class="np" lang="ne">प्रतापसिंह शाह</p>
-            <p class="why">A short reign that continued his father&#x27;s campaigns.</p>
+            <p class="year"><span class="ad"><span data-l="en">1775 – 1777 AD</span><span data-l="ne">१७७५ – १७७७ ई.</span></span><span class="bs"><span data-l="en">BS 1831 – 1834</span><span data-l="ne">वि.सं. १८३१ – १८३४</span></span></p>
+            <h3><span data-l="en">Pratap Singh Shah</span><span data-l="ne" lang="ne">प्रतापसिंह शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">प्रतापसिंह शाह</span><span data-l="ne" lang="en">Pratap Singh Shah</span></p>
+            <p class="why"><span data-l="en">A short reign that continued his father&#x27;s campaigns.</span><span data-l="ne">छोटो शासनकाल, जसमा बुबाका अभियान जारी रहे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-3">
-            <p class="year"><span class="ad">1777 – 1799 AD</span><span class="bs">BS 1834 – 1855</span></p>
-            <h3>Rana Bahadur Shah</h3>
-            <p class="np" lang="ne">रणबहादुर शाह</p>
-            <p class="why">Expansion continued under regents. He abdicated and was killed in 1806.</p>
+            <p class="year"><span class="ad"><span data-l="en">1777 – 1799 AD</span><span data-l="ne">१७७७ – १७९९ ई.</span></span><span class="bs"><span data-l="en">BS 1834 – 1855</span><span data-l="ne">वि.सं. १८३४ – १८५५</span></span></p>
+            <h3><span data-l="en">Rana Bahadur Shah</span><span data-l="ne" lang="ne">रणबहादुर शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">रणबहादुर शाह</span><span data-l="ne" lang="en">Rana Bahadur Shah</span></p>
+            <p class="why"><span data-l="en">Expansion continued under regents. He abdicated and was killed in 1806.</span><span data-l="ne">नायबी शासनमा विस्तार जारी रह्यो। उनले राजगद्दी त्यागे र सन् १८०६ मा मारिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-3"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-4">
-            <p class="year"><span class="ad">1799 – 1816 AD</span><span class="bs">BS 1855 – 1873</span></p>
-            <h3>Girvan Yuddha Bikram Shah</h3>
-            <p class="np" lang="ne">गीर्वाणयुद्ध विक्रम शाह</p>
-            <p class="why">Reigned during the Anglo-Nepal War and the Sugauli Treaty.</p>
+            <p class="year"><span class="ad"><span data-l="en">1799 – 1816 AD</span><span data-l="ne">१७९९ – १८१६ ई.</span></span><span class="bs"><span data-l="en">BS 1855 – 1873</span><span data-l="ne">वि.सं. १८५५ – १८७३</span></span></p>
+            <h3><span data-l="en">Girvan Yuddha Bikram Shah</span><span data-l="ne" lang="ne">गीर्वाणयुद्ध विक्रम शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">गीर्वाणयुद्ध विक्रम शाह</span><span data-l="ne" lang="en">Girvan Yuddha Bikram Shah</span></p>
+            <p class="why"><span data-l="en">Reigned during the Anglo-Nepal War and the Sugauli Treaty.</span><span data-l="ne">नेपाल–अंग्रेज युद्ध र सुगौली सन्धिका बेला राजा थिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-4"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-5">
-            <p class="year"><span class="ad">1816 – 1847 AD</span><span class="bs">BS 1873 – 1904</span></p>
-            <h3>Rajendra Bikram Shah</h3>
-            <p class="np" lang="ne">राजेन्द्र विक्रम शाह</p>
-            <p class="why">Court faction-fighting under him led to the Kot massacre (1846).</p>
+            <p class="year"><span class="ad"><span data-l="en">1816 – 1847 AD</span><span data-l="ne">१८१६ – १८४७ ई.</span></span><span class="bs"><span data-l="en">BS 1873 – 1904</span><span data-l="ne">वि.सं. १८७३ – १९०४</span></span></p>
+            <h3><span data-l="en">Rajendra Bikram Shah</span><span data-l="ne" lang="ne">राजेन्द्र विक्रम शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">राजेन्द्र विक्रम शाह</span><span data-l="ne" lang="en">Rajendra Bikram Shah</span></p>
+            <p class="why"><span data-l="en">Court faction-fighting under him led to the Kot massacre (1846).</span><span data-l="ne">उनको पालामा दरबारभित्रको गुटबन्दीले कोतपर्व (सन् १८४६) निम्त्यायो।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-5"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-6">
-            <p class="year"><span class="ad">1847 – 1881 AD</span><span class="bs">BS 1904 – 1938</span></p>
-            <h3>Surendra Bikram Shah</h3>
-            <p class="np" lang="ne">सुरेन्द्र विक्रम शाह</p>
-            <p class="why">The first king to reign while the Rana prime ministers held real power.</p>
+            <p class="year"><span class="ad"><span data-l="en">1847 – 1881 AD</span><span data-l="ne">१८४७ – १८८१ ई.</span></span><span class="bs"><span data-l="en">BS 1904 – 1938</span><span data-l="ne">वि.सं. १९०४ – १९३८</span></span></p>
+            <h3><span data-l="en">Surendra Bikram Shah</span><span data-l="ne" lang="ne">सुरेन्द्र विक्रम शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">सुरेन्द्र विक्रम शाह</span><span data-l="ne" lang="en">Surendra Bikram Shah</span></p>
+            <p class="why"><span data-l="en">The first king to reign while the Rana prime ministers held real power.</span><span data-l="ne">राणा प्रधानमन्त्रीको हातमा वास्तविक शक्ति हुँदा गद्दीमा बस्ने पहिलो राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-6"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-7">
-            <p class="year"><span class="ad">1881 – 1911 AD</span><span class="bs">BS 1938 – 1968</span></p>
-            <h3>Prithvi Bir Bikram Shah</h3>
-            <p class="np" lang="ne">पृथ्वीवीर विक्रम शाह</p>
-            <p class="why">A figurehead king under Rana rule.</p>
+            <p class="year"><span class="ad"><span data-l="en">1881 – 1911 AD</span><span data-l="ne">१८८१ – १९११ ई.</span></span><span class="bs"><span data-l="en">BS 1938 – 1968</span><span data-l="ne">वि.सं. १९३८ – १९६८</span></span></p>
+            <h3><span data-l="en">Prithvi Bir Bikram Shah</span><span data-l="ne" lang="ne">पृथ्वीवीर विक्रम शाह</span></h3>
+            <p class="np"><span data-l="en" lang="ne">पृथ्वीवीर विक्रम शाह</span><span data-l="ne" lang="en">Prithvi Bir Bikram Shah</span></p>
+            <p class="why"><span data-l="en">A figurehead king under Rana rule.</span><span data-l="ne">राणा शासनमा नाममात्रका राजा।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-7"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-8">
-            <p class="year"><span class="ad">1911 – 1955 AD</span><span class="bs">BS 1968 – 2011</span></p>
-            <h3>Tribhuvan</h3>
-            <p class="np" lang="ne">त्रिभुवन</p>
-            <p class="why">Fled to India in 1950 and returned in 1951 as Rana rule ended.</p>
+            <p class="year"><span class="ad"><span data-l="en">1911 – 1955 AD</span><span data-l="ne">१९११ – १९५५ ई.</span></span><span class="bs"><span data-l="en">BS 1968 – 2011</span><span data-l="ne">वि.सं. १९६८ – २०११</span></span></p>
+            <h3><span data-l="en">Tribhuvan</span><span data-l="ne" lang="ne">त्रिभुवन</span></h3>
+            <p class="np"><span data-l="en" lang="ne">त्रिभुवन</span><span data-l="ne" lang="en">Tribhuvan</span></p>
+            <p class="why"><span data-l="en">Fled to India in 1950 and returned in 1951 as Rana rule ended.</span><span data-l="ne">सन् १९५० मा भारत गए र राणा शासन अन्त्य हुँदा सन् १९५१ मा फर्किए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-8"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-9">
-            <p class="year"><span class="ad">1955 – 1972 AD</span><span class="bs">BS 2011 – 2028</span></p>
-            <h3>Mahendra</h3>
-            <p class="np" lang="ne">महेन्द्र</p>
-            <p class="why">Dissolved parliament in 1960 and brought in the Panchayat system.</p>
+            <p class="year"><span class="ad"><span data-l="en">1955 – 1972 AD</span><span data-l="ne">१९५५ – १९७२ ई.</span></span><span class="bs"><span data-l="en">BS 2011 – 2028</span><span data-l="ne">वि.सं. २०११ – २०२८</span></span></p>
+            <h3><span data-l="en">Mahendra</span><span data-l="ne" lang="ne">महेन्द्र</span></h3>
+            <p class="np"><span data-l="en" lang="ne">महेन्द्र</span><span data-l="ne" lang="en">Mahendra</span></p>
+            <p class="why"><span data-l="en">Dissolved parliament in 1960 and brought in the Panchayat system.</span><span data-l="ne">सन् १९६० मा संसद् विघटन गरी पञ्चायती व्यवस्था ल्याए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-9"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-9"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-10">
-            <p class="year"><span class="ad">1972 – 2001 AD</span><span class="bs">BS 2028 – 2058</span></p>
-            <h3>Birendra</h3>
-            <p class="np" lang="ne">वीरेन्द्र</p>
-            <p class="why">Accepted constitutional monarchy in 1990. Killed in the 2001 palace massacre.</p>
+            <p class="year"><span class="ad"><span data-l="en">1972 – 2001 AD</span><span data-l="ne">१९७२ – २००१ ई.</span></span><span class="bs"><span data-l="en">BS 2028 – 2058</span><span data-l="ne">वि.सं. २०२८ – २०५८</span></span></p>
+            <h3><span data-l="en">Birendra</span><span data-l="ne" lang="ne">वीरेन्द्र</span></h3>
+            <p class="np"><span data-l="en" lang="ne">वीरेन्द्र</span><span data-l="ne" lang="en">Birendra</span></p>
+            <p class="why"><span data-l="en">Accepted constitutional monarchy in 1990. Killed in the 2001 palace massacre.</span><span data-l="ne">सन् १९९० मा संवैधानिक राजतन्त्र स्वीकारे। सन् २००१ को दरबार हत्याकाण्डमा मारिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-10"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-10"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="shah-11">
-            <p class="year"><span class="ad">June 2001 AD</span><span class="bs">BS 2058</span></p>
-            <h3>Dipendra</h3>
-            <p class="np" lang="ne">दीपेन्द्र</p>
-            <p class="why">Declared king while in a coma after the palace massacre, which an official inquiry blamed on him. He died three days later.</p>
+            <p class="year"><span class="ad"><span data-l="en">June 2001 AD</span><span data-l="ne">जुन २००१ ई.</span></span><span class="bs"><span data-l="en">BS 2058</span><span data-l="ne">वि.सं. २०५८</span></span></p>
+            <h3><span data-l="en">Dipendra</span><span data-l="ne" lang="ne">दीपेन्द्र</span></h3>
+            <p class="np"><span data-l="en" lang="ne">दीपेन्द्र</span><span data-l="ne" lang="en">Dipendra</span></p>
+            <p class="why"><span data-l="en">Declared king while in a coma after the palace massacre, which an official inquiry blamed on him. He died three days later.</span><span data-l="ne">दरबार हत्याकाण्डपछि बेहोस अवस्थामै राजा घोषित। आधिकारिक छानबिनले हत्याकाण्डको दोष उनैलाई दियो। तीन दिनपछि उनको मृत्यु भयो।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="shah-11"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="shah-11"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="shah-12">
-            <p class="year"><span class="ad">2001 – 2008 AD</span><span class="bs">BS 2058 – 2065</span></p>
-            <h3>Gyanendra</h3>
-            <p class="np" lang="ne">ज्ञानेन्द्र</p>
-            <p class="why">The last king (briefly also a child king in 1950–51). He took direct rule in 2005, and the monarchy was abolished in 2008.</p>
+            <p class="year"><span class="ad"><span data-l="en">2001 – 2008 AD</span><span data-l="ne">२००१ – २००८ ई.</span></span><span class="bs"><span data-l="en">BS 2058 – 2065</span><span data-l="ne">वि.सं. २०५८ – २०६५</span></span></p>
+            <h3><span data-l="en">Gyanendra</span><span data-l="ne" lang="ne">ज्ञानेन्द्र</span></h3>
+            <p class="np"><span data-l="en" lang="ne">ज्ञानेन्द्र</span><span data-l="ne" lang="en">Gyanendra</span></p>
+            <p class="why"><span data-l="en">The last king (briefly also a child king in 1950–51). He took direct rule in 2005, and the monarchy was abolished in 2008.</span><span data-l="ne">अन्तिम राजा (सन् १९५०–५१ मा केही समय बालक राजा पनि)। सन् २००५ मा प्रत्यक्ष शासन लिए, र सन् २००८ मा राजतन्त्र अन्त्य भयो।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="shah-12"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="shah-12"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="rana">
       <header class="dyn-head">
-        <span class="num">09</span>
+        <span class="num"><span data-l="en">09</span><span data-l="ne">०९</span></span>
         <div>
-          <h2>Rana prime ministers</h2>
-          <p class="np" lang="ne">राणा शासन</p>
-          <p class="range">1846 – 1951 AD · BS 1903 – 2008</p>
-          <p class="summary">Hereditary prime ministers who held real power while the Shah kings reigned. This dynasty overlaps the Shah one.</p>
+          <h2><span data-l="en">Rana prime ministers</span><span data-l="ne" lang="ne">राणा शासन</span></h2>
+          <p class="np"><span data-l="en" lang="ne">राणा शासन</span><span data-l="ne" lang="en">Rana prime ministers</span></p>
+          <p class="range"><span data-l="en">1846 – 1951 AD</span><span data-l="ne">१८४६ – १९५१ ई.</span> · <span data-l="en">BS 1903 – 2008</span><span data-l="ne">वि.सं. १९०३ – २००८</span></p>
+          <p class="summary"><span data-l="en">Hereditary prime ministers who held real power while the Shah kings reigned. This dynasty overlaps the Shah one.</span><span data-l="ne">शाह राजाहरू गद्दीमा रहँदा वास्तविक शक्ति हातमा लिने वंशानुगत प्रधानमन्त्रीहरू। यो वंश शाह वंशसँग समानान्तर चल्छ।</span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="rana-0">
-            <p class="year"><span class="ad">1846 – 1877 AD</span><span class="bs">BS 1903 – 1933</span></p>
-            <h3>Jung Bahadur Rana</h3>
-            <p class="np" lang="ne">जङ्गबहादुर राणा</p>
-            <p class="why">Seized power in the Kot massacre and issued the Muluki Ain legal code (1854). He visited Britain in 1850.</p>
+            <p class="year"><span class="ad"><span data-l="en">1846 – 1877 AD</span><span data-l="ne">१८४६ – १८७७ ई.</span></span><span class="bs"><span data-l="en">BS 1903 – 1933</span><span data-l="ne">वि.सं. १९०३ – १९३३</span></span></p>
+            <h3><span data-l="en">Jung Bahadur Rana</span><span data-l="ne" lang="ne">जङ्गबहादुर राणा</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जङ्गबहादुर राणा</span><span data-l="ne" lang="en">Jung Bahadur Rana</span></p>
+            <p class="why"><span data-l="en">Seized power in the Kot massacre and issued the Muluki Ain legal code (1854). He visited Britain in 1850.</span><span data-l="ne">कोतपर्वमार्फत सत्ता कब्जा गरे र मुलुकी ऐन (सन् १८५४) जारी गरे। सन् १८५० मा बेलायत भ्रमण गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="rana-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="rana-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-1">
-            <p class="year"><span class="ad">1856 – 1857 AD</span><span class="bs">BS 1913 – 1914</span></p>
-            <h3>Bam Bahadur Kunwar</h3>
-            <p class="np" lang="ne">बमबहादुर कुँवर</p>
-            <p class="why">Briefly prime minister in the middle of Jung Bahadur&#x27;s rule.</p>
+            <p class="year"><span class="ad"><span data-l="en">1856 – 1857 AD</span><span data-l="ne">१८५६ – १८५७ ई.</span></span><span class="bs"><span data-l="en">BS 1913 – 1914</span><span data-l="ne">वि.सं. १९१३ – १९१४</span></span></p>
+            <h3><span data-l="en">Bam Bahadur Kunwar</span><span data-l="ne" lang="ne">बमबहादुर कुँवर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">बमबहादुर कुँवर</span><span data-l="ne" lang="en">Bam Bahadur Kunwar</span></p>
+            <p class="why"><span data-l="en">Briefly prime minister in the middle of Jung Bahadur&#x27;s rule.</span><span data-l="ne">जङ्गबहादुरको शासनको बीचमा केही समय प्रधानमन्त्री भए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-2">
-            <p class="year"><span class="ad">1877 – 1885 AD</span><span class="bs">BS 1933 – 1942</span></p>
-            <h3>Ranodip Singh Kunwar</h3>
-            <p class="np" lang="ne">रणोद्दीप सिंह कुँवर</p>
-            <p class="why">Killed by his nephews, the Shumsher brothers.</p>
+            <p class="year"><span class="ad"><span data-l="en">1877 – 1885 AD</span><span data-l="ne">१८७७ – १८८५ ई.</span></span><span class="bs"><span data-l="en">BS 1933 – 1942</span><span data-l="ne">वि.सं. १९३३ – १९४२</span></span></p>
+            <h3><span data-l="en">Ranodip Singh Kunwar</span><span data-l="ne" lang="ne">रणोद्दीप सिंह कुँवर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">रणोद्दीप सिंह कुँवर</span><span data-l="ne" lang="en">Ranodip Singh Kunwar</span></p>
+            <p class="why"><span data-l="en">Killed by his nephews, the Shumsher brothers.</span><span data-l="ne">आफ्नै भतिजा, शमशेर दाजुभाइद्वारा मारिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-3">
-            <p class="year"><span class="ad">1885 – 1901 AD</span><span class="bs">BS 1942 – 1957</span></p>
-            <h3>Bir Shumsher</h3>
-            <p class="np" lang="ne">वीर शमशेर</p>
-            <p class="why">Founded Bir Hospital (1889), Nepal&#x27;s first modern hospital.</p>
+            <p class="year"><span class="ad"><span data-l="en">1885 – 1901 AD</span><span data-l="ne">१८८५ – १९०१ ई.</span></span><span class="bs"><span data-l="en">BS 1942 – 1957</span><span data-l="ne">वि.सं. १९४२ – १९५७</span></span></p>
+            <h3><span data-l="en">Bir Shumsher</span><span data-l="ne" lang="ne">वीर शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">वीर शमशेर</span><span data-l="ne" lang="en">Bir Shumsher</span></p>
+            <p class="why"><span data-l="en">Founded Bir Hospital (1889), Nepal&#x27;s first modern hospital.</span><span data-l="ne">नेपालको पहिलो आधुनिक अस्पताल, वीर अस्पताल (सन् १८८९) स्थापना गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-3"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-3"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-4">
-            <p class="year"><span class="ad">1901 AD</span><span class="bs">BS 1957 – 1958</span></p>
-            <h3>Dev Shumsher</h3>
-            <p class="np" lang="ne">देव शमशेर</p>
-            <p class="why">A reformer who started Gorkhapatra. He was ousted after a few months.</p>
+            <p class="year"><span class="ad"><span data-l="en">1901 AD</span><span data-l="ne">१९०१ ई.</span></span><span class="bs"><span data-l="en">BS 1957 – 1958</span><span data-l="ne">वि.सं. १९५७ – १९५८</span></span></p>
+            <h3><span data-l="en">Dev Shumsher</span><span data-l="ne" lang="ne">देव शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">देव शमशेर</span><span data-l="ne" lang="en">Dev Shumsher</span></p>
+            <p class="why"><span data-l="en">A reformer who started Gorkhapatra. He was ousted after a few months.</span><span data-l="ne">गोरखापत्र सुरु गर्ने सुधारवादी। केही महिनामै पदच्युत भए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-4"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-4"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-5">
-            <p class="year"><span class="ad">1901 – 1929 AD</span><span class="bs">BS 1958 – 1986</span></p>
-            <h3>Chandra Shumsher</h3>
-            <p class="np" lang="ne">चन्द्र शमशेर</p>
-            <p class="why">Built Singha Durbar and founded Tri-Chandra College. He abolished sati (1920) and slavery (1924).</p>
+            <p class="year"><span class="ad"><span data-l="en">1901 – 1929 AD</span><span data-l="ne">१९०१ – १९२९ ई.</span></span><span class="bs"><span data-l="en">BS 1958 – 1986</span><span data-l="ne">वि.सं. १९५८ – १९८६</span></span></p>
+            <h3><span data-l="en">Chandra Shumsher</span><span data-l="ne" lang="ne">चन्द्र शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">चन्द्र शमशेर</span><span data-l="ne" lang="en">Chandra Shumsher</span></p>
+            <p class="why"><span data-l="en">Built Singha Durbar and founded Tri-Chandra College. He abolished sati (1920) and slavery (1924).</span><span data-l="ne">सिंहदरबार बनाए र त्रिचन्द्र कलेज स्थापना गरे। सती प्रथा (सन् १९२०) र दास प्रथा (सन् १९२४) उन्मूलन गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-5"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-5"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-6">
-            <p class="year"><span class="ad">1929 – 1932 AD</span><span class="bs">BS 1986 – 1989</span></p>
-            <h3>Bhim Shumsher</h3>
-            <p class="np" lang="ne">भीम शमशेर</p>
-            <p class="why">A short term as prime minister.</p>
+            <p class="year"><span class="ad"><span data-l="en">1929 – 1932 AD</span><span data-l="ne">१९२९ – १९३२ ई.</span></span><span class="bs"><span data-l="en">BS 1986 – 1989</span><span data-l="ne">वि.सं. १९८६ – १९८९</span></span></p>
+            <h3><span data-l="en">Bhim Shumsher</span><span data-l="ne" lang="ne">भीम शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">भीम शमशेर</span><span data-l="ne" lang="en">Bhim Shumsher</span></p>
+            <p class="why"><span data-l="en">A short term as prime minister.</span><span data-l="ne">छोटो अवधिका प्रधानमन्त्री।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-6"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-6"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-7">
-            <p class="year"><span class="ad">1932 – 1945 AD</span><span class="bs">BS 1989 – 2002</span></p>
-            <h3>Juddha Shumsher</h3>
-            <p class="np" lang="ne">जुद्ध शमशेर</p>
-            <p class="why">Led rebuilding after the 1934 earthquake and founded Nepal Bank (1937).</p>
+            <p class="year"><span class="ad"><span data-l="en">1932 – 1945 AD</span><span data-l="ne">१९३२ – १९४५ ई.</span></span><span class="bs"><span data-l="en">BS 1989 – 2002</span><span data-l="ne">वि.सं. १९८९ – २००२</span></span></p>
+            <h3><span data-l="en">Juddha Shumsher</span><span data-l="ne" lang="ne">जुद्ध शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">जुद्ध शमशेर</span><span data-l="ne" lang="en">Juddha Shumsher</span></p>
+            <p class="why"><span data-l="en">Led rebuilding after the 1934 earthquake and founded Nepal Bank (1937).</span><span data-l="ne">सन् १९३४ को भूकम्पपछि पुनर्निर्माणको नेतृत्व गरे र नेपाल बैंक (सन् १९३७) स्थापना गरे।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-7"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-7"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="rana-8">
-            <p class="year"><span class="ad">1945 – 1948 AD</span><span class="bs">BS 2002 – 2005</span></p>
-            <h3>Padma Shumsher</h3>
-            <p class="np" lang="ne">पद्म शमशेर</p>
-            <p class="why">Announced Nepal&#x27;s first written constitution, then resigned.</p>
+            <p class="year"><span class="ad"><span data-l="en">1945 – 1948 AD</span><span data-l="ne">१९४५ – १९४८ ई.</span></span><span class="bs"><span data-l="en">BS 2002 – 2005</span><span data-l="ne">वि.सं. २००२ – २००५</span></span></p>
+            <h3><span data-l="en">Padma Shumsher</span><span data-l="ne" lang="ne">पद्म शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">पद्म शमशेर</span><span data-l="ne" lang="en">Padma Shumsher</span></p>
+            <p class="why"><span data-l="en">Announced Nepal&#x27;s first written constitution, then resigned.</span><span data-l="ne">नेपालको पहिलो लिखित संविधान घोषणा गरे, त्यसपछि राजीनामा दिए।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="rana-8"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="rana-8"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-last">
             <input type="checkbox" class="learn" id="rana-9">
-            <p class="year"><span class="ad">1948 – 1951 AD</span><span class="bs">BS 2005 – 2008</span></p>
-            <h3>Mohan Shumsher</h3>
-            <p class="np" lang="ne">मोहन शमशेर</p>
-            <p class="why">The last Rana prime minister. He stayed on in a coalition until November 1951.</p>
+            <p class="year"><span class="ad"><span data-l="en">1948 – 1951 AD</span><span data-l="ne">१९४८ – १९५१ ई.</span></span><span class="bs"><span data-l="en">BS 2005 – 2008</span><span data-l="ne">वि.सं. २००५ – २००८</span></span></p>
+            <h3><span data-l="en">Mohan Shumsher</span><span data-l="ne" lang="ne">मोहन शमशेर</span></h3>
+            <p class="np"><span data-l="en" lang="ne">मोहन शमशेर</span><span data-l="ne" lang="en">Mohan Shumsher</span></p>
+            <p class="why"><span data-l="en">The last Rana prime minister. He stayed on in a coalition until November 1951.</span><span data-l="ne">अन्तिम राणा प्रधानमन्त्री। नोभेम्बर १९५१ सम्म संयुक्त सरकारमा रहे।</span></p>
             <div class="card-foot">
-              <span class="tag t-last">Last ruler</span>
-              <label class="learn-btn" for="rana-9"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-last"><span data-l="en">Last ruler</span><span data-l="ne">अन्तिम शासक</span></span>
+              <label class="learn-btn" for="rana-9"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 
     <section class="dynasty" id="republic">
       <header class="dyn-head">
-        <span class="num">10</span>
+        <span class="num"><span data-l="en">10</span><span data-l="ne">१०</span></span>
         <div>
-          <h2>Federal Democratic Republic</h2>
-          <p class="np" lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</p>
-          <p class="range">2008 AD – today · BS 2065 – today</p>
-          <p class="summary">Presidents are heads of state, while the prime minister leads the government. Balendra Shah has been prime minister since March 2026. <span class="recent">Recent: the current office-holder may change.</span></p>
+          <h2><span data-l="en">Federal Democratic Republic</span><span data-l="ne" lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</span></h2>
+          <p class="np"><span data-l="en" lang="ne">संघीय लोकतान्त्रिक गणतन्त्र</span><span data-l="ne" lang="en">Federal Democratic Republic</span></p>
+          <p class="range"><span data-l="en">2008 AD – today</span><span data-l="ne">२००८ ई. – हालसम्म</span> · <span data-l="en">BS 2065 – today</span><span data-l="ne">वि.सं. २०६५ – हालसम्म</span></p>
+          <p class="summary"><span data-l="en">Presidents are heads of state, while the prime minister leads the government. Balendra Shah has been prime minister since March 2026.</span><span data-l="ne">राष्ट्रपति राष्ट्राध्यक्ष हुन्छन् भने प्रधानमन्त्रीले सरकारको नेतृत्व गर्छन्। मार्च २०२६ देखि बालेन्द्र शाह प्रधानमन्त्री छन्।</span> <span class="recent"><span data-l="en">Recent: the current office-holder may change.</span><span data-l="ne">हालको: पदाधिकारी फेरिन सक्छन्।</span></span></p>
         </div>
       </header>
       <ol class="rulers">
         <li>
           <article class="card t-founder">
             <input type="checkbox" class="learn" id="republic-0">
-            <p class="year"><span class="ad">2008 – 2015 AD</span><span class="bs">BS 2065 – 2072</span></p>
-            <h3>Ram Baran Yadav</h3>
-            <p class="np" lang="ne">रामवरण यादव</p>
-            <p class="why">The first President of Nepal.</p>
+            <p class="year"><span class="ad"><span data-l="en">2008 – 2015 AD</span><span data-l="ne">२००८ – २०१५ ई.</span></span><span class="bs"><span data-l="en">BS 2065 – 2072</span><span data-l="ne">वि.सं. २०६५ – २०७२</span></span></p>
+            <h3><span data-l="en">Ram Baran Yadav</span><span data-l="ne" lang="ne">रामवरण यादव</span></h3>
+            <p class="np"><span data-l="en" lang="ne">रामवरण यादव</span><span data-l="ne" lang="en">Ram Baran Yadav</span></p>
+            <p class="why"><span data-l="en">The first President of Nepal.</span><span data-l="ne">नेपालका पहिलो राष्ट्रपति।</span></p>
             <div class="card-foot">
-              <span class="tag t-founder">Founder</span>
-              <label class="learn-btn" for="republic-0"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-founder"><span data-l="en">Founder</span><span data-l="ne">संस्थापक</span></span>
+              <label class="learn-btn" for="republic-0"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="republic-1">
-            <p class="year"><span class="ad">2015 – 2023 AD</span><span class="bs">BS 2072 – 2079</span></p>
-            <h3>Bidya Devi Bhandari</h3>
-            <p class="np" lang="ne">विद्यादेवी भण्डारी</p>
-            <p class="why">The first woman President.</p>
+            <p class="year"><span class="ad"><span data-l="en">2015 – 2023 AD</span><span data-l="ne">२०१५ – २०२३ ई.</span></span><span class="bs"><span data-l="en">BS 2072 – 2079</span><span data-l="ne">वि.सं. २०७२ – २०७९</span></span></p>
+            <h3><span data-l="en">Bidya Devi Bhandari</span><span data-l="ne" lang="ne">विद्यादेवी भण्डारी</span></h3>
+            <p class="np"><span data-l="en" lang="ne">विद्यादेवी भण्डारी</span><span data-l="ne" lang="en">Bidya Devi Bhandari</span></p>
+            <p class="why"><span data-l="en">The first woman President.</span><span data-l="ne">पहिलो महिला राष्ट्रपति।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="republic-1"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="republic-1"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
         <li>
           <article class="card t-key">
             <input type="checkbox" class="learn" id="republic-2">
-            <p class="year"><span class="ad">2023 AD – today</span><span class="bs">BS 2079 – today</span></p>
-            <h3>Ram Chandra Paudel</h3>
-            <p class="np" lang="ne">रामचन्द्र पौडेल</p>
-            <p class="why">The third and current President.</p>
+            <p class="year"><span class="ad"><span data-l="en">2023 AD – today</span><span data-l="ne">२०२३ ई. – हालसम्म</span></span><span class="bs"><span data-l="en">BS 2079 – today</span><span data-l="ne">वि.सं. २०७९ – हालसम्म</span></span></p>
+            <h3><span data-l="en">Ram Chandra Paudel</span><span data-l="ne" lang="ne">रामचन्द्र पौडेल</span></h3>
+            <p class="np"><span data-l="en" lang="ne">रामचन्द्र पौडेल</span><span data-l="ne" lang="en">Ram Chandra Paudel</span></p>
+            <p class="why"><span data-l="en">The third and current President.</span><span data-l="ne">तेस्रो र हालका राष्ट्रपति।</span></p>
             <div class="card-foot">
-              <span class="tag t-key">Key ruler</span>
-              <label class="learn-btn" for="republic-2"><span class="todo">I've learned this</span><span class="done">Learned</span></label>
+              <span class="tag t-key"><span data-l="en">Key ruler</span><span data-l="ne">प्रमुख शासक</span></span>
+              <label class="learn-btn" for="republic-2"><span class="todo"><span data-l="en">I&#x27;ve learned this</span><span data-l="ne">मैले सिकें</span></span><span class="done"><span data-l="en">Learned</span><span data-l="ne">सिकियो</span></span></label>
             </div>
           </article>
         </li>
       </ol>
-      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents">↑ Contents</a></p>
+      <p class="dyn-foot"><span class="dyn-count"></span> <a href="#contents"><span data-l="en">↑ Contents</span><span data-l="ne">↑ विषयसूची</span></a></p>
     </section>
 </main>
 
@@ -1518,66 +1543,66 @@
       <div class="foot-brand">
         <img class="flag small" src="assets/nepal-flag.svg?v=55601134" width="120" height="150" alt="" aria-hidden="true">
         <div>
-          <strong>Dynasties of Nepal</strong>
-          <span lang="ne">नेपालका राजवंशहरू</span>
+          <strong><span data-l="en">Dynasties of Nepal</span><span data-l="ne" lang="ne">नेपालका राजवंशहरू</span></strong>
+          <span><span data-l="en" lang="ne">नेपालका राजवंशहरू</span><span data-l="ne" lang="en">Dynasties of Nepal</span></span>
         </div>
       </div>
-      <p>A free, open-source timeline of the people who ruled Nepal, from the legendary Gopal kings to the Republic. It is built for students, teachers and anyone curious about Nepal's past.</p>
+      <p><span data-l="en">A free, open-source timeline of the people who ruled Nepal, from the legendary Gopal kings to the Republic. It is built for students, teachers and anyone curious about Nepal's past.</span><span data-l="ne">किंवदन्तीका गोपाल राजादेखि गणतन्त्रसम्म नेपालमा शासन गर्नेहरूको निःशुल्क, खुला स्रोत समयरेखा। विद्यार्थी, शिक्षक र नेपालको इतिहासमा चासो राख्ने सबैका लागि बनाइएको।</span></p>
       <p class="foot-ne" lang="ne">नेपालको इतिहास सबैको हो।</p>
     </div>
 
     <nav class="foot-col" aria-label="Dynasties">
-      <h2>Dynasties</h2>
+      <h2><span data-l="en">Dynasties</span><span data-l="ne">वंशहरू</span></h2>
       <ul class="foot-links two-col">
-<li><a href="#gopal">Gopal</a></li>
-<li><a href="#mahishpal">Mahishpal</a></li>
-<li><a href="#kirat">Kirat</a></li>
-<li><a href="#licchavi">Licchavi</a></li>
-<li><a href="#thakuri">Thakuri / transitional period</a></li>
-<li><a href="#malla">Malla</a></li>
-<li><a href="#regional">Regional kingdoms</a></li>
-<li><a href="#shah">Shah</a></li>
-<li><a href="#rana">Rana prime ministers</a></li>
-<li><a href="#republic">Federal Democratic Republic</a></li>
+<li><a href="#gopal"><span data-l="en">Gopal</span><span data-l="ne">गोपाल</span></a></li>
+<li><a href="#mahishpal"><span data-l="en">Mahishpal</span><span data-l="ne">महिषपाल</span></a></li>
+<li><a href="#kirat"><span data-l="en">Kirat</span><span data-l="ne">किरात</span></a></li>
+<li><a href="#licchavi"><span data-l="en">Licchavi</span><span data-l="ne">लिच्छवि</span></a></li>
+<li><a href="#thakuri"><span data-l="en">Thakuri / transitional period</span><span data-l="ne">ठकुरी</span></a></li>
+<li><a href="#malla"><span data-l="en">Malla</span><span data-l="ne">मल्ल</span></a></li>
+<li><a href="#regional"><span data-l="en">Regional kingdoms</span><span data-l="ne">क्षेत्रीय राज्यहरू</span></a></li>
+<li><a href="#shah"><span data-l="en">Shah</span><span data-l="ne">शाह</span></a></li>
+<li><a href="#rana"><span data-l="en">Rana prime ministers</span><span data-l="ne">राणा शासन</span></a></li>
+<li><a href="#republic"><span data-l="en">Federal Democratic Republic</span><span data-l="ne">संघीय लोकतान्त्रिक गणतन्त्र</span></a></li>
       </ul>
     </nav>
 
     <div class="foot-col">
-      <h2>Sources &amp; reading</h2>
+      <h2><span data-l="en">Sources &amp; reading</span><span data-l="ne">स्रोत र थप पढाइ</span></h2>
       <ul class="foot-links">
-        <li>Department of Archaeology, Government of Nepal</li>
-        <li>CDC school social studies textbooks</li>
-        <li>Baburam Acharya's histories of Nepal</li>
+        <li><span data-l="en">Department of Archaeology, Government of Nepal</span><span data-l="ne">पुरातत्त्व विभाग, नेपाल सरकार</span></li>
+        <li><span data-l="en">CDC school social studies textbooks</span><span data-l="ne">पाठ्यक्रम विकास केन्द्रका सामाजिक अध्ययन पाठ्यपुस्तक</span></li>
+        <li><span data-l="en">Baburam Acharya's histories of Nepal</span><span data-l="ne">बाबुराम आचार्यका नेपालको इतिहाससम्बन्धी कृति</span></li>
         <li>Dilli Raman Regmi, <em>Medieval Nepal</em></li>
         <li>Mary Shepherd Slusser, <em>Nepal Mandala</em></li>
       </ul>
     </div>
 
     <div class="foot-col">
-      <h2>Contribute</h2>
-      <p>Found a wrong date or a missing ruler? Corrections are welcome. Please include your source.</p>
+      <h2><span data-l="en">Contribute</span><span data-l="ne">योगदान गर्नुहोस्</span></h2>
+      <p><span data-l="en">Found a wrong date or a missing ruler? Corrections are welcome. Please include your source.</span><span data-l="ne">गलत मिति वा छुटेको शासक भेट्नुभयो? सुधारको स्वागत छ। कृपया आफ्नो स्रोत पनि दिनुहोस्।</span></p>
       <ul class="foot-links">
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties">View on GitHub</a></li>
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/issues/new">Report a mistake</a></li>
-        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/pulls">Open a pull request</a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties"><span data-l="en">View on GitHub</span><span data-l="ne">GitHub मा हेर्नुहोस्</span></a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/issues/new"><span data-l="en">Report a mistake</span><span data-l="ne">गल्ती रिपोर्ट गर्नुहोस्</span></a></li>
+        <li><a href="https://github.com/sujanchhetri/nepal-dynasties/pulls"><span data-l="en">Open a pull request</span><span data-l="ne">पुल रिक्वेस्ट खोल्नुहोस्</span></a></li>
       </ul>
     </div>
   </div>
 
   <div class="foot-note">
-    <p>Dates before about 1400 AD are approximate and differ between chronicles. BS years are converted from AD, and one AD year usually spans two BS years. This page shows key rulers, not every ruler.</p>
+    <p><span data-l="en">Dates before about 1400 AD are approximate and differ between chronicles. BS years are converted from AD, and one AD year usually spans two BS years. This page shows key rulers, not every ruler.</span><span data-l="ne">करिब सन् १४०० अघिका मिति अनुमानित हुन् र वंशावलीपिच्छे फरक पर्छन्। वि.सं. वर्ष ईस्वीबाट रूपान्तरण गरिएका हुन्, र एउटा ईस्वी वर्ष प्रायः दुई वि.सं. वर्षमा पर्छ। यस पृष्ठमा सबै होइन, प्रमुख शासक मात्र छन्।</span></p>
   </div>
 
   <div class="foot-bottom">
-    <p>© 2026 <a href="https://github.com/sujanchhetri">Sujan Chhetri</a> · MIT licence · Made with care for Nepal</p>
-    <a class="to-top" href="#top">↑ Back to top</a>
+    <p>© 2026 <a href="https://github.com/sujanchhetri">Sujan Chhetri</a> · <span data-l="en">MIT licence · Made with care for Nepal</span><span data-l="ne">MIT इजाजतपत्र · नेपालप्रति मायासहित बनाइएको</span></p>
+    <a class="to-top" href="#top"><span data-l="en">↑ Back to top</span><span data-l="ne">↑ माथि जानुहोस्</span></a>
   </div>
 </footer>
 
 <!-- Keep last: CSS counters only show increments from earlier elements. -->
-<div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden>Reset</button></div>
+<div class="progress" aria-live="polite"><button type="button" class="reset-progress" hidden><span data-l="en">Reset</span><span data-l="ne">रिसेट</span></button></div>
 
 <!-- Optional enhancements, compiled from ts/main.ts. The page works without it. -->
-<script src="assets/main.js?v=0138ccbc" defer></script>
+<script src="assets/main.js?v=b8ac5e89" defer></script>
 </body>
 </html>

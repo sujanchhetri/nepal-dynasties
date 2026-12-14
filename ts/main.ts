@@ -9,10 +9,12 @@
  *   - a reading-progress bar and the current dynasty highlighted in the nav
  *   - a gentle 3D tilt on cards (mouse and trackpad only)
  *   - play-once scroll reveals (cards, headers, timeline line)
+ *   - the English / नेपाली language switch (remembered between visits)
  * Everything that moves is skipped when the visitor prefers reduced motion.
  */
 
 const STORAGE_KEY = "nepal-dynasties:learned";
+const LANG_KEY = "nepal-dynasties:lang";
 const FLAG_COLOURS = ["#DC143C", "#003893", "#ffffff", "#f2b134", "#1f7a4d"] as const;
 
 const root = document.documentElement;
@@ -161,6 +163,61 @@ function setupTicks(): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* Language: English / नेपाली                                          */
+/* ------------------------------------------------------------------ */
+
+type Lang = "en" | "ne";
+
+const TITLES: Record<Lang, string> = {
+  en: "Dynasties of Nepal — नेपालका राजवंशहरू",
+  ne: "नेपालका राजवंशहरू — Dynasties of Nepal",
+};
+
+function toNepaliDigits(s: string): string {
+  return s.replace(/[0-9]/g, (d) => String.fromCharCode(0x0966 + Number(d)));
+}
+
+function preferredLang(): Lang {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "en" || saved === "ne") return saved;
+  } catch {
+    /* ignore */
+  }
+  return navigator.languages?.some((l) => l.toLowerCase().startsWith("ne")) ? "ne" : "en";
+}
+
+function setLang(lang: Lang, remember: boolean): void {
+  root.lang = lang;
+  document.title = TITLES[lang];
+  $$<HTMLButtonElement>("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+  $$("[data-digits=ne]").forEach((el) => (el.textContent = toNepaliDigits(el.textContent ?? "")));
+  if (remember) {
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+function setupLanguage(): void {
+  setLang(preferredLang(), false);
+  $$<HTMLButtonElement>("[data-set-lang]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const lang = b.dataset.setLang === "ne" ? "ne" : "en";
+      if (lang === root.lang) return;
+      if (!reducedMotion) {
+        document.body.classList.remove("lang-flip");
+        void document.body.offsetWidth;
+        document.body.classList.add("lang-flip");
+      }
+      setLang(lang, true);
+    }),
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Count-up numbers                                                    */
 /* ------------------------------------------------------------------ */
 
@@ -177,7 +234,8 @@ function setupCountUp(): void {
       if (!start) start = now;
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(target * eased));
+      const n = String(Math.round(target * eased));
+      el.textContent = el.dataset.digits === "ne" ? toNepaliDigits(n) : n;
       if (t < 1) requestAnimationFrame(step);
     };
     window.setTimeout(() => requestAnimationFrame(step), delay);
@@ -306,6 +364,7 @@ function setupReveal(): void {
 /* ------------------------------------------------------------------ */
 
 root.classList.add("js");
+setupLanguage();
 setupTicks();
 setupCountUp();
 setupScrollProgress();

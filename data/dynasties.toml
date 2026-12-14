@@ -4,6 +4,8 @@
 # Each [[dynasty]] has a list of [[dynasty.ruler]] entries, in date order.
 # tag is one of: founder, key, last, legend.
 # Mark approximate dates with "c." and give BS years where known ("—" if not applicable).
+# Nepali text: summary_ne, recent_note_ne and note_ne. Dates are converted to
+# Nepali automatically (digits, "c." → करिब, "AD" → ई., and so on).
 
 [[dynasty]]
 id = "gopal"
@@ -12,6 +14,7 @@ name_ne = "गोपाल वंश"
 period_ad = "Legendary"
 period_bs = "—"
 summary = "Cowherd kings who, in the old chronicles, were the Valley's first rulers."
+summary_ne = "पुराना वंशावलीअनुसार उपत्यकाका पहिला शासक, गाईगोठालो राजाहरू।"
 
   [[dynasty.ruler]]
   reign_ad = "Legendary"
@@ -19,6 +22,7 @@ summary = "Cowherd kings who, in the old chronicles, were the Valley's first rul
   name = "Bhuktaman"
   name_ne = "भुक्तमान"
   note = "In legend the sage Ne Muni chose this cowherd as the first king. One theory says the name 'Nepal' comes from Ne Muni."
+  note_ne = "किंवदन्तीअनुसार ने मुनिले यी गोठालोलाई पहिलो राजा चुने। एउटा मतअनुसार 'नेपाल' नाम ने मुनिबाट आएको हो।"
   tag = "legend"
 
 [[dynasty]]
@@ -28,6 +32,7 @@ name_ne = "महिषपाल वंश"
 period_ad = "Legendary"
 period_bs = "—"
 summary = "Buffalo-herder kings from the plains. The chronicles say they replaced the Gopals."
+summary_ne = "तराईबाट आएका भैंसीगोठालो राजाहरू। वंशावलीअनुसार उनीहरूले गोपालहरूको ठाउँ लिए।"
 
   [[dynasty.ruler]]
   reign_ad = "Legendary"
@@ -35,6 +40,7 @@ summary = "Buffalo-herder kings from the plains. The chronicles say they replace
   name = "Bara Singh, Jaya Singh, Bhuwan Singh"
   name_ne = "बरसिंह, जयसिंह, भुवनसिंह"
   note = "The three kings the chronicles name. The Kirats are said to have defeated the last of them."
+  note_ne = "वंशावलीमा नाम आएका तीन राजा। भनिन्छ, किरातहरूले यिनमध्ये अन्तिम राजालाई हराए।"
   tag = "legend"
 
 [[dynasty]]
@@ -44,6 +50,7 @@ name_ne = "किरात वंश"
 period_ad = "Before c. 300 AD"
 period_bs = "—"
 summary = "Chronicles list about 29 to 32 Kirat kings. Today's Rai, Limbu and other Kirati peoples trace their roots to them."
+summary_ne = "वंशावलीमा करिब २९ देखि ३२ किरात राजाको नाम पाइन्छ। आजका राई, लिम्बू र अन्य किराती जातिले आफ्नो उद्गम उनीहरूसँग जोड्छन्।"
 
   [[dynasty.ruler]]
   reign_ad = "Legendary"
@@ -51,6 +58,7 @@ summary = "Chronicles list about 29 to 32 Kirat kings. Today's Rai, Limbu and ot
   name = "Yalambar"
   name_ne = "यलम्बर"
   note = "Remembered as the first Kirat king. Legends link him to the Mahabharata."
+  note_ne = "पहिलो किरात राजाका रूपमा सम्झिइन्छन्। किंवदन्तीले उनलाई महाभारतसँग जोड्छ।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -59,6 +67,7 @@ summary = "Chronicles list about 29 to 32 Kirat kings. Today's Rai, Limbu and ot
   name = "Jitedasti"
   name_ne = "जितेदास्ति"
   note = "The seventh king. Tradition says the Buddha visited the Valley during his reign."
+  note_ne = "सातौं राजा। परम्पराअनुसार उनकै शासनकालमा बुद्ध उपत्यका आएका थिए।"
   tag = "legend"
 
   [[dynasty.ruler]]
@@ -67,6 +76,7 @@ summary = "Chronicles list about 29 to 32 Kirat kings. Today's Rai, Limbu and ot
   name = "Gasti"
   name_ne = "गस्ती"
   note = "The last Kirat king, defeated by the Licchavis according to the chronicles."
+  note_ne = "अन्तिम किरात राजा, जसलाई वंशावलीअनुसार लिच्छविहरूले हराए।"
   tag = "last"
 
 [[dynasty]]
@@ -76,6 +86,7 @@ name_ne = "लिच्छवि वंश"
 period_ad = "c. 400 – 879 AD"
 period_bs = "c. 457 – 936"
 summary = "The first rulers to leave dated stone inscriptions. Their trading kingdom sat between India and Tibet."
+summary_ne = "मिति लेखिएका शिलालेख छोड्ने पहिला शासक। उनीहरूको व्यापारिक राज्य भारत र तिब्बतको बीचमा थियो।"
 
   [[dynasty.ruler]]
   reign_ad = "c. 400 AD"
@@ -83,6 +94,7 @@ summary = "The first rulers to leave dated stone inscriptions. Their trading kin
   name = "Vrishadeva"
   name_ne = "वृषदेव"
   note = "An early Licchavi king, remembered as a patron of Buddhism."
+  note_ne = "बौद्ध धर्मका संरक्षकका रूपमा सम्झिइने प्रारम्भिक लिच्छवि राजा।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -91,6 +103,7 @@ summary = "The first rulers to leave dated stone inscriptions. Their trading kin
   name = "Manadeva I"
   name_ne = "मानदेव प्रथम"
   note = "His Changu Narayan pillar (464 AD) is Nepal's oldest dated inscription."
+  note_ne = "उनको चाँगुनारायण स्तम्भलेख (सन् ४६४) नेपालको सबैभन्दा पुरानो मिति भएको अभिलेख हो।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -99,6 +112,7 @@ summary = "The first rulers to leave dated stone inscriptions. Their trading kin
   name = "Amshuverma"
   name_ne = "अंशुवर्मा"
   note = "A powerful ruler, sometimes counted as Thakuri. His daughter Bhrikuti is said to have married Tibet's king Songtsen Gampo."
+  note_ne = "शक्तिशाली शासक, जसलाई कहिलेकाहीँ ठकुरी पनि मानिन्छ। भनिन्छ, उनकी छोरी भृकुटीको विवाह तिब्बती राजा स्रोङचोङ गम्पोसँग भएको थियो।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -107,6 +121,7 @@ summary = "The first rulers to leave dated stone inscriptions. Their trading kin
   name = "Narendradeva"
   name_ne = "नरेन्द्रदेव"
   note = "Restored Licchavi rule with Tibetan help and built ties with Tang China."
+  note_ne = "तिब्बतको सहयोगमा लिच्छवि शासन फर्काए र चीनको ताङ वंशसँग सम्बन्ध बनाए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -115,6 +130,7 @@ summary = "The first rulers to leave dated stone inscriptions. Their trading kin
   name = "Jayadeva II"
   name_ne = "जयदेव द्वितीय"
   note = "His Pashupati inscription records the dynasty's family line."
+  note_ne = "उनको पशुपति शिलालेखमा वंशको वंशावली लेखिएको छ।"
   tag = "key"
 
 [[dynasty]]
@@ -124,6 +140,7 @@ name_ne = "ठकुरी वंश"
 period_ad = "c. 879 – 1200 AD"
 period_bs = "c. 936 – 1257"
 summary = "A little-recorded period between the Licchavis and the Mallas."
+summary_ne = "लिच्छवि र मल्ल कालको बीचको, थोरै मात्र अभिलेख भएको समय।"
 
   [[dynasty.ruler]]
   reign_ad = "879 AD"
@@ -131,6 +148,7 @@ summary = "A little-recorded period between the Licchavis and the Mallas."
   name = "Raghavadeva"
   name_ne = "राघवदेव"
   note = "The Nepal Sambat calendar begins during his reign. Tradition credits Sankhadhar Sakhwa with starting it."
+  note_ne = "उनकै शासनकालमा नेपाल संवत् सुरु भयो। परम्पराले यसको श्रेय शंखधर साख्वालाई दिन्छ।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -139,6 +157,7 @@ summary = "A little-recorded period between the Licchavis and the Mallas."
   name = "Gunakamadeva"
   name_ne = "गुणकामदेव"
   note = "Legend credits him with founding Kantipur, today's Kathmandu."
+  note_ne = "किंवदन्तीअनुसार उनले कान्तिपुर, अर्थात् आजको काठमाडौं, बसालेका थिए।"
   tag = "legend"
 
 [[dynasty]]
@@ -148,6 +167,7 @@ name_ne = "मल्ल वंश"
 period_ad = "1200 – 1769 AD"
 period_bs = "1257 – 1826"
 summary = "The golden age of Newar art. After 1482 the Valley split into the kingdoms of Kathmandu, Patan and Bhaktapur."
+summary_ne = "नेवारी कलाको स्वर्णयुग। सन् १४८२ पछि उपत्यका काठमाडौं, पाटन र भक्तपुर गरी तीन राज्यमा बाँडियो।"
 
   [[dynasty.ruler]]
   reign_ad = "1200 – 1216 AD"
@@ -155,6 +175,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Ari Malla"
   name_ne = "अरिमल्ल"
   note = "The first Valley king to take the title 'Malla'."
+  note_ne = "'मल्ल' उपाधि लिने उपत्यकाका पहिलो राजा।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -163,6 +184,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Jayasthiti Malla"
   name_ne = "जयस्थिति मल्ल"
   note = "Set out a social and legal code that shaped Newar society for centuries."
+  note_ne = "सामाजिक र कानुनी संहिता बनाए, जसले शताब्दियौंसम्म नेवार समाजलाई आकार दियो।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -171,6 +193,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Yaksha Malla"
   name_ne = "यक्ष मल्ल"
   note = "Expanded the kingdom. After his death his sons divided the Valley."
+  note_ne = "राज्य विस्तार गरे। उनको मृत्युपछि छोराहरूले उपत्यका बाँडे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -179,6 +202,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Siddhi Narasimha Malla (Patan)"
   name_ne = "सिद्धिनरसिंह मल्ल"
   note = "Built Patan's stone Krishna Mandir."
+  note_ne = "पाटनको ढुंगाको कृष्ण मन्दिर बनाए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -187,6 +211,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Pratap Malla (Kathmandu)"
   name_ne = "प्रताप मल्ल"
   note = "The poet-king who built Rani Pokhari and added to Hanuman Dhoka."
+  note_ne = "रानीपोखरी बनाउने र हनुमानढोका विस्तार गर्ने कवि राजा।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -195,6 +220,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Bhupatindra Malla (Bhaktapur)"
   name_ne = "भूपतीन्द्र मल्ल"
   note = "Built the five-storey Nyatapola temple and the 55-Window Palace."
+  note_ne = "पाँचतले न्यातपोल मन्दिर र पचपन्न झ्याले दरबार बनाए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -203,6 +229,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Jaya Prakash Malla (Kathmandu)"
   name_ne = "जयप्रकाश मल्ल"
   note = "Built the Kumari Ghar. He lost Kathmandu to Prithvi Narayan Shah in 1768."
+  note_ne = "कुमारी घर बनाए। सन् १७६८ मा उनले काठमाडौं पृथ्वीनारायण शाहसँग गुमाए।"
   tag = "last"
 
   [[dynasty.ruler]]
@@ -211,6 +238,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Tej Narasimha Malla (Patan)"
   name_ne = "तेजनरसिंह मल्ल"
   note = "The last king of Patan."
+  note_ne = "पाटनका अन्तिम राजा।"
   tag = "last"
 
   [[dynasty.ruler]]
@@ -219,6 +247,7 @@ summary = "The golden age of Newar art. After 1482 the Valley split into the kin
   name = "Ranajit Malla (Bhaktapur)"
   name_ne = "रणजित मल्ल"
   note = "The last Malla king. Bhaktapur fell in 1769."
+  note_ne = "अन्तिम मल्ल राजा। सन् १७६९ मा भक्तपुरको पतन भयो।"
   tag = "last"
 
 [[dynasty]]
@@ -228,6 +257,7 @@ name_ne = "क्षेत्रीय राज्यहरू"
 period_ad = "c. 1097 – 1790s AD"
 period_bs = "c. 1154 – 1850s"
 summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
+summary_ne = "उपत्यकाबाहिर आजको नेपालका अन्य भागमा शासन गर्ने राज्यहरू।"
 
   [[dynasty.ruler]]
   reign_ad = "1097 – 1324 AD"
@@ -235,6 +265,7 @@ summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
   name = "Karnat dynasty of Simraungadh"
   name_ne = "कर्णाट वंश"
   note = "Founded by Nanyadeva in the Mithila plains. Harisimhadeva fled to the hills in 1324."
+  note_ne = "मिथिलाको समथर भूभागमा नान्यदेवले स्थापना गरेका। सन् १३२४ मा हरिसिंहदेव पहाड भागे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -243,6 +274,7 @@ summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
   name = "Khas Malla kingdom (Sinja)"
   name_ne = "खस मल्ल राज्य"
   note = "A Karnali empire whose kings included Ripu Malla (Lumbini inscription, 1312) and Prithvi Malla. Early Nepali (Khas) writing comes from its records."
+  note_ne = "कर्णालीको साम्राज्य, जसका राजामा रिपु मल्ल (लुम्बिनी अभिलेख, सन् १३१२) र पृथ्वी मल्ल पर्छन्। प्रारम्भिक नेपाली (खस) लेखन यसैका अभिलेखबाट पाइन्छ।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -251,6 +283,7 @@ summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
   name = "Sen dynasty (Palpa, Makwanpur)"
   name_ne = "सेन वंश"
   note = "Mukunda Sen of Palpa built a large hill kingdom. Later branches ruled Makwanpur and Vijayapur."
+  note_ne = "पाल्पाका मुकुन्द सेनले ठूलो पहाडी राज्य बनाए। पछि यसका शाखाले मकवानपुर र विजयपुरमा शासन गरे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -259,6 +292,7 @@ summary = "Kingdoms that ruled other parts of today's Nepal outside the Valley."
   name = "Baise and Chaubise principalities"
   name_ne = "बाइसे र चौबीसे राज्य"
   note = "The 22 and 24 small hill states of the west, absorbed during unification."
+  note_ne = "पश्चिमका बाइस र चौबीस साना पहाडी राज्य, जो एकीकरणका क्रममा गाभिए।"
   tag = "last"
 
 [[dynasty]]
@@ -268,6 +302,7 @@ name_ne = "शाह वंश"
 period_ad = "1559 – 2008 AD"
 period_bs = "1616 – 2065"
 summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the monarchy was abolished."
+summary_ne = "सन् १५५९ देखि गोरखाका र सन् १७६८ देखि राजतन्त्र अन्त्य नहुँदासम्म एकीकृत नेपालका राजाहरू।"
 
   [[dynasty.ruler]]
   reign_ad = "1559 – 1570 AD"
@@ -275,6 +310,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Drabya Shah"
   name_ne = "द्रव्य शाह"
   note = "Founded the kingdom of Gorkha."
+  note_ne = "गोरखा राज्य स्थापना गरे।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -283,6 +319,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Prithvi Narayan Shah"
   name_ne = "पृथ्वीनारायण शाह"
   note = "Took Kathmandu in 1768 and unified Nepal. Remembered for his Dibya Upadesh teachings."
+  note_ne = "सन् १७६८ मा काठमाडौं लिई नेपाल एकीकरण गरे। उनको दिव्य उपदेशका लागि सम्झिइन्छन्।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -291,6 +328,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Pratap Singh Shah"
   name_ne = "प्रतापसिंह शाह"
   note = "A short reign that continued his father's campaigns."
+  note_ne = "छोटो शासनकाल, जसमा बुबाका अभियान जारी रहे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -299,6 +337,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Rana Bahadur Shah"
   name_ne = "रणबहादुर शाह"
   note = "Expansion continued under regents. He abdicated and was killed in 1806."
+  note_ne = "नायबी शासनमा विस्तार जारी रह्यो। उनले राजगद्दी त्यागे र सन् १८०६ मा मारिए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -307,6 +346,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Girvan Yuddha Bikram Shah"
   name_ne = "गीर्वाणयुद्ध विक्रम शाह"
   note = "Reigned during the Anglo-Nepal War and the Sugauli Treaty."
+  note_ne = "नेपाल–अंग्रेज युद्ध र सुगौली सन्धिका बेला राजा थिए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -315,6 +355,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Rajendra Bikram Shah"
   name_ne = "राजेन्द्र विक्रम शाह"
   note = "Court faction-fighting under him led to the Kot massacre (1846)."
+  note_ne = "उनको पालामा दरबारभित्रको गुटबन्दीले कोतपर्व (सन् १८४६) निम्त्यायो।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -323,6 +364,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Surendra Bikram Shah"
   name_ne = "सुरेन्द्र विक्रम शाह"
   note = "The first king to reign while the Rana prime ministers held real power."
+  note_ne = "राणा प्रधानमन्त्रीको हातमा वास्तविक शक्ति हुँदा गद्दीमा बस्ने पहिलो राजा।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -331,6 +373,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Prithvi Bir Bikram Shah"
   name_ne = "पृथ्वीवीर विक्रम शाह"
   note = "A figurehead king under Rana rule."
+  note_ne = "राणा शासनमा नाममात्रका राजा।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -339,6 +382,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Tribhuvan"
   name_ne = "त्रिभुवन"
   note = "Fled to India in 1950 and returned in 1951 as Rana rule ended."
+  note_ne = "सन् १९५० मा भारत गए र राणा शासन अन्त्य हुँदा सन् १९५१ मा फर्किए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -347,6 +391,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Mahendra"
   name_ne = "महेन्द्र"
   note = "Dissolved parliament in 1960 and brought in the Panchayat system."
+  note_ne = "सन् १९६० मा संसद् विघटन गरी पञ्चायती व्यवस्था ल्याए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -355,6 +400,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Birendra"
   name_ne = "वीरेन्द्र"
   note = "Accepted constitutional monarchy in 1990. Killed in the 2001 palace massacre."
+  note_ne = "सन् १९९० मा संवैधानिक राजतन्त्र स्वीकारे। सन् २००१ को दरबार हत्याकाण्डमा मारिए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -363,6 +409,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Dipendra"
   name_ne = "दीपेन्द्र"
   note = "Declared king while in a coma after the palace massacre, which an official inquiry blamed on him. He died three days later."
+  note_ne = "दरबार हत्याकाण्डपछि बेहोस अवस्थामै राजा घोषित। आधिकारिक छानबिनले हत्याकाण्डको दोष उनैलाई दियो। तीन दिनपछि उनको मृत्यु भयो।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -371,6 +418,7 @@ summary = "Kings of Gorkha from 1559 and of unified Nepal from 1768 until the mo
   name = "Gyanendra"
   name_ne = "ज्ञानेन्द्र"
   note = "The last king (briefly also a child king in 1950–51). He took direct rule in 2005, and the monarchy was abolished in 2008."
+  note_ne = "अन्तिम राजा (सन् १९५०–५१ मा केही समय बालक राजा पनि)। सन् २००५ मा प्रत्यक्ष शासन लिए, र सन् २००८ मा राजतन्त्र अन्त्य भयो।"
   tag = "last"
 
 [[dynasty]]
@@ -380,6 +428,7 @@ name_ne = "राणा शासन"
 period_ad = "1846 – 1951 AD"
 period_bs = "1903 – 2008"
 summary = "Hereditary prime ministers who held real power while the Shah kings reigned. This dynasty overlaps the Shah one."
+summary_ne = "शाह राजाहरू गद्दीमा रहँदा वास्तविक शक्ति हातमा लिने वंशानुगत प्रधानमन्त्रीहरू। यो वंश शाह वंशसँग समानान्तर चल्छ।"
 
   [[dynasty.ruler]]
   reign_ad = "1846 – 1877 AD"
@@ -387,6 +436,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Jung Bahadur Rana"
   name_ne = "जङ्गबहादुर राणा"
   note = "Seized power in the Kot massacre and issued the Muluki Ain legal code (1854). He visited Britain in 1850."
+  note_ne = "कोतपर्वमार्फत सत्ता कब्जा गरे र मुलुकी ऐन (सन् १८५४) जारी गरे। सन् १८५० मा बेलायत भ्रमण गरे।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -395,6 +445,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Bam Bahadur Kunwar"
   name_ne = "बमबहादुर कुँवर"
   note = "Briefly prime minister in the middle of Jung Bahadur's rule."
+  note_ne = "जङ्गबहादुरको शासनको बीचमा केही समय प्रधानमन्त्री भए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -403,6 +454,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Ranodip Singh Kunwar"
   name_ne = "रणोद्दीप सिंह कुँवर"
   note = "Killed by his nephews, the Shumsher brothers."
+  note_ne = "आफ्नै भतिजा, शमशेर दाजुभाइद्वारा मारिए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -411,6 +463,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Bir Shumsher"
   name_ne = "वीर शमशेर"
   note = "Founded Bir Hospital (1889), Nepal's first modern hospital."
+  note_ne = "नेपालको पहिलो आधुनिक अस्पताल, वीर अस्पताल (सन् १८८९) स्थापना गरे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -419,6 +472,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Dev Shumsher"
   name_ne = "देव शमशेर"
   note = "A reformer who started Gorkhapatra. He was ousted after a few months."
+  note_ne = "गोरखापत्र सुरु गर्ने सुधारवादी। केही महिनामै पदच्युत भए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -427,6 +481,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Chandra Shumsher"
   name_ne = "चन्द्र शमशेर"
   note = "Built Singha Durbar and founded Tri-Chandra College. He abolished sati (1920) and slavery (1924)."
+  note_ne = "सिंहदरबार बनाए र त्रिचन्द्र कलेज स्थापना गरे। सती प्रथा (सन् १९२०) र दास प्रथा (सन् १९२४) उन्मूलन गरे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -435,6 +490,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Bhim Shumsher"
   name_ne = "भीम शमशेर"
   note = "A short term as prime minister."
+  note_ne = "छोटो अवधिका प्रधानमन्त्री।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -443,6 +499,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Juddha Shumsher"
   name_ne = "जुद्ध शमशेर"
   note = "Led rebuilding after the 1934 earthquake and founded Nepal Bank (1937)."
+  note_ne = "सन् १९३४ को भूकम्पपछि पुनर्निर्माणको नेतृत्व गरे र नेपाल बैंक (सन् १९३७) स्थापना गरे।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -451,6 +508,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Padma Shumsher"
   name_ne = "पद्म शमशेर"
   note = "Announced Nepal's first written constitution, then resigned."
+  note_ne = "नेपालको पहिलो लिखित संविधान घोषणा गरे, त्यसपछि राजीनामा दिए।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -459,6 +517,7 @@ summary = "Hereditary prime ministers who held real power while the Shah kings r
   name = "Mohan Shumsher"
   name_ne = "मोहन शमशेर"
   note = "The last Rana prime minister. He stayed on in a coalition until November 1951."
+  note_ne = "अन्तिम राणा प्रधानमन्त्री। नोभेम्बर १९५१ सम्म संयुक्त सरकारमा रहे।"
   tag = "last"
 
 [[dynasty]]
@@ -468,7 +527,9 @@ name_ne = "संघीय लोकतान्त्रिक गणतन्�
 period_ad = "2008 AD – today"
 period_bs = "2065 – today"
 summary = "Presidents are heads of state, while the prime minister leads the government. Balendra Shah has been prime minister since March 2026."
+summary_ne = "राष्ट्रपति राष्ट्राध्यक्ष हुन्छन् भने प्रधानमन्त्रीले सरकारको नेतृत्व गर्छन्। मार्च २०२६ देखि बालेन्द्र शाह प्रधानमन्त्री छन्।"
 recent_note = "Recent: the current office-holder may change."
+recent_note_ne = "हालको: पदाधिकारी फेरिन सक्छन्।"
 
   [[dynasty.ruler]]
   reign_ad = "2008 – 2015 AD"
@@ -476,6 +537,7 @@ recent_note = "Recent: the current office-holder may change."
   name = "Ram Baran Yadav"
   name_ne = "रामवरण यादव"
   note = "The first President of Nepal."
+  note_ne = "नेपालका पहिलो राष्ट्रपति।"
   tag = "founder"
 
   [[dynasty.ruler]]
@@ -484,6 +546,7 @@ recent_note = "Recent: the current office-holder may change."
   name = "Bidya Devi Bhandari"
   name_ne = "विद्यादेवी भण्डारी"
   note = "The first woman President."
+  note_ne = "पहिलो महिला राष्ट्रपति।"
   tag = "key"
 
   [[dynasty.ruler]]
@@ -492,4 +555,5 @@ recent_note = "Recent: the current office-holder may change."
   name = "Ram Chandra Paudel"
   name_ne = "रामचन्द्र पौडेल"
   note = "The third and current President."
+  note_ne = "तेस्रो र हालका राष्ट्रपति।"
   tag = "key"
